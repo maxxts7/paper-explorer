@@ -77,7 +77,9 @@ async function spineNext() {
     if (paperId) rec.paperId = paperId;
     saveMap(map);
   }
-  return !!paperId;
+  // True means "attempted an entry" — a failed paper is marked and skipped so
+  // the rest of the spine still gets walked.
+  return true;
 }
 
 async function spinePropose() {

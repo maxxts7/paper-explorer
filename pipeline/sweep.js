@@ -68,7 +68,8 @@ async function triage(run) {
   const shallow = Object.values(map.concepts).filter((c) => !c.floor && !c.decomposed);
   if (!shallow.length) return;
   console.log(`triage: ${shallow.length} unexplored concept(s)`);
-  const snapshot = buildIndexSnapshot(map);
+  // Triage judges each concept standalone — no need to ship the whole index.
+  const snapshot = 'You are triaging concepts against the granularity bar. Judge each on its own terms; the full map index is not needed for this task.';
   let floored = 0;
   for (let i = 0; i < shallow.length; i += 50) {
     const batch = shallow.slice(i, i + 50);
