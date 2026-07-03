@@ -1,0 +1,8 @@
+node_modules/
+.env
+key.env
+*.env
+!.env.example
+# extracted paper text is a re-fetchable cache; the map itself stays tracked
+data/papers/
+*.tmp

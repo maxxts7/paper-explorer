@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Atlas Reader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%BA%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/library">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <span class="brand-name">Atlas<span class="brand-sub">Reader</span></span>
+    </a>
+    <div class="search" id="search-root">
+      <input id="search" type="search" placeholder="Search papers and concepts…" autocomplete="off"
+             aria-label="Search papers and concepts" />
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <nav class="tabs" aria-label="Views">
+      <a href="#/library" data-tab="library">Library</a>
+      <a href="#/graph" data-tab="graph">Graph</a>
+      <a href="#/dashboard" data-tab="dashboard">Dashboard</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <aside id="drawer" class="drawer" hidden aria-label="Concept card"></aside>
+  <div id="drawer-scrim" class="drawer-scrim" hidden></div>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "comment": "Example branch source: explicit papers and/or arXiv queries, processed oldest-first in light mode (mostly linking, breakdown happens lazily when a reader drills in).",
+  "mode": "branch",
+  "papers": [
+    { "arxivId": "1607.06450", "title": "Layer Normalization" },
+    { "arxivId": "1508.07909", "title": "Neural Machine Translation of Rare Words with Subword Units (BPE)" }
+  ],
+  "arxivQueries": [],
+  "maxResultsPerQuery": 20
+}

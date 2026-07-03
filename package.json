@@ -1,0 +1,20 @@
+{
+  "name": "atlas-reader",
+  "version": "0.1.0",
+  "description": "Personal paper reader over a single shared concept map, built autonomously by Claude Haiku",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "ingest": "node pipeline/ingest.js",
+    "sweep": "node pipeline/sweep.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.60.0",
+    "express": "^4.21.0",
+    "pdf-parse": "^1.1.1"
+  }
+}

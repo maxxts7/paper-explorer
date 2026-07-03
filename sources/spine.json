@@ -1,0 +1,45 @@
+{
+  "comment": "Seed of the spine: the load-bearing papers, in processing order. The list stays open at the top — `node pipeline/ingest.js spine --propose` lets Haiku append what the map still can't support.",
+  "papers": [
+    {
+      "title": "Improving Language Understanding by Generative Pre-Training (GPT-1)",
+      "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+      "year": 2018
+    },
+    {
+      "title": "Language Models are Unsupervised Multitask Learners (GPT-2)",
+      "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+      "year": 2019
+    },
+    {
+      "title": "Scaling Laws for Neural Language Models",
+      "arxivId": "2001.08361",
+      "year": 2020
+    },
+    {
+      "title": "Language Models are Few-Shot Learners (GPT-3)",
+      "arxivId": "2005.14165",
+      "year": 2020
+    },
+    {
+      "title": "Training language models to follow instructions with human feedback (InstructGPT)",
+      "arxivId": "2203.02155",
+      "year": 2022
+    },
+    {
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "arxivId": "2201.11903",
+      "year": 2022
+    },
+    {
+      "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+      "arxivId": "2408.03314",
+      "year": 2024
+    },
+    {
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "arxivId": "2501.12948",
+      "year": 2025
+    }
+  ]
+}
