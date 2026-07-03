@@ -1,4 +1,1115 @@
 {
   "version": 1,
-  "runs": []
+  "runs": [
+    {
+      "id": "run-mr4ozzvu",
+      "kind": "bootstrap",
+      "label": "Attention Is All You Need",
+      "startedAt": "2026-07-03T08:49:48.138Z",
+      "finishedAt": "2026-07-03T09:22:16.264Z",
+      "status": "done-with-failures",
+      "calls": 121,
+      "inputTokens": 964033,
+      "outputTokens": 188334,
+      "cacheReadTokens": 1703366,
+      "cacheWriteTokens": 28928,
+      "costUSD": 2.1122,
+      "failures": [
+        {
+          "at": "2026-07-03T08:51:10.160Z",
+          "message": "edge from transformer: unknown target \"Residual Connection\""
+        },
+        {
+          "at": "2026-07-03T08:51:10.165Z",
+          "message": "edge from transformer: unknown target \"Layer Normalization\""
+        },
+        {
+          "at": "2026-07-03T08:51:10.170Z",
+          "message": "edge from transformer: unknown target \"Dropout\""
+        },
+        {
+          "at": "2026-07-03T08:51:10.175Z",
+          "message": "edge from scaled-dot-product-attention: unknown target \"Dot-Product Attention\""
+        },
+        {
+          "at": "2026-07-03T08:51:10.179Z",
+          "message": "edge from scaled-dot-product-attention: unknown target \"Softmax\""
+        },
+        {
+          "at": "2026-07-03T08:51:10.185Z",
+          "message": "edge from multi-head-attention: unknown target \"Linear Projection\""
+        },
+        {
+          "at": "2026-07-03T08:51:10.190Z",
+          "message": "edge from self-attention: unknown target \"Convolutional Neural Networks\""
+        },
+        {
+          "at": "2026-07-03T08:51:10.196Z",
+          "message": "edge from positional-encoding: unknown target \"Token Embedding\""
+        },
+        {
+          "at": "2026-07-03T08:51:10.200Z",
+          "message": "edge from position-wise-feed-forward-network: unknown target \"ReLU Activation\""
+        },
+        {
+          "at": "2026-07-03T08:51:10.205Z",
+          "message": "edge from learning-rate-warmup: unknown target \"Adam Optimizer\""
+        },
+        {
+          "at": "2026-07-03T08:51:10.210Z",
+          "message": "edge from dropout-in-residual-blocks: unknown target \"Dropout\""
+        },
+        {
+          "at": "2026-07-03T08:51:10.215Z",
+          "message": "edge from recurrent-neural-networks: unknown target \"Sequential Computation\""
+        },
+        {
+          "at": "2026-07-03T08:51:10.220Z",
+          "message": "edge from convolutional-neural-networks-for-sequence-modeling: unknown target \"Dilated Convolution\""
+        },
+        {
+          "at": "2026-07-03T08:51:10.226Z",
+          "message": "edge from attention-mechanism: unknown target \"Dot-Product Attention\""
+        },
+        {
+          "at": "2026-07-03T08:52:35.066Z",
+          "message": "decompose positional-encoding: unresolvable part token-embeddings"
+        },
+        {
+          "at": "2026-07-03T08:52:35.072Z",
+          "message": "decompose positional-encoding: unresolvable part embedding-layers-in-transformers"
+        },
+        {
+          "at": "2026-07-03T08:52:57.463Z",
+          "message": "decompose edge position-wise-feed-forward-network -> position-wise-feed-forward-network: edge rejected: position-wise-feed-forward-network -> position-wise-feed-forward-network would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:53:18.683Z",
+          "message": "decompose learning-rate-warmup: unresolvable part adam-optimizer"
+        },
+        {
+          "at": "2026-07-03T08:53:18.690Z",
+          "message": "decompose learning-rate-warmup: unresolvable part stochastic-gradient-descent"
+        },
+        {
+          "at": "2026-07-03T08:53:39.203Z",
+          "message": "decompose label-smoothing: unresolvable part cross-entropy-as-a-formula"
+        },
+        {
+          "at": "2026-07-03T08:53:39.209Z",
+          "message": "decompose label-smoothing: unresolvable part one-hot-encoding"
+        },
+        {
+          "at": "2026-07-03T08:54:00.200Z",
+          "message": "decompose edge dropout-in-residual-blocks -> dropout-in-residual-blocks: edge rejected: dropout-in-residual-blocks -> dropout-in-residual-blocks would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:54:00.205Z",
+          "message": "decompose dropout-in-residual-blocks: unresolvable part overfitting"
+        },
+        {
+          "at": "2026-07-03T08:54:27.800Z",
+          "message": "decompose edge encoder-decoder-architecture -> sequence-to-sequence-learning: edge rejected: encoder-decoder-architecture -> sequence-to-sequence-learning would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:54:51.786Z",
+          "message": "decompose recurrent-neural-networks: unresolvable part sequential-computation"
+        },
+        {
+          "at": "2026-07-03T08:54:51.793Z",
+          "message": "decompose recurrent-neural-networks: unresolvable part backpropagation"
+        },
+        {
+          "at": "2026-07-03T08:54:51.798Z",
+          "message": "decompose recurrent-neural-networks: unresolvable part sigmoid-function"
+        },
+        {
+          "at": "2026-07-03T08:54:51.803Z",
+          "message": "decompose recurrent-neural-networks: unresolvable part tanh-activation"
+        },
+        {
+          "at": "2026-07-03T08:55:09.924Z",
+          "message": "decompose edge convolutional-neural-networks-for-sequence-modeling -> convolutional-neural-networks-for-sequence-modeling: edge rejected: convolutional-neural-networks-for-sequence-modeling -> convolutional-neural-networks-for-sequence-modeling would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:55:33.506Z",
+          "message": "decompose attention-mechanism: unresolvable part additive-attention"
+        },
+        {
+          "at": "2026-07-03T08:55:49.372Z",
+          "message": "decompose edge causal-masking -> self-attention: edge rejected: causal-masking -> self-attention would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:55:57.957Z",
+          "message": "decompose edge autoregressive-decoding -> causal-masking: edge rejected: autoregressive-decoding -> causal-masking would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:56:16.139Z",
+          "message": "decompose edge path-length-in-neural-networks -> convolutional-neural-networks-for-sequence-modeling: edge rejected: path-length-in-neural-networks -> convolutional-neural-networks-for-sequence-modeling would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:56:36.718Z",
+          "message": "decompose vanishing-gradient-problem: unresolvable part backpropagation"
+        },
+        {
+          "at": "2026-07-03T08:56:36.723Z",
+          "message": "decompose edge vanishing-gradient-problem -> recurrent-neural-networks: edge rejected: vanishing-gradient-problem -> recurrent-neural-networks would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:56:53.517Z",
+          "message": "decompose edge model-ablation-study -> model-ablation-study: edge rejected: model-ablation-study -> model-ablation-study would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:56:53.524Z",
+          "message": "decompose model-ablation-study: unresolvable part architectural-component-variation"
+        },
+        {
+          "at": "2026-07-03T08:57:11.298Z",
+          "message": "decompose edge residual-connections-in-transformers -> residual-connections-in-transformers: edge rejected: residual-connections-in-transformers -> residual-connections-in-transformers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:57:11.303Z",
+          "message": "decompose residual-connections-in-transformers: unresolvable part identity-mapping"
+        },
+        {
+          "at": "2026-07-03T08:57:11.309Z",
+          "message": "decompose residual-connections-in-transformers: unresolvable part skip-connection"
+        },
+        {
+          "at": "2026-07-03T08:57:11.314Z",
+          "message": "decompose edge residual-connections-in-transformers -> position-wise-feed-forward-network: edge rejected: residual-connections-in-transformers -> position-wise-feed-forward-network would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:57:27.618Z",
+          "message": "decompose edge layer-normalization-in-transformers -> residual-connections-in-transformers: edge rejected: layer-normalization-in-transformers -> residual-connections-in-transformers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:57:44.399Z",
+          "message": "decompose edge stacking-identical-layers -> transformer: edge rejected: stacking-identical-layers -> transformer would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:57:44.404Z",
+          "message": "decompose edge stacking-identical-layers -> position-wise-feed-forward-network: edge rejected: stacking-identical-layers -> position-wise-feed-forward-network would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:57:44.410Z",
+          "message": "decompose edge stacking-identical-layers -> residual-connections-in-transformers: edge rejected: stacking-identical-layers -> residual-connections-in-transformers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:57:44.415Z",
+          "message": "decompose edge stacking-identical-layers -> layer-normalization-in-transformers: edge rejected: stacking-identical-layers -> layer-normalization-in-transformers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:57:59.595Z",
+          "message": "decompose edge scaling-by-inverse-square-root-of-dimension -> scaling-by-inverse-square-root-of-dimension: edge rejected: scaling-by-inverse-square-root-of-dimension -> scaling-by-inverse-square-root-of-dimension would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:58:25.300Z",
+          "message": "decompose edge concatenation-and-output-projection -> concatenation-and-output-projection: edge rejected: concatenation-and-output-projection -> concatenation-and-output-projection would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:58:25.306Z",
+          "message": "decompose edge concatenation-and-output-projection -> multi-head-attention: edge rejected: concatenation-and-output-projection -> multi-head-attention would create a cycle"
+        },
+        {
+          "at": "2026-07-03T08:58:50.041Z",
+          "message": "decompose subspace-projection-and-dimensionality-reduction: unresolvable part dimensionality-reduction-and-computational-efficiency"
+        },
+        {
+          "at": "2026-07-03T08:59:04.173Z",
+          "message": "decompose averaging-problem-in-single-head-attention: unresolvable part representational-collapse-from-dimensionality"
+        },
+        {
+          "at": "2026-07-03T08:59:04.179Z",
+          "message": "decompose averaging-problem-in-single-head-attention: unresolvable part single-attention-head"
+        },
+        {
+          "at": "2026-07-03T09:00:03.327Z",
+          "message": "decompose edge relative-position-linear-representability -> geometric-frequency-progression: edge rejected: relative-position-linear-representability -> geometric-frequency-progression would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:00:03.333Z",
+          "message": "decompose edge relative-position-linear-representability -> dimension-position-index-mapping: edge rejected: relative-position-linear-representability -> dimension-position-index-mapping would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:00:13.284Z",
+          "message": "decompose edge fixed-parameter-free-position-representation -> geometric-frequency-progression: edge rejected: fixed-parameter-free-position-representation -> geometric-frequency-progression would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:01:15.913Z",
+          "message": "decompose edge position-independence-and-identical-application -> position-independence-and-identical-application: edge rejected: no explanation"
+        },
+        {
+          "at": "2026-07-03T09:02:19.051Z",
+          "message": "decompose edge feed-forward-network-as-non-linearity-injection -> position-wise-feed-forward-network: edge rejected: feed-forward-network-as-non-linearity-injection -> position-wise-feed-forward-network would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:02:19.057Z",
+          "message": "decompose edge feed-forward-network-as-non-linearity-injection -> feed-forward-network-as-non-linearity-injection: edge rejected: feed-forward-network-as-non-linearity-injection -> feed-forward-network-as-non-linearity-injection would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:02:47.918Z",
+          "message": "decompose inverse-square-root-decay-phase: unresolvable part inverse-square-root-function"
+        },
+        {
+          "at": "2026-07-03T09:03:03.598Z",
+          "message": "decompose edge model-dimension-scaling -> learning-rate-warmup: edge rejected: model-dimension-scaling -> learning-rate-warmup would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:03:03.603Z",
+          "message": "decompose edge model-dimension-scaling -> inverse-square-root-decay-phase: edge rejected: model-dimension-scaling -> inverse-square-root-decay-phase would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:03:32.108Z",
+          "message": "decompose gradient-stability-at-initialization: unresolvable part random-weight-initialization"
+        },
+        {
+          "at": "2026-07-03T09:03:32.115Z",
+          "message": "decompose edge gradient-stability-at-initialization -> learning-rate-warmup: edge rejected: gradient-stability-at-initialization -> learning-rate-warmup would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:03:46.292Z",
+          "message": "decompose edge loss-landscape-geometry-adaptation -> loss-landscape-geometry-adaptation: edge rejected: loss-landscape-geometry-adaptation -> loss-landscape-geometry-adaptation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:03:46.298Z",
+          "message": "decompose edge loss-landscape-geometry-adaptation -> linear-warmup-phase: edge rejected: loss-landscape-geometry-adaptation -> linear-warmup-phase would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:04:03.877Z",
+          "message": "decompose overconfidence-in-neural-networks: unresolvable part cross-entropy-loss"
+        },
+        {
+          "at": "2026-07-03T09:04:03.882Z",
+          "message": "decompose overconfidence-in-neural-networks: unresolvable part one-hot-vector"
+        },
+        {
+          "at": "2026-07-03T09:04:03.887Z",
+          "message": "decompose overconfidence-in-neural-networks: unresolvable part network-capacity"
+        },
+        {
+          "at": "2026-07-03T09:04:03.892Z",
+          "message": "decompose overconfidence-in-neural-networks: unresolvable part training-time-and-convergence"
+        },
+        {
+          "at": "2026-07-03T09:04:03.896Z",
+          "message": "decompose edge overconfidence-in-neural-networks -> label-smoothing: edge rejected: overconfidence-in-neural-networks -> label-smoothing would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:04:16.527Z",
+          "message": "concept probability-mass-redistribution created with missing explanations"
+        },
+        {
+          "at": "2026-07-03T09:04:16.534Z",
+          "message": "concept target-class-probability-concentration created with missing explanations"
+        },
+        {
+          "at": "2026-07-03T09:04:16.540Z",
+          "message": "concept uniform-distribution-over-non-target-classes created with missing explanations"
+        },
+        {
+          "at": "2026-07-03T09:04:30.976Z",
+          "message": "decompose edge regularization-via-target-softening -> regularization-via-target-softening: edge rejected: no explanation"
+        },
+        {
+          "at": "2026-07-03T09:04:44.247Z",
+          "message": "decompose edge distribution-smoothing-parameter -> label-smoothing: edge rejected: distribution-smoothing-parameter -> label-smoothing would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:04:44.253Z",
+          "message": "decompose edge distribution-smoothing-parameter -> regularization-via-target-softening: edge rejected: distribution-smoothing-parameter -> regularization-via-target-softening would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:04:59.696Z",
+          "message": "decompose edge perplexity-versus-task-accuracy-trade-off -> label-smoothing: edge rejected: perplexity-versus-task-accuracy-trade-off -> label-smoothing would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:04:59.704Z",
+          "message": "decompose edge perplexity-versus-task-accuracy-trade-off -> regularization-via-target-softening: edge rejected: perplexity-versus-task-accuracy-trade-off -> regularization-via-target-softening would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:05:12.615Z",
+          "message": "decompose edge stochastic-neuron-zeroing -> stochastic-neuron-zeroing: edge rejected: stochastic-neuron-zeroing -> stochastic-neuron-zeroing would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:05:23.815Z",
+          "message": "decompose embedding-and-positional-encoding-dropout: unresolvable part token-embeddings"
+        },
+        {
+          "at": "2026-07-03T09:05:33.858Z",
+          "message": "decompose edge hyperparameter-dropout-rate -> stochastic-neuron-zeroing: edge rejected: hyperparameter-dropout-rate -> stochastic-neuron-zeroing would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:05:33.863Z",
+          "message": "decompose edge hyperparameter-dropout-rate -> embedding-and-positional-encoding-dropout: edge rejected: hyperparameter-dropout-rate -> embedding-and-positional-encoding-dropout would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:05:48.871Z",
+          "message": "decompose edge training-inference-dropout-asymmetry -> dropout-in-residual-blocks: edge rejected: training-inference-dropout-asymmetry -> dropout-in-residual-blocks would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:05:48.876Z",
+          "message": "decompose edge training-inference-dropout-asymmetry -> stochastic-neuron-zeroing: edge rejected: training-inference-dropout-asymmetry -> stochastic-neuron-zeroing would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:05:48.881Z",
+          "message": "decompose edge training-inference-dropout-asymmetry -> training-inference-dropout-asymmetry: edge rejected: no explanation"
+        },
+        {
+          "at": "2026-07-03T09:06:09.861Z",
+          "message": "decompose edge co-adaptation-prevention-through-noise-injection -> stochastic-neuron-zeroing: edge rejected: co-adaptation-prevention-through-noise-injection -> stochastic-neuron-zeroing would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:06:09.868Z",
+          "message": "concept overfitting created with missing explanations"
+        },
+        {
+          "at": "2026-07-03T09:06:23.591Z",
+          "message": "decompose edge context-vector -> encoder-decoder-architecture: edge rejected: context-vector -> encoder-decoder-architecture would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:06:23.596Z",
+          "message": "decompose edge context-vector -> sequence-to-sequence-learning: edge rejected: context-vector -> sequence-to-sequence-learning would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:06:39.807Z",
+          "message": "decompose edge token-by-token-output-generation -> autoregressive-decoding: edge rejected: token-by-token-output-generation -> autoregressive-decoding would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:06:52.363Z",
+          "message": "decompose edge input-output-sequence-transduction -> sequence-to-sequence-learning: edge rejected: input-output-sequence-transduction -> sequence-to-sequence-learning would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:05.978Z",
+          "message": "decompose edge variable-length-output-sequences -> autoregressive-decoding: edge rejected: variable-length-output-sequences -> autoregressive-decoding would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:05.985Z",
+          "message": "decompose edge variable-length-output-sequences -> token-by-token-output-generation: edge rejected: variable-length-output-sequences -> token-by-token-output-generation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:17.956Z",
+          "message": "decompose encoder-decoder-information-flow: unresolvable part encoder-decoder-attention"
+        },
+        {
+          "at": "2026-07-03T09:07:17.962Z",
+          "message": "decompose edge encoder-decoder-information-flow -> autoregressive-decoding: edge rejected: encoder-decoder-information-flow -> autoregressive-decoding would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:17.967Z",
+          "message": "decompose edge encoder-decoder-information-flow -> input-output-sequence-transduction: edge rejected: encoder-decoder-information-flow -> input-output-sequence-transduction would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:26.060Z",
+          "message": "decompose edge encoder-component -> sequence-to-sequence-learning: edge rejected: encoder-component -> sequence-to-sequence-learning would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:26.065Z",
+          "message": "decompose edge encoder-component -> stacking-identical-layers: edge rejected: encoder-component -> stacking-identical-layers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:26.070Z",
+          "message": "decompose edge encoder-component -> self-attention: edge rejected: encoder-component -> self-attention would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:26.076Z",
+          "message": "decompose edge encoder-component -> position-wise-feed-forward-network: edge rejected: encoder-component -> position-wise-feed-forward-network would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:26.081Z",
+          "message": "decompose edge encoder-component -> residual-connections-in-transformers: edge rejected: encoder-component -> residual-connections-in-transformers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:26.087Z",
+          "message": "decompose edge encoder-component -> layer-normalization-in-transformers: edge rejected: encoder-component -> layer-normalization-in-transformers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:34.344Z",
+          "message": "decompose edge decoder-component -> autoregressive-decoding: edge rejected: decoder-component -> autoregressive-decoding would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:34.349Z",
+          "message": "decompose edge decoder-component -> encoder-decoder-architecture: edge rejected: decoder-component -> encoder-decoder-architecture would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:34.354Z",
+          "message": "decompose edge decoder-component -> causal-masking: edge rejected: decoder-component -> causal-masking would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:34.360Z",
+          "message": "decompose edge decoder-component -> position-wise-feed-forward-network: edge rejected: decoder-component -> position-wise-feed-forward-network would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:34.365Z",
+          "message": "decompose edge decoder-component -> residual-connections-in-transformers: edge rejected: decoder-component -> residual-connections-in-transformers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:34.369Z",
+          "message": "decompose edge decoder-component -> layer-normalization-in-transformers: edge rejected: decoder-component -> layer-normalization-in-transformers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:34.375Z",
+          "message": "decompose edge decoder-component -> stacking-identical-layers: edge rejected: decoder-component -> stacking-identical-layers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:49.700Z",
+          "message": "decompose edge hidden-state-update-rule -> recurrent-neural-networks: edge rejected: hidden-state-update-rule -> recurrent-neural-networks would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:07:49.705Z",
+          "message": "decompose edge hidden-state-update-rule -> hidden-state-update-rule: edge rejected: hidden-state-update-rule -> hidden-state-update-rule would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:08:04.349Z",
+          "message": "decompose long-short-term-memory-lstm: unresolvable part elementwise-multiplication"
+        },
+        {
+          "at": "2026-07-03T09:08:21.663Z",
+          "message": "decompose edge gated-recurrent-unit-gru -> recurrent-neural-networks: edge rejected: gated-recurrent-unit-gru -> recurrent-neural-networks would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:08:41.515Z",
+          "message": "decompose gating-mechanism: unresolvable part sigmoid-function"
+        },
+        {
+          "at": "2026-07-03T09:08:41.521Z",
+          "message": "decompose gating-mechanism: unresolvable part element-wise-multiplication"
+        },
+        {
+          "at": "2026-07-03T09:08:56.791Z",
+          "message": "decompose memory-cell-lstm: unresolvable part element-wise-multiplication"
+        },
+        {
+          "at": "2026-07-03T09:09:18.547Z",
+          "message": "decompose edge kernel-size-and-receptive-field -> convolutional-neural-networks-for-sequence-modeling: edge rejected: kernel-size-and-receptive-field -> convolutional-neural-networks-for-sequence-modeling would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:09:33.740Z",
+          "message": "decompose edge dilated-convolution -> path-length-in-neural-networks: edge rejected: dilated-convolution -> path-length-in-neural-networks would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:09:33.747Z",
+          "message": "decompose edge dilated-convolution -> kernel-size-and-receptive-field: edge rejected: dilated-convolution -> kernel-size-and-receptive-field would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:09:42.549Z",
+          "message": "decompose edge parallel-position-processing -> convolutional-neural-networks-for-sequence-modeling: edge rejected: parallel-position-processing -> convolutional-neural-networks-for-sequence-modeling would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:10:02.276Z",
+          "message": "decompose edge computational-complexity-versus-path-length-trade-off -> convolutional-neural-networks-for-sequence-modeling: edge rejected: computational-complexity-versus-path-length-trade-off -> convolutional-neural-networks-for-sequence-modeling would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:10:15.108Z",
+          "message": "decompose edge attention-as-information-selection -> context-vector: edge rejected: attention-as-information-selection -> context-vector would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:10:24.765Z",
+          "message": "decompose edge compatibility-function -> query-key-value-projection: edge rejected: compatibility-function -> query-key-value-projection would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:11:01.080Z",
+          "message": "decompose edge attention-weight-matrix -> query-key-value-projection: edge rejected: attention-weight-matrix -> query-key-value-projection would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:11:11.348Z",
+          "message": "decompose edge illegal-position-masking -> attention-weight-matrix: edge rejected: illegal-position-masking -> attention-weight-matrix would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:11:11.353Z",
+          "message": "decompose edge illegal-position-masking -> causal-masking: edge rejected: illegal-position-masking -> causal-masking would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:11:11.357Z",
+          "message": "decompose edge illegal-position-masking -> autoregressive-decoding: edge rejected: illegal-position-masking -> autoregressive-decoding would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:11:23.596Z",
+          "message": "decompose edge negative-infinity-masking-trick -> attention-weight-matrix: edge rejected: negative-infinity-masking-trick -> attention-weight-matrix would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:11:23.602Z",
+          "message": "decompose edge negative-infinity-masking-trick -> causal-masking: edge rejected: negative-infinity-masking-trick -> causal-masking would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:11:23.608Z",
+          "message": "decompose edge negative-infinity-masking-trick -> illegal-position-masking: edge rejected: negative-infinity-masking-trick -> illegal-position-masking would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:11:37.440Z",
+          "message": "decompose edge feedback-of-generated-token-to-next-step -> autoregressive-decoding: edge rejected: feedback-of-generated-token-to-next-step -> autoregressive-decoding would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:11:37.446Z",
+          "message": "decompose edge feedback-of-generated-token-to-next-step -> token-by-token-output-generation: edge rejected: feedback-of-generated-token-to-next-step -> token-by-token-output-generation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:11:37.451Z",
+          "message": "decompose edge feedback-of-generated-token-to-next-step -> self-attention: edge rejected: feedback-of-generated-token-to-next-step -> self-attention would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:11:37.456Z",
+          "message": "decompose edge feedback-of-generated-token-to-next-step -> causal-masking: edge rejected: feedback-of-generated-token-to-next-step -> causal-masking would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:12:01.922Z",
+          "message": "decompose gradient-flow-distance: unresolvable part backpropagation"
+        },
+        {
+          "at": "2026-07-03T09:12:15.049Z",
+          "message": "decompose edge long-range-dependency-learning -> path-length-in-neural-networks: edge rejected: long-range-dependency-learning -> path-length-in-neural-networks would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:12:15.057Z",
+          "message": "decompose edge long-range-dependency-learning -> gradient-flow-distance: edge rejected: long-range-dependency-learning -> gradient-flow-distance would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:12:15.064Z",
+          "message": "decompose edge long-range-dependency-learning -> self-attention: edge rejected: long-range-dependency-learning -> self-attention would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:12:24.549Z",
+          "message": "decompose edge partial-derivative-magnitude -> vanishing-gradient-problem: edge rejected: partial-derivative-magnitude -> vanishing-gradient-problem would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:12:24.555Z",
+          "message": "decompose edge partial-derivative-magnitude -> gradient-flow-distance: edge rejected: partial-derivative-magnitude -> gradient-flow-distance would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:12:42.008Z",
+          "message": "decompose edge exponential-gradient-decay -> partial-derivative-magnitude: edge rejected: exponential-gradient-decay -> partial-derivative-magnitude would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:12:42.016Z",
+          "message": "decompose edge exponential-gradient-decay -> vanishing-gradient-problem: edge rejected: exponential-gradient-decay -> vanishing-gradient-problem would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:12:54.551Z",
+          "message": "decompose edge long-sequence-unfolding -> recurrent-neural-networks: edge rejected: long-sequence-unfolding -> recurrent-neural-networks would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:12:54.558Z",
+          "message": "decompose long-sequence-unfolding: unresolvable part backpropagation"
+        },
+        {
+          "at": "2026-07-03T09:12:54.572Z",
+          "message": "decompose long-sequence-unfolding: unresolvable part backpropagation"
+        },
+        {
+          "at": "2026-07-03T09:12:54.579Z",
+          "message": "decompose edge long-sequence-unfolding -> gradient-flow-distance: edge rejected: long-sequence-unfolding -> gradient-flow-distance would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:13:01.982Z",
+          "message": "decompose early-layer-parameter-updates: unresolvable part backpropagation"
+        },
+        {
+          "at": "2026-07-03T09:13:01.990Z",
+          "message": "decompose early-layer-parameter-updates: unresolvable part learning-rate"
+        },
+        {
+          "at": "2026-07-03T09:13:01.997Z",
+          "message": "decompose edge early-layer-parameter-updates -> vanishing-gradient-problem: edge rejected: early-layer-parameter-updates -> vanishing-gradient-problem would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:13:13.858Z",
+          "message": "decompose sigmoid-and-tanh-activation-gradient-bounds: unresolvable part sigmoid-function"
+        },
+        {
+          "at": "2026-07-03T09:13:13.866Z",
+          "message": "decompose sigmoid-and-tanh-activation-gradient-bounds: unresolvable part tanh-activation"
+        },
+        {
+          "at": "2026-07-03T09:13:13.874Z",
+          "message": "decompose edge sigmoid-and-tanh-activation-gradient-bounds -> partial-derivative-magnitude: edge rejected: sigmoid-and-tanh-activation-gradient-bounds -> partial-derivative-magnitude would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:13:25.064Z",
+          "message": "decompose edge difficulty-learning-long-term-dependencies -> vanishing-gradient-problem: edge rejected: difficulty-learning-long-term-dependencies -> vanishing-gradient-problem would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:13:25.069Z",
+          "message": "decompose edge difficulty-learning-long-term-dependencies -> gradient-flow-distance: edge rejected: difficulty-learning-long-term-dependencies -> gradient-flow-distance would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:13:25.076Z",
+          "message": "decompose edge difficulty-learning-long-term-dependencies -> path-length-in-neural-networks: edge rejected: difficulty-learning-long-term-dependencies -> path-length-in-neural-networks would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:13:39.821Z",
+          "message": "decompose architectural-component-variation: unresolvable part architectural-component-isolation"
+        },
+        {
+          "at": "2026-07-03T09:13:39.829Z",
+          "message": "decompose edge architectural-component-variation -> model-ablation-study: edge rejected: architectural-component-variation -> model-ablation-study would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:13:59.260Z",
+          "message": "decompose edge hyperparameter-sensitivity-measurement -> model-ablation-study: edge rejected: hyperparameter-sensitivity-measurement -> model-ablation-study would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:14:11.890Z",
+          "message": "decompose edge controlled-experimental-baseline -> model-ablation-study: edge rejected: controlled-experimental-baseline -> model-ablation-study would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:14:26.525Z",
+          "message": "decompose edge performance-evaluation-under-fixed-conditions -> model-ablation-study: edge rejected: performance-evaluation-under-fixed-conditions -> model-ablation-study would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:14:51.679Z",
+          "message": "decompose edge multi-metric-evaluation-in-ablation -> model-ablation-study: edge rejected: multi-metric-evaluation-in-ablation -> model-ablation-study would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:15:10.544Z",
+          "message": "decompose edge additive-skip-connection -> residual-connections-in-transformers: edge rejected: additive-skip-connection -> residual-connections-in-transformers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:15:10.553Z",
+          "message": "decompose edge additive-skip-connection -> gradient-flow-distance: edge rejected: additive-skip-connection -> gradient-flow-distance would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:15:24.695Z",
+          "message": "decompose edge activation-distribution-stabilization -> gradient-flow-distance: edge rejected: activation-distribution-stabilization -> gradient-flow-distance would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:15:37.981Z",
+          "message": "decompose edge per-example-feature-normalization -> activation-distribution-stabilization: edge rejected: per-example-feature-normalization -> activation-distribution-stabilization would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:15:37.988Z",
+          "message": "decompose edge per-example-feature-normalization -> per-example-feature-normalization: edge rejected: per-example-feature-normalization -> per-example-feature-normalization would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:15:54.542Z",
+          "message": "decompose edge affine-transformation-after-normalization -> affine-transformation-after-normalization: edge rejected: affine-transformation-after-normalization -> affine-transformation-after-normalization would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:16:03.222Z",
+          "message": "decompose edge training-stability-through-intermediate-scaling -> gradient-flow-distance: edge rejected: training-stability-through-intermediate-scaling -> gradient-flow-distance would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:16:03.230Z",
+          "message": "decompose edge training-stability-through-intermediate-scaling -> activation-distribution-stabilization: edge rejected: training-stability-through-intermediate-scaling -> activation-distribution-stabilization would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:16:21.617Z",
+          "message": "decompose edge parameter-sharing-via-identical-layers -> stacking-identical-layers: edge rejected: parameter-sharing-via-identical-layers -> stacking-identical-layers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:16:21.625Z",
+          "message": "decompose edge parameter-sharing-via-identical-layers -> query-key-value-projection: edge rejected: parameter-sharing-via-identical-layers -> query-key-value-projection would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:16:21.631Z",
+          "message": "decompose edge parameter-sharing-via-identical-layers -> position-wise-feed-forward-network: edge rejected: parameter-sharing-via-identical-layers -> position-wise-feed-forward-network would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:16:21.638Z",
+          "message": "decompose edge parameter-sharing-via-identical-layers -> layer-normalization-in-transformers: edge rejected: parameter-sharing-via-identical-layers -> layer-normalization-in-transformers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:16:21.653Z",
+          "message": "decompose parameter-sharing-via-identical-layers: unresolvable part learnable-output-projection-matrix"
+        },
+        {
+          "at": "2026-07-03T09:16:38.218Z",
+          "message": "decompose edge depth-wise-sequential-composition -> stacking-identical-layers: edge rejected: depth-wise-sequential-composition -> stacking-identical-layers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:16:38.225Z",
+          "message": "decompose edge depth-wise-sequential-composition -> layer-normalization-in-transformers: edge rejected: depth-wise-sequential-composition -> layer-normalization-in-transformers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:16:38.231Z",
+          "message": "decompose edge depth-wise-sequential-composition -> residual-connections-in-transformers: edge rejected: depth-wise-sequential-composition -> residual-connections-in-transformers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:16:38.237Z",
+          "message": "decompose edge depth-wise-sequential-composition -> encoder-decoder-architecture: edge rejected: depth-wise-sequential-composition -> encoder-decoder-architecture would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:16:38.243Z",
+          "message": "decompose edge depth-wise-sequential-composition -> path-length-in-neural-networks: edge rejected: depth-wise-sequential-composition -> path-length-in-neural-networks would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:16:52.944Z",
+          "message": "decompose edge model-capacity-increase-via-layer-multiplication -> stacking-identical-layers: edge rejected: model-capacity-increase-via-layer-multiplication -> stacking-identical-layers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:16:52.949Z",
+          "message": "decompose edge model-capacity-increase-via-layer-multiplication -> parameter-sharing-via-identical-layers: edge rejected: model-capacity-increase-via-layer-multiplication -> parameter-sharing-via-identical-layers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:16:52.958Z",
+          "message": "decompose model-capacity-increase-via-layer-multiplication: unresolvable part learned-parameter-matrix"
+        },
+        {
+          "at": "2026-07-03T09:16:52.964Z",
+          "message": "decompose edge model-capacity-increase-via-layer-multiplication -> multi-head-attention: edge rejected: model-capacity-increase-via-layer-multiplication -> multi-head-attention would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:16:52.970Z",
+          "message": "decompose edge model-capacity-increase-via-layer-multiplication -> position-wise-feed-forward-network: edge rejected: model-capacity-increase-via-layer-multiplication -> position-wise-feed-forward-network would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:16:52.977Z",
+          "message": "decompose edge model-capacity-increase-via-layer-multiplication -> layer-normalization-in-transformers: edge rejected: model-capacity-increase-via-layer-multiplication -> layer-normalization-in-transformers would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:17:59.601Z",
+          "message": "decompose edge input-representation-reuse -> query-key-value-projection: edge rejected: input-representation-reuse -> query-key-value-projection would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:17:59.609Z",
+          "message": "decompose edge input-representation-reuse -> learned-subspace-basis: edge rejected: input-representation-reuse -> learned-subspace-basis would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:18:10.739Z",
+          "message": "decompose edge learned-output-projection-matrix -> concatenation-and-output-projection: edge rejected: learned-output-projection-matrix -> concatenation-and-output-projection would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:18:10.750Z",
+          "message": "decompose learned-output-projection-matrix: unresolvable part learned-parameter-matrix"
+        },
+        {
+          "at": "2026-07-03T09:18:10.760Z",
+          "message": "decompose edge learned-output-projection-matrix -> multi-head-attention: edge rejected: learned-output-projection-matrix -> multi-head-attention would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:18:27.098Z",
+          "message": "decompose edge independent-learned-parameters-per-head -> parallel-head-independence: edge rejected: independent-learned-parameters-per-head -> parallel-head-independence would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:18:27.106Z",
+          "message": "decompose edge independent-learned-parameters-per-head -> subspace-projection-and-dimensionality-reduction: edge rejected: independent-learned-parameters-per-head -> subspace-projection-and-dimensionality-reduction would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:18:44.658Z",
+          "message": "decompose edge learned-parameter-sharing-across-positions -> query-key-value-projection: edge rejected: learned-parameter-sharing-across-positions -> query-key-value-projection would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:19:01.451Z",
+          "message": "decompose edge computational-cost-proportional-to-reduced-dimension -> multi-head-attention: edge rejected: computational-cost-proportional-to-reduced-dimension -> multi-head-attention would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:19:01.457Z",
+          "message": "decompose edge computational-cost-proportional-to-reduced-dimension -> scaled-dot-product-attention: edge rejected: computational-cost-proportional-to-reduced-dimension -> scaled-dot-product-attention would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:19:01.463Z",
+          "message": "decompose edge computational-cost-proportional-to-reduced-dimension -> query-key-value-projection: edge rejected: computational-cost-proportional-to-reduced-dimension -> query-key-value-projection would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:19:01.471Z",
+          "message": "decompose edge computational-cost-proportional-to-reduced-dimension -> parallel-head-independence: edge rejected: computational-cost-proportional-to-reduced-dimension -> parallel-head-independence would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:19:16.106Z",
+          "message": "decompose edge specialization-loss-in-output-representation -> averaging-problem-in-single-head-attention: edge rejected: specialization-loss-in-output-representation -> averaging-problem-in-single-head-attention would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:19:30.543Z",
+          "message": "decompose edge single-output-vector-bottleneck -> specialization-loss-in-output-representation: edge rejected: single-output-vector-bottleneck -> specialization-loss-in-output-representation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:19:30.549Z",
+          "message": "decompose edge single-output-vector-bottleneck -> averaging-problem-in-single-head-attention: edge rejected: single-output-vector-bottleneck -> averaging-problem-in-single-head-attention would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:19:53.165Z",
+          "message": "decompose edge inability-to-learn-multiple-attention-patterns-simultaneously -> single-output-vector-bottleneck: edge rejected: inability-to-learn-multiple-attention-patterns-simultaneously -> single-output-vector-bottleneck would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:19:53.171Z",
+          "message": "decompose edge inability-to-learn-multiple-attention-patterns-simultaneously -> specialization-loss-in-output-representation: edge rejected: inability-to-learn-multiple-attention-patterns-simultaneously -> specialization-loss-in-output-representation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:19:53.178Z",
+          "message": "decompose edge inability-to-learn-multiple-attention-patterns-simultaneously -> averaging-problem-in-single-head-attention: edge rejected: inability-to-learn-multiple-attention-patterns-simultaneously -> averaging-problem-in-single-head-attention would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:20:09.243Z",
+          "message": "decompose edge exponential-base-and-exponent-parameterization -> geometric-frequency-progression: edge rejected: exponential-base-and-exponent-parameterization -> geometric-frequency-progression would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:20:09.251Z",
+          "message": "decompose edge exponential-base-and-exponent-parameterization -> dimension-position-index-mapping: edge rejected: exponential-base-and-exponent-parameterization -> dimension-position-index-mapping would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:20:22.146Z",
+          "message": "decompose edge wavelength-range-and-scale-coverage -> geometric-frequency-progression: edge rejected: wavelength-range-and-scale-coverage -> geometric-frequency-progression would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:20:34.332Z",
+          "message": "decompose edge per-dimension-frequency-assignment -> dimension-position-index-mapping: edge rejected: per-dimension-frequency-assignment -> dimension-position-index-mapping would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:20:34.339Z",
+          "message": "decompose edge per-dimension-frequency-assignment -> wavelength-range-and-scale-coverage: edge rejected: per-dimension-frequency-assignment -> wavelength-range-and-scale-coverage would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:20:50.616Z",
+          "message": "decompose edge logarithmic-spacing-of-frequencies -> wavelength-range-and-scale-coverage: edge rejected: logarithmic-spacing-of-frequencies -> wavelength-range-and-scale-coverage would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:21:04.644Z",
+          "message": "decompose edge extrapolation-capacity-to-unseen-sequence-lengths -> geometric-frequency-progression: edge rejected: extrapolation-capacity-to-unseen-sequence-lengths -> geometric-frequency-progression would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:21:04.650Z",
+          "message": "decompose edge extrapolation-capacity-to-unseen-sequence-lengths -> dimension-position-index-mapping: edge rejected: extrapolation-capacity-to-unseen-sequence-lengths -> dimension-position-index-mapping would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:21:04.656Z",
+          "message": "decompose edge extrapolation-capacity-to-unseen-sequence-lengths -> fixed-parameter-free-position-representation: edge rejected: extrapolation-capacity-to-unseen-sequence-lengths -> fixed-parameter-free-position-representation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:21:19.195Z",
+          "message": "decompose edge sine-cosine-phase-offset-pairing -> dimension-position-index-mapping: edge rejected: sine-cosine-phase-offset-pairing -> dimension-position-index-mapping would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:21:19.202Z",
+          "message": "decompose edge sine-cosine-phase-offset-pairing -> geometric-frequency-progression: edge rejected: sine-cosine-phase-offset-pairing -> geometric-frequency-progression would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:21:19.211Z",
+          "message": "decompose edge sine-cosine-phase-offset-pairing -> relative-position-linear-representability: edge rejected: sine-cosine-phase-offset-pairing -> relative-position-linear-representability would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:21:36.286Z",
+          "message": "decompose position-offset-as-rotation-composition: unresolvable part linear-transformation"
+        },
+        {
+          "at": "2026-07-03T09:22:01.918Z",
+          "message": "decompose edge position-as-continuous-scalar-input -> dimension-position-index-mapping: edge rejected: position-as-continuous-scalar-input -> dimension-position-index-mapping would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:22:16.220Z",
+          "message": "decompose edge piecewise-linear-function -> relu-activation: edge rejected: piecewise-linear-function -> relu-activation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:22:16.255Z",
+          "message": "decomposition cap (120) reached; 164 concepts left shallow"
+        }
+      ]
+    },
+    {
+      "id": "run-mr4pkwiy",
+      "kind": "lazy-breakdown",
+      "label": "Long Short-Term Memory (LSTM)",
+      "startedAt": "2026-07-03T09:06:03.562Z",
+      "finishedAt": "2026-07-03T09:06:03.600Z",
+      "status": "failed",
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 0,
+      "costUSD": 0,
+      "failures": [
+        {
+          "at": "2026-07-03T09:06:03.594Z",
+          "message": "No Anthropic credentials. Put ANTHROPIC_API_KEY=sk-ant-... in a .env file at the project root (see .env.example)."
+        }
+      ]
+    },
+    {
+      "id": "run-mr4q87vs",
+      "kind": "deepen",
+      "label": "drain shallow concepts",
+      "startedAt": "2026-07-03T09:24:11.368Z",
+      "finishedAt": "2026-07-03T09:28:45.001Z",
+      "status": "done-with-failures",
+      "calls": 30,
+      "inputTokens": 32373,
+      "outputTokens": 26123,
+      "cacheReadTokens": 431317,
+      "cacheWriteTokens": 14873,
+      "costUSD": 0.2247,
+      "failures": [
+        {
+          "at": "2026-07-03T09:24:21.386Z",
+          "message": "decompose edge activation-function-non-linearity -> piecewise-linear-function: edge rejected: activation-function-non-linearity -> piecewise-linear-function would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:24:47.262Z",
+          "message": "decompose edge derivative-behavior-in-active-region -> relu-activation: edge rejected: derivative-behavior-in-active-region -> relu-activation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:24:47.271Z",
+          "message": "decompose edge derivative-behavior-in-active-region -> gradient-flow-distance: edge rejected: derivative-behavior-in-active-region -> gradient-flow-distance would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:24:52.893Z",
+          "message": "decompose edge position-independent-application -> position-independent-application: edge rejected: no explanation"
+        },
+        {
+          "at": "2026-07-03T09:25:04.551Z",
+          "message": "decompose edge dead-neuron-problem -> relu-activation: edge rejected: dead-neuron-problem -> relu-activation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:25:20.748Z",
+          "message": "decompose edge learnable-bias-vector -> linear-layer-with-bias: edge rejected: learnable-bias-vector -> linear-layer-with-bias would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:25:33.652Z",
+          "message": "decompose edge expansion-dimension -> position-wise-feed-forward-network: edge rejected: expansion-dimension -> position-wise-feed-forward-network would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:25:33.658Z",
+          "message": "decompose edge expansion-dimension -> bottleneck-and-expansion-structure: edge rejected: expansion-dimension -> bottleneck-and-expansion-structure would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:25:33.665Z",
+          "message": "decompose edge expansion-dimension -> feed-forward-network-as-non-linearity-injection: edge rejected: expansion-dimension -> feed-forward-network-as-non-linearity-injection would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:25:40.628Z",
+          "message": "decompose contraction-back-to-original-dimension: unresolvable part learned-parameter-matrix"
+        },
+        {
+          "at": "2026-07-03T09:25:40.636Z",
+          "message": "decompose edge contraction-back-to-original-dimension -> bottleneck-and-expansion-structure: edge rejected: contraction-back-to-original-dimension -> bottleneck-and-expansion-structure would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:25:53.828Z",
+          "message": "decompose edge reuse-of-weights-across-sequence-positions -> position-independence-and-identical-application: edge rejected: reuse-of-weights-across-sequence-positions -> position-independence-and-identical-application would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:25:53.835Z",
+          "message": "decompose edge reuse-of-weights-across-sequence-positions -> learned-parameter-sharing-across-positions: edge rejected: reuse-of-weights-across-sequence-positions -> learned-parameter-sharing-across-positions would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:26:14.815Z",
+          "message": "decompose edge equivalence-to-1-1-convolutions-applied-per-position -> position-wise-feed-forward-network: edge rejected: equivalence-to-1-1-convolutions-applied-per-position -> position-wise-feed-forward-network would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:26:14.821Z",
+          "message": "decompose edge equivalence-to-1-1-convolutions-applied-per-position -> kernel-size-and-receptive-field: edge rejected: equivalence-to-1-1-convolutions-applied-per-position -> kernel-size-and-receptive-field would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:26:36.532Z",
+          "message": "decompose edge linear-growth-of-learning-rate -> learning-rate-warmup: edge rejected: linear-growth-of-learning-rate -> learning-rate-warmup would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:26:36.539Z",
+          "message": "decompose edge linear-growth-of-learning-rate -> linear-warmup-phase: edge rejected: linear-growth-of-learning-rate -> linear-warmup-phase would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:26:36.546Z",
+          "message": "decompose linear-growth-of-learning-rate: unresolvable part step-number-as-schedule-variable"
+        },
+        {
+          "at": "2026-07-03T09:26:36.555Z",
+          "message": "decompose linear-growth-of-learning-rate: unresolvable part proportional-scaling-relationship"
+        },
+        {
+          "at": "2026-07-03T09:26:43.898Z",
+          "message": "decompose edge stochastic-gradient-descent -> stochastic-gradient-descent: edge rejected: no explanation"
+        },
+        {
+          "at": "2026-07-03T09:26:43.904Z",
+          "message": "decompose edge stochastic-gradient-descent -> learnable-parameter-matrix: edge rejected: stochastic-gradient-descent -> learnable-parameter-matrix would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:26:43.910Z",
+          "message": "decompose edge stochastic-gradient-descent -> learning-rate-warmup: edge rejected: stochastic-gradient-descent -> learning-rate-warmup would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:26:52.347Z",
+          "message": "decompose edge smooth-gradual-learning-rate-reduction -> piecewise-smooth-schedule-transition: edge rejected: smooth-gradual-learning-rate-reduction -> piecewise-smooth-schedule-transition would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:27:05.681Z",
+          "message": "decompose edge decreasing-rate-of-decay -> loss-landscape-geometry-adaptation: edge rejected: decreasing-rate-of-decay -> loss-landscape-geometry-adaptation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:27:11.476Z",
+          "message": "decompose edge representation-dimensionality-as-optimizer-input -> model-dimension-scaling: edge rejected: representation-dimensionality-as-optimizer-input -> model-dimension-scaling would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:27:11.485Z",
+          "message": "decompose edge representation-dimensionality-as-optimizer-input -> learning-rate-warmup: edge rejected: representation-dimensionality-as-optimizer-input -> learning-rate-warmup would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:27:11.494Z",
+          "message": "decompose edge representation-dimensionality-as-optimizer-input -> model-dimension-scaling: edge rejected: representation-dimensionality-as-optimizer-input -> model-dimension-scaling would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:27:20.133Z",
+          "message": "decompose edge gradient-magnitude-scaling-with-dimensionality -> partial-derivative-magnitude: edge rejected: gradient-magnitude-scaling-with-dimensionality -> partial-derivative-magnitude would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:27:20.139Z",
+          "message": "decompose edge gradient-magnitude-scaling-with-dimensionality -> gradient-stability-at-initialization: edge rejected: gradient-magnitude-scaling-with-dimensionality -> gradient-stability-at-initialization would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:27:28.122Z",
+          "message": "decompose edge minimum-operator-for-regime-selection -> piecewise-smooth-schedule-transition: edge rejected: minimum-operator-for-regime-selection -> piecewise-smooth-schedule-transition would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:27:39.426Z",
+          "message": "decompose edge mini-batch-gradient-noise -> mini-batch-gradient-noise: edge rejected: mini-batch-gradient-noise -> mini-batch-gradient-noise would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:27:51.773Z",
+          "message": "decompose edge parameter-magnitude-and-initialization-variance -> parameter-magnitude-and-initialization-variance: edge rejected: parameter-magnitude-and-initialization-variance -> parameter-magnitude-and-initialization-variance would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:28:05.192Z",
+          "message": "decompose edge aleatoric-uncertainty-in-data -> overconfidence-in-neural-networks: edge rejected: aleatoric-uncertainty-in-data -> overconfidence-in-neural-networks would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:28:25.068Z",
+          "message": "decompose edge loss-landscape-optimization-without-confidence-penalty -> overconfidence-in-neural-networks: edge rejected: loss-landscape-optimization-without-confidence-penalty -> overconfidence-in-neural-networks would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:28:32.238Z",
+          "message": "decompose edge probability-mass-redistribution -> soft-target-distribution: edge rejected: probability-mass-redistribution -> soft-target-distribution would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:28:37.858Z",
+          "message": "decompose edge target-class-probability-concentration -> target-class-probability-concentration: edge rejected: target-class-probability-concentration -> target-class-probability-concentration would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:28:44.971Z",
+          "message": "decompose edge uniform-distribution-over-non-target-classes -> label-smoothing: edge rejected: uniform-distribution-over-non-target-classes -> label-smoothing would create a cycle"
+        },
+        {
+          "at": "2026-07-03T09:28:44.978Z",
+          "message": "decompose edge uniform-distribution-over-non-target-classes -> probability-mass-redistribution: edge rejected: uniform-distribution-over-non-target-classes -> probability-mass-redistribution would create a cycle"
+        }
+      ]
+    },
+    {
+      "id": "run-mr4qgfo9",
+      "kind": "sweep",
+      "label": "granularity triage",
+      "startedAt": "2026-07-03T09:30:34.713Z",
+      "finishedAt": "2026-07-03T09:31:53.492Z",
+      "status": "done",
+      "calls": 4,
+      "inputTokens": 7484,
+      "outputTokens": 7847,
+      "cacheReadTokens": 47340,
+      "cacheWriteTokens": 15780,
+      "costUSD": 0.0712,
+      "failures": []
+    },
+    {
+      "id": "run-mr4qi4ih",
+      "kind": "sweep",
+      "label": "merge sweep over 10 pairs",
+      "startedAt": "2026-07-03T09:31:53.561Z",
+      "finishedAt": "2026-07-03T09:32:29.331Z",
+      "status": "done",
+      "calls": 10,
+      "inputTokens": 3853,
+      "outputTokens": 1629,
+      "cacheReadTokens": 112860,
+      "cacheWriteTokens": 48434,
+      "costUSD": 0.0838,
+      "failures": []
+    }
+  ]
 }
