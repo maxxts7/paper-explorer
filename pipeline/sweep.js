@@ -7,8 +7,9 @@
 //   node pipeline/sweep.js [--limit N]
 import { loadEnv } from '../lib/env.js';
 import { loadMap, saveMap } from '../lib/store.js';
-import { startRun, finishRun, recordFailure } from '../lib/haiku.js';
+import { startRun, finishRun, recordFailure, callHaiku } from '../lib/haiku.js';
 import { normalizeName } from '../lib/graph.js';
+import { buildIndexSnapshot, triageTask, triageSchema } from '../lib/prompts.js';
 import { checkAndMerge } from './process.js';
 
 loadEnv();
@@ -59,10 +60,56 @@ export function candidatePairs(map) {
   return pairs.sort((x, y) => y.score - x.score);
 }
 
+// Stage 0: triage every unexplored concept against the granularity bar.
+// Fragments get floored (kept nameable, never explained); real techniques
+// stay queued for later breakdown.
+async function triage(run) {
+  let map = loadMap();
+  const shallow = Object.values(map.concepts).filter((c) => !c.floor && !c.decomposed);
+  if (!shallow.length) return;
+  console.log(`triage: ${shallow.length} unexplored concept(s)`);
+  const snapshot = buildIndexSnapshot(map);
+  let floored = 0;
+  for (let i = 0; i < shallow.length; i += 50) {
+    const batch = shallow.slice(i, i + 50);
+    try {
+      const result = await callHaiku({
+        run, snapshot, paperText: null,
+        task: triageTask(batch),
+        schema: triageSchema
+      });
+      map = loadMap();
+      for (const d of result.decisions) {
+        const c = map.concepts[d.id];
+        if (!c || c.floor || c.decomposed) continue;
+        if (d.verdict === 'floor') {
+          c.floor = true;
+          c.floorReason = d.reason;
+          c.decomposed = true;
+          c.mechanism = '';
+          c.whyItMatters = '';
+          floored++;
+        }
+      }
+      saveMap(map);
+    } catch (err) {
+      recordFailure(run, `triage batch at ${i}: ${err.message}`);
+    }
+  }
+  console.log(`triage: floored ${floored}`);
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const limitIdx = args.indexOf('--limit');
   const limit = limitIdx !== -1 ? Number(args[limitIdx + 1]) : 25;
+  const skipTriage = args.includes('--no-triage');
+
+  if (!skipTriage) {
+    const triageRun = startRun('sweep', 'granularity triage');
+    await triage(triageRun);
+    finishRun(triageRun);
+  }
 
   const map = loadMap();
   const pairs = candidatePairs(map).slice(0, limit);

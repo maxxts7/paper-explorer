@@ -106,18 +106,34 @@ export function renderGraph(container, map, { paperId = null, onNodeClick } = {}
     }
   }
 
-  const layerH = 132;
+  // Wide layers wrap into multiple rows so the map stays navigable.
   const slotW = 148;
+  const rowH = 112;
+  const layerGap = 44;
+  const MAX_PER_ROW = 22;
   const widest = Math.max(...layers.map((l) => l.length));
-  const W = Math.max(900, widest * slotW + 160);
-  const H = (maxDepth + 1) * layerH + 130;
+  const W = Math.max(900, Math.min(widest, MAX_PER_ROW) * slotW + 160);
+
+  // Assign y bands top (deepest concepts) to bottom (the floor).
+  const bandTop = new Array(maxDepth + 1);
+  const bandRows = layers.map((l) => Math.max(1, Math.ceil(l.length / MAX_PER_ROW)));
+  let cursor = 60;
+  for (let d = maxDepth; d >= 0; d--) {
+    bandTop[d] = cursor;
+    cursor += bandRows[d] * rowH + layerGap;
+  }
+  const H = cursor + 60;
 
   const xy = new Map();
   layers.forEach((layer, d) => {
-    const y = 60 + (maxDepth - d) * layerH;
     layer.forEach((id, i) => {
-      const x = W / 2 + (i - (layer.length - 1) / 2) * slotW;
-      xy.set(id, { x, y });
+      const row = Math.floor(i / MAX_PER_ROW);
+      const rowLen = Math.min(MAX_PER_ROW, layer.length - row * MAX_PER_ROW);
+      const col = i % MAX_PER_ROW;
+      xy.set(id, {
+        x: W / 2 + (col - (rowLen - 1) / 2) * slotW,
+        y: bandTop[d] + row * rowH + rowH / 2
+      });
     });
   });
 
@@ -126,15 +142,14 @@ export function renderGraph(container, map, { paperId = null, onNodeClick } = {}
 
   // Elevation bands: deeper toward the floor, more sea-tinted.
   for (let d = 0; d <= maxDepth; d++) {
-    const y = 60 + (maxDepth - d) * layerH - layerH / 2;
     const t = maxDepth ? (maxDepth - d) / maxDepth : 1;
     el('rect', {
-      x: 0, y, width: W, height: layerH, class: 'band',
+      x: 0, y: bandTop[d] - layerGap / 2, width: W, height: bandRows[d] * rowH + layerGap, class: 'band',
       'fill-opacity': (0.015 + t * 0.05).toFixed(3)
     }, world);
   }
   // The floor is sea level.
-  const seaY = 60 + maxDepth * layerH + layerH / 2 - 6;
+  const seaY = bandTop[0] + bandRows[0] * rowH + layerGap / 2 - 6;
   el('line', { x1: 20, x2: W - 20, y1: seaY, y2: seaY, class: 'sea-line' }, world);
   const seaLabel = el('text', { x: 26, y: seaY + 16, class: 'band-label' }, world);
   seaLabel.textContent = 'the floor · classical ground — named, never explained';
@@ -166,17 +181,18 @@ export function renderGraph(container, map, { paperId = null, onNodeClick } = {}
     g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } });
   }
 
-  // Pan & zoom on the world group.
-  const view = { x: 0, y: 0, k: 1 };
+  // Pan & zoom on the world group. The viewBox spans W horizontally; `unit`
+  // converts screen pixels to viewBox units for gestures.
   const cw = container.clientWidth || 1000;
   const ch = container.clientHeight || 640;
-  view.k = Math.min(cw / W, ch / H, 1) * 0.96;
-  view.x = (cw - W * view.k) / 2 * (W / cw);
-  view.y = 10;
+  const unit = W / cw;
+  const vbH = ch * unit;
+  svg.setAttribute('viewBox', `0 0 ${W} ${vbH}`);
+  const view = { x: 0, y: 0, k: 1 };
+  view.k = Math.min(1, vbH / H) * 0.96;
+  view.x = (W - W * view.k) / 2;
+  view.y = Math.max(10, (vbH - H * view.k) / 2);
   const apply = () => world.setAttribute('transform', `translate(${view.x},${view.y}) scale(${view.k})`);
-  // Use the SVG's own coordinate system (viewBox units) for gestures.
-  svg.setAttribute('viewBox', `0 0 ${cw * (W / cw)} ${ch * (W / cw)}`);
-  const unit = (W / cw);
   apply();
 
   svg.addEventListener('wheel', (e) => {

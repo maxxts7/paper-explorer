@@ -37,6 +37,8 @@ Ambiguity is resolved by going deeper, not by asking. When two concepts might be
 npm run sweep
 ```
 
+The sweep runs two stages: a **granularity triage** first (any unexplored concept that turns out to be an explanation-fragment or math detail gets floored — named, never explained further; `-- --no-triage` skips it), then **merge checks** over candidate duplicate pairs (`-- --limit N` bounds the pairs).
+
 ## Commands
 
 | Command | What it does |
