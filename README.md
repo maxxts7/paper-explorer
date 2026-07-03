@@ -46,6 +46,7 @@ npm run sweep
 | `npm run ingest spine` | process the next queued spine paper (`-- --all` for all, `-- --propose` to grow the queue) |
 | `npm run ingest branch -- --source <file>` | process a branch source config (papers and/or arXiv queries) |
 | `npm run ingest paper -- --arxiv <id>` | ad-hoc single paper, light mode |
+| `npm run ingest deepen` | decompose every still-shallow concept until each branch reaches the floor (`-- --limit N` to bound it) |
 | `npm run ingest status` | map + spend summary |
 | `npm run sweep` | merge sweep across the whole index |
 

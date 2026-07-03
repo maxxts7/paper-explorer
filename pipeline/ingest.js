@@ -16,7 +16,7 @@ import { loadMap, saveMap, loadPipeline } from '../lib/store.js';
 import { startRun, finishRun, recordFailure, callHaiku } from '../lib/haiku.js';
 import { buildIndexSnapshot, spineProposalTask, spineProposalSchema } from '../lib/prompts.js';
 import { resolvePaper, arxivSearch } from './fetchers.js';
-import { processPaper } from './process.js';
+import { processPaper, decomposeOne } from './process.js';
 
 loadEnv();
 
@@ -135,6 +135,40 @@ async function branch(sourceFile) {
   console.log(`branch pass complete (${n} new papers attempted)`);
 }
 
+// --- deepen ------------------------------------------------------------------
+// Drain shallow concepts: decompose everything non-floor that hasn't been
+// broken down yet, until every branch reaches the floor (or the limit).
+
+async function deepen(limit) {
+  const run = startRun('deepen', 'drain shallow concepts');
+  let map = loadMap();
+  const snapshot = buildIndexSnapshot(map);
+  const snapshotIds = new Set(Object.keys(map.concepts));
+  const queue = Object.values(map.concepts).filter((c) => !c.floor && !c.decomposed).map((c) => c.id);
+  console.log(`deepen: ${queue.length} shallow concept(s)${limit ? `, limit ${limit}` : ''}`);
+  let done = 0;
+  while (queue.length && (!limit || done < limit)) {
+    const id = queue.shift();
+    map = loadMap();
+    const c = map.concepts[id];
+    if (!c || c.floor || c.decomposed) continue;
+    done++;
+    try {
+      const newIds = await decomposeOne(map, id, {
+        run, snapshot, snapshotIds, paperText: null,
+        contextNote: 'Part of a pass driving every branch of the map down to the floor.'
+      });
+      saveMap(map);
+      queue.push(...newIds);
+      console.log(`  ${done}. ${c.name} -> ${newIds.length} new`);
+    } catch (err) {
+      recordFailure(run, `deepen ${id}: ${err.message}`);
+    }
+  }
+  finishRun(run);
+  console.log(`deepen complete: ${done} decomposition(s), $${run.costUSD} over ${run.calls} calls, ${queue.length} still shallow`);
+}
+
 // --- status ------------------------------------------------------------------
 
 function status() {
@@ -183,11 +217,14 @@ try {
       await ingestOne(arxivId ? { arxivId } : { url }, opt('mode') || 'branch');
       break;
     }
+    case 'deepen':
+      await deepen(opt('limit') ? Number(opt('limit')) : 0);
+      break;
     case 'status':
       status();
       break;
     default:
-      console.log('usage: node pipeline/ingest.js <bootstrap|spine [--all|--propose]|branch --source <file>|paper --arxiv <id>|status>');
+      console.log('usage: node pipeline/ingest.js <bootstrap|spine [--all|--propose]|branch --source <file>|paper --arxiv <id>|deepen [--limit N]|status>');
   }
 } catch (err) {
   console.error('fatal: ' + err.message);
