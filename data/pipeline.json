@@ -6466,6 +6466,463 @@
           "message": "pair cross-entropy-loss/cross-entropy-loss-on-curated-reasoning-general-mixed-dataset: 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011CcfDhGWmj86NCLniiCjiQ\"}"
         }
       ]
+    },
+    {
+      "id": "run-mr54asl1",
+      "kind": "sweep",
+      "label": "granularity triage",
+      "startedAt": "2026-07-03T15:58:06.133Z",
+      "finishedAt": "2026-07-03T16:04:25.043Z",
+      "status": "done",
+      "calls": 16,
+      "inputTokens": 61227,
+      "outputTokens": 40348,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 0,
+      "costUSD": 0.263,
+      "failures": []
+    },
+    {
+      "id": "run-mr54ixp6",
+      "kind": "sweep",
+      "label": "merge sweep over 40 pairs",
+      "startedAt": "2026-07-03T16:04:26.010Z",
+      "finishedAt": "2026-07-03T16:07:03.801Z",
+      "status": "done",
+      "calls": 40,
+      "inputTokens": 15439,
+      "outputTokens": 6367,
+      "cacheReadTokens": 3238653,
+      "cacheWriteTokens": 571691,
+      "costUSD": 1.0858,
+      "failures": []
+    },
+    {
+      "id": "run-mr54n2up",
+      "kind": "spine",
+      "label": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "startedAt": "2026-07-03T16:07:39.313Z",
+      "finishedAt": "2026-07-03T17:05:49.076Z",
+      "status": "failed",
+      "calls": 2,
+      "inputTokens": 1635,
+      "outputTokens": 7759,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 228912,
+      "costUSD": 0.3266,
+      "failures": [
+        {
+          "at": "2026-07-03T17:04:50.824Z",
+          "message": "link to unknown id \"group-relative-policy-optimization-grpo\" (?) — skipped"
+        },
+        {
+          "at": "2026-07-03T17:04:50.844Z",
+          "message": "link to unknown id \"rule-based-correctness-judgment\" (?) — skipped"
+        },
+        {
+          "at": "2026-07-03T17:04:50.879Z",
+          "message": "link to unknown id \"cold-start-reasoning-capability-seed-data\" (cold-start data for readable reasoning) — skipped"
+        },
+        {
+          "at": "2026-07-03T17:04:50.928Z",
+          "message": "edge from autonomous-extended-reasoning-via-rl-without-sft: unknown target \"group-relative-policy-optimization-grpo\""
+        },
+        {
+          "at": "2026-07-03T17:04:50.951Z",
+          "message": "edge from autonomous-extended-reasoning-via-rl-without-sft: unknown target \"rule-based-correctness-judgment\""
+        },
+        {
+          "at": "2026-07-03T17:04:50.988Z",
+          "message": "edge from generative-reward-model-for-complex-reasoning-verification: unknown target \"rule-based-correctness-judgment\""
+        },
+        {
+          "at": "2026-07-03T17:04:51.014Z",
+          "message": "edge from process-reward-model-feasibility-constraints-in-large-scale-rl: unknown target \"rule-based-correctness-judgment\""
+        },
+        {
+          "at": "2026-07-03T17:05:05.651Z",
+          "message": "decompose autonomous-extended-reasoning-via-rl-without-sft: unresolvable part group-relative-policy-optimization-grpo"
+        },
+        {
+          "at": "2026-07-03T17:05:05.664Z",
+          "message": "decompose autonomous-extended-reasoning-via-rl-without-sft: unresolvable part rule-based-reward-system-for-reasoning-verification"
+        },
+        {
+          "at": "2026-07-03T17:05:05.681Z",
+          "message": "decompose edge autonomous-extended-reasoning-via-rl-without-sft -> spontaneous-emergence-of-extended-test-time-computation: edge rejected: autonomous-extended-reasoning-via-rl-without-sft -> spontaneous-emergence-of-extended-test-time-computation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:05:05.696Z",
+          "message": "decompose edge autonomous-extended-reasoning-via-rl-without-sft -> learned-self-correction-and-backtracking-in-reasoning: edge rejected: autonomous-extended-reasoning-via-rl-without-sft -> learned-self-correction-and-backtracking-in-reasoning would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:05:49.076Z",
+          "message": "first API call hung ~60 min with no bytes; process killed, client switched to streaming + 5-min timeout"
+        }
+      ]
+    },
+    {
+      "id": "run-mr56pvwi",
+      "kind": "spine",
+      "label": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "startedAt": "2026-07-03T17:05:49.506Z",
+      "finishedAt": "2026-07-03T17:05:49.932Z",
+      "status": "skipped",
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 0,
+      "costUSD": 0,
+      "failures": []
+    },
+    {
+      "id": "run-mr56uchk",
+      "kind": "deepen",
+      "label": "drain shallow concepts of arxiv-2501.12948",
+      "startedAt": "2026-07-03T17:09:17.624Z",
+      "finishedAt": "2026-07-03T17:18:34.030Z",
+      "status": "done-with-failures",
+      "calls": 40,
+      "inputTokens": 91645,
+      "outputTokens": 48690,
+      "cacheReadTokens": 3767595,
+      "cacheWriteTokens": 96605,
+      "costUSD": 0.8326,
+      "failures": [
+        {
+          "at": "2026-07-03T17:09:28.404Z",
+          "message": "decompose edge structural-coherence-heuristic-via-paragraph-continuity -> paragraph-length-thresholding-for-rambling-output-removal: edge rejected: structural-coherence-heuristic-via-paragraph-continuity -> paragraph-length-thresholding-for-rambling-output-removal would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:09:44.939Z",
+          "message": "decompose edge code-delimiter-recognition-and-matching -> code-block-integrity-and-format-corruption-detection: edge rejected: code-delimiter-recognition-and-matching -> code-block-integrity-and-format-corruption-detection would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:09:58.750Z",
+          "message": "decompose common-code-corruption-pattern-recognition: unresolvable part corruption-verdict-binary-or-confidence-signal-production"
+        },
+        {
+          "at": "2026-07-03T17:10:08.925Z",
+          "message": "decompose edge multi-criterion-binary-filtering-with-independent-orthogonal-decisions -> output-readability-and-chaotic-format-filtering: edge rejected: multi-criterion-binary-filtering-with-independent-orthogonal-decisions -> output-readability-and-chaotic-format-filtering would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:11:14.719Z",
+          "message": "decompose edge convergence-versus-overfitting-risk-trade-off-in-sft -> convergence-versus-overfitting-risk-trade-off-in-sft: edge rejected: convergence-versus-overfitting-risk-trade-off-in-sft -> convergence-versus-overfitting-risk-trade-off-in-sft would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:11:37.659Z",
+          "message": "decompose edge multi-stage-training-pipeline-sequencing -> multi-stage-training-pipeline-for-reasoning-alignment: edge rejected: multi-stage-training-pipeline-sequencing -> multi-stage-training-pipeline-for-reasoning-alignment would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:11:50.963Z",
+          "message": "decompose edge transfer-learning-knowledge-preservation-without-reinitialization -> pre-trained-linguistic-knowledge-inheritance-from-base-model: edge rejected: transfer-learning-knowledge-preservation-without-reinitialization -> pre-trained-linguistic-knowledge-inheritance-from-base-model would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:11:58.947Z",
+          "message": "decompose edge teacher-generated-trajectory-distribution-matching -> direct-imitation-of-teacher-reasoning-outputs: edge rejected: teacher-generated-trajectory-distribution-matching -> direct-imitation-of-teacher-reasoning-outputs would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:12:15.028Z",
+          "message": "decompose edge abstract-reasoning-invariant-recognition -> diverse-pretraining-exposure-as-reasoning-pattern-library: edge rejected: abstract-reasoning-invariant-recognition -> diverse-pretraining-exposure-as-reasoning-pattern-library would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:12:24.755Z",
+          "message": "decompose edge neighborhood-search-exhaustion-in-low-dimensional-landscapes -> scale-dependent-rl-exploration-efficiency: edge rejected: neighborhood-search-exhaustion-in-low-dimensional-landscapes -> scale-dependent-rl-exploration-efficiency would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:12:36.428Z",
+          "message": "decompose edge step-count-scaling-and-convergence-dynamics-in-rl -> scale-dependent-rl-exploration-efficiency: edge rejected: step-count-scaling-and-convergence-dynamics-in-rl -> scale-dependent-rl-exploration-efficiency would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:12:50.459Z",
+          "message": "decompose edge per-component-reward-model-invocation -> selective-output-component-masking-for-reward-computation: edge rejected: per-component-reward-model-invocation -> selective-output-component-masking-for-reward-computation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:13:01.532Z",
+          "message": "decompose edge reward-objective-specification-and-routing -> selective-output-component-masking-for-reward-computation: edge rejected: reward-objective-specification-and-routing -> selective-output-component-masking-for-reward-computation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:13:20.373Z",
+          "message": "decompose parsing-and-section-boundary-detection-in-structured-output: unresolvable part special-token-recognition-and-localization-in-token-sequences"
+        },
+        {
+          "at": "2026-07-03T17:13:20.406Z",
+          "message": "decompose parsing-and-section-boundary-detection-in-structured-output: unresolvable part section-identifier-and-semantic-role-assignment-in-output-parsing"
+        },
+        {
+          "at": "2026-07-03T17:13:54.670Z",
+          "message": "decompose learned-weight-adaptation-for-reward-coefficient-optimization: unresolvable part gradient-descent"
+        },
+        {
+          "at": "2026-07-03T17:14:01.787Z",
+          "message": "decompose edge high-frequency-token-reversion-under-deterministic-selection -> greedy-decoding-artifact-avoidance-in-reasoning-model-evaluation: edge rejected: high-frequency-token-reversion-under-deterministic-selection -> greedy-decoding-artifact-avoidance-in-reasoning-model-evaluation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:14:01.806Z",
+          "message": "decompose high-frequency-token-reversion-under-deterministic-selection: unresolvable part argmax-token-selection-from-logits"
+        },
+        {
+          "at": "2026-07-03T17:14:01.825Z",
+          "message": "decompose high-frequency-token-reversion-under-deterministic-selection: unresolvable part high-frequency-token-probability-concentration"
+        },
+        {
+          "at": "2026-07-03T17:14:15.962Z",
+          "message": "decompose edge local-argmax-divergence-across-parameter-neighborhoods -> greedy-decoding-artifact-avoidance-in-reasoning-model-evaluation: edge rejected: local-argmax-divergence-across-parameter-neighborhoods -> greedy-decoding-artifact-avoidance-in-reasoning-model-evaluation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:14:15.980Z",
+          "message": "decompose edge local-argmax-divergence-across-parameter-neighborhoods -> checkpoint-dependent-variance-in-greedy-outputs: edge rejected: local-argmax-divergence-across-parameter-neighborhoods -> checkpoint-dependent-variance-in-greedy-outputs would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:14:16.016Z",
+          "message": "decompose local-argmax-divergence-across-parameter-neighborhoods: unresolvable part parameter-drift-across-training-batches"
+        },
+        {
+          "at": "2026-07-03T17:14:32.676Z",
+          "message": "decompose edge frequency-aggregation-and-plurality-consensus-from-samples -> majority-voting-over-multiple-sampled-trajectories: edge rejected: frequency-aggregation-and-plurality-consensus-from-samples -> majority-voting-over-multiple-sampled-trajectories would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:14:32.694Z",
+          "message": "decompose edge frequency-aggregation-and-plurality-consensus-from-samples -> answer-correctness-probability-imbalance-across-samples: edge rejected: frequency-aggregation-and-plurality-consensus-from-samples -> answer-correctness-probability-imbalance-across-samples would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:14:50.162Z",
+          "message": "decompose code-level-reasoning-step-vocabulary: unresolvable part abstract-syntax-tree-and-control-flow-graph"
+        },
+        {
+          "at": "2026-07-03T17:15:24.175Z",
+          "message": "decompose edge domain-expert-consensus-absence-on-step-granularity -> domain-specific-algebraic-vs-code-vs-logic-step-decomposition: edge rejected: domain-expert-consensus-absence-on-step-granularity -> domain-specific-algebraic-vs-code-vs-logic-step-decomposition would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:15:54.682Z",
+          "message": "decompose edge per-example-human-annotation-time-cost -> manual-annotation-cost-and-human-scalability-limits: edge rejected: per-example-human-annotation-time-cost -> manual-annotation-cost-and-human-scalability-limits would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:16:46.405Z",
+          "message": "decompose edge domain-expertise-requirement-for-step-evaluation -> incommensurable-step-atomicity-across-task-types: edge rejected: domain-expertise-requirement-for-step-evaluation -> incommensurable-step-atomicity-across-task-types would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:17:15.475Z",
+          "message": "decompose canonical-form-expectation-bias-in-automated-verification: unresolvable part notation-diversity-and-semantic-invariance-across-problem-expressions"
+        },
+        {
+          "at": "2026-07-03T17:17:59.624Z",
+          "message": "decompose learned-reward-model-as-differentiable-approximation-function: unresolvable part neural-network"
+        },
+        {
+          "at": "2026-07-03T17:17:59.651Z",
+          "message": "decompose learned-reward-model-as-differentiable-approximation-function: unresolvable part backpropagation"
+        },
+        {
+          "at": "2026-07-03T17:18:33.913Z",
+          "message": "decompose edge finite-annotation-budget-and-coverage-limitation -> limited-training-data-and-distribution-mismatch-in-learned-prms: edge rejected: finite-annotation-budget-and-coverage-limitation -> limited-training-data-and-distribution-mismatch-in-learned-prms would create a cycle"
+        }
+      ]
+    },
+    {
+      "id": "run-mr577z62",
+      "kind": "deepen",
+      "label": "drain shallow concepts of arxiv-2501.12948",
+      "startedAt": "2026-07-03T17:19:53.546Z",
+      "finishedAt": "2026-07-03T17:22:05.464Z",
+      "status": "done-with-failures",
+      "calls": 8,
+      "inputTokens": 6165,
+      "outputTokens": 11310,
+      "cacheReadTokens": 834988,
+      "cacheWriteTokens": 119284,
+      "costUSD": 0.2953,
+      "failures": [
+        {
+          "at": "2026-07-03T17:20:05.885Z",
+          "message": "decompose edge distribution-shift-between-prm-training-and-rl-exploration -> learned-reward-model-overfitting-to-training-distribution: edge rejected: distribution-shift-between-prm-training-and-rl-exploration -> learned-reward-model-overfitting-to-training-distribution would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:20:05.904Z",
+          "message": "decompose edge distribution-shift-between-prm-training-and-rl-exploration -> limited-training-data-and-distribution-mismatch-in-learned-prms: edge rejected: distribution-shift-between-prm-training-and-rl-exploration -> limited-training-data-and-distribution-mismatch-in-learned-prms would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:20:21.765Z",
+          "message": "decompose edge high-dimensional-manifold-vulnerability-in-learned-approximators -> learned-reward-model-overfitting-to-training-distribution: edge rejected: high-dimensional-manifold-vulnerability-in-learned-approximators -> learned-reward-model-overfitting-to-training-distribution would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:20:21.782Z",
+          "message": "decompose edge high-dimensional-manifold-vulnerability-in-learned-approximators -> distribution-shift-between-prm-training-and-rl-exploration: edge rejected: high-dimensional-manifold-vulnerability-in-learned-approximators -> distribution-shift-between-prm-training-and-rl-exploration would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:20:21.815Z",
+          "message": "decompose edge high-dimensional-manifold-vulnerability-in-learned-approximators -> differentiability-of-neural-reward-models-enabling-gradient-exploitation: edge rejected: high-dimensional-manifold-vulnerability-in-learned-approximators -> differentiability-of-neural-reward-models-enabling-gradient-exploitation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:20:40.167Z",
+          "message": "decompose edge reward-hacking-via-spurious-correlation-exploitation -> learned-reward-model-overfitting-to-training-distribution: edge rejected: reward-hacking-via-spurious-correlation-exploitation -> learned-reward-model-overfitting-to-training-distribution would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:20:40.194Z",
+          "message": "decompose edge reward-hacking-via-spurious-correlation-exploitation -> differentiability-of-neural-reward-models-enabling-gradient-exploitation: edge rejected: reward-hacking-via-spurious-correlation-exploitation -> differentiability-of-neural-reward-models-enabling-gradient-exploitation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:20:59.428Z",
+          "message": "decompose labeled-data-collection-from-prm-failure-regions: unresolvable part iterative-prm-retraining-and-convergence-dynamics"
+        },
+        {
+          "at": "2026-07-03T17:21:17.340Z",
+          "message": "decompose edge alpha-beta-pruning-and-search-tree-pruning-feasibility -> alpha-beta-pruning-and-search-tree-pruning-feasibility: edge rejected: alpha-beta-pruning-and-search-tree-pruning-feasibility -> alpha-beta-pruning-and-search-tree-pruning-feasibility would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:21:17.386Z",
+          "message": "decompose edge alpha-beta-pruning-and-search-tree-pruning-feasibility -> contrast-to-fixed-branching-factor-games: edge rejected: alpha-beta-pruning-and-search-tree-pruning-feasibility -> contrast-to-fixed-branching-factor-games would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:21:45.096Z",
+          "message": "decompose expert-token-routing-and-selection-logic: unresolvable part router-network-scoring-and-similarity-computation"
+        },
+        {
+          "at": "2026-07-03T17:21:45.129Z",
+          "message": "decompose expert-token-routing-and-selection-logic: unresolvable part sparse-expert-activation-for-flop-reduction"
+        },
+        {
+          "at": "2026-07-03T17:22:05.314Z",
+          "message": "decompose latent-representation-gradient-signal-attribution: unresolvable part backpropagation"
+        },
+        {
+          "at": "2026-07-03T17:22:05.339Z",
+          "message": "decompose edge latent-representation-gradient-signal-attribution -> learned-association-between-intermediate-patterns-and-reward-outcomes: edge rejected: latent-representation-gradient-signal-attribution -> learned-association-between-intermediate-patterns-and-reward-outcomes would create a cycle"
+        }
+      ]
+    },
+    {
+      "id": "run-mr57bq6x",
+      "kind": "deepen",
+      "label": "targeted: Autonomous Extended Reasoning via RL Without SFT",
+      "startedAt": "2026-07-03T17:22:48.537Z",
+      "finishedAt": "2026-07-03T17:23:09.846Z",
+      "status": "done-with-failures",
+      "calls": 1,
+      "inputTokens": 442,
+      "outputTokens": 1743,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 120106,
+      "costUSD": 0.1593,
+      "failures": [
+        {
+          "at": "2026-07-03T17:23:09.587Z",
+          "message": "decompose autonomous-extended-reasoning-via-rl-without-sft: unresolvable part group-relative-policy-optimization-grpo"
+        },
+        {
+          "at": "2026-07-03T17:23:09.619Z",
+          "message": "decompose autonomous-extended-reasoning-via-rl-without-sft: unresolvable part accuracy-rewards"
+        },
+        {
+          "at": "2026-07-03T17:23:09.648Z",
+          "message": "decompose autonomous-extended-reasoning-via-rl-without-sft: unresolvable part format-rewards"
+        },
+        {
+          "at": "2026-07-03T17:23:09.678Z",
+          "message": "decompose edge autonomous-extended-reasoning-via-rl-without-sft -> spontaneous-emergence-of-extended-test-time-computation: edge rejected: autonomous-extended-reasoning-via-rl-without-sft -> spontaneous-emergence-of-extended-test-time-computation would create a cycle"
+        },
+        {
+          "at": "2026-07-03T17:23:09.701Z",
+          "message": "decompose edge autonomous-extended-reasoning-via-rl-without-sft -> learned-self-correction-and-backtracking-in-reasoning: edge rejected: autonomous-extended-reasoning-via-rl-without-sft -> learned-self-correction-and-backtracking-in-reasoning would create a cycle"
+        }
+      ]
+    },
+    {
+      "id": "run-mr57d3pm",
+      "kind": "deepen",
+      "label": "targeted: Multi-Stage Training Pipeline for Reasoning Alignment",
+      "startedAt": "2026-07-03T17:23:52.714Z",
+      "finishedAt": "2026-07-03T17:24:10.693Z",
+      "status": "done-with-failures",
+      "calls": 1,
+      "inputTokens": 525,
+      "outputTokens": 1351,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 120158,
+      "costUSD": 0.1575,
+      "failures": [
+        {
+          "at": "2026-07-03T17:24:10.538Z",
+          "message": "decompose multi-stage-training-pipeline-for-reasoning-alignment: unresolvable part group-relative-policy-optimization-grpo"
+        }
+      ]
+    },
+    {
+      "id": "run-mr57e9mo",
+      "kind": "branch",
+      "label": "2402.03300",
+      "startedAt": "2026-07-03T17:24:47.040Z",
+      "finishedAt": "2026-07-03T17:26:00.354Z",
+      "status": "done-with-failures",
+      "calls": 1,
+      "inputTokens": 343,
+      "outputTokens": 6798,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 136448,
+      "costUSD": 0.2049,
+      "failures": [
+        {
+          "at": "2026-07-03T17:25:59.816Z",
+          "message": "link to unknown id \"program-aided-language-models-via-code-generation\" (PoT instruction tuning) — skipped"
+        },
+        {
+          "at": "2026-07-03T17:25:59.863Z",
+          "message": "link to unknown id \"proximal-policy-optimization\" (?) — skipped"
+        },
+        {
+          "at": "2026-07-03T17:25:59.887Z",
+          "message": "link to unknown id \"generalized-advantage-estimation\" (?) — skipped"
+        },
+        {
+          "at": "2026-07-03T17:25:59.909Z",
+          "message": "link to unknown id \"data-contamination-via-test-set-leakage\" (?) — skipped"
+        },
+        {
+          "at": "2026-07-03T17:25:59.943Z",
+          "message": "edge from large-scale-web-sourced-math-pre-training-corpus-via-iterative-classification: unknown target \"fastText-based-classifier-for-math-document-identification\""
+        },
+        {
+          "at": "2026-07-03T17:25:59.965Z",
+          "message": "edge from large-scale-web-sourced-math-pre-training-corpus-via-iterative-classification: unknown target \"data-decontamination-via-n-gram-overlap-filtering\""
+        },
+        {
+          "at": "2026-07-03T17:25:59.985Z",
+          "message": "edge from large-scale-web-sourced-math-pre-training-corpus-via-iterative-classification: unknown target \"instruction-tuning-dataset-construction\""
+        },
+        {
+          "at": "2026-07-03T17:26:00.009Z",
+          "message": "edge from code-initialized-base-language-model-with-scaled-math-pre-training: unknown target \"continual-pretraining-on-domain-specific-text\""
+        },
+        {
+          "at": "2026-07-03T17:26:00.046Z",
+          "message": "edge from code-training-improves-mathematical-reasoning-both-with-and-without-tool-use: unknown target \"continual-pretraining-on-domain-specific-text\""
+        },
+        {
+          "at": "2026-07-03T17:26:00.076Z",
+          "message": "edge from group-relative-policy-optimization-for-critic-free-reinforcement-learning: unknown target \"proximal-policy-optimization\""
+        },
+        {
+          "at": "2026-07-03T17:26:00.116Z",
+          "message": "edge from group-relative-policy-optimization-for-critic-free-reinforcement-learning: unknown target \"reinforcement-learning-for-language-models\""
+        },
+        {
+          "at": "2026-07-03T17:26:00.166Z",
+          "message": "edge from reinforcement-learning-refined-instruction-tuned-math-model-via-grpo: unknown target \"instruction-tuning-for-task-adaptation\""
+        },
+        {
+          "at": "2026-07-03T17:26:00.190Z",
+          "message": "edge from unified-gradient-coefficient-framework-for-rl-and-fine-tuning-methods: unknown target \"rejection-sampling-fine-tuning\""
+        },
+        {
+          "at": "2026-07-03T17:26:00.213Z",
+          "message": "edge from unified-gradient-coefficient-framework-for-rl-and-fine-tuning-methods: unknown target \"direct-preference-optimization\""
+        },
+        {
+          "at": "2026-07-03T17:26:00.234Z",
+          "message": "edge from unified-gradient-coefficient-framework-for-rl-and-fine-tuning-methods: unknown target \"reinforcement-learning-for-language-models\""
+        }
+      ]
     }
   ]
 }

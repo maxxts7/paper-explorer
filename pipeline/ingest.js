@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadEnv, projectRoot } from '../lib/env.js';
-import { loadMap, saveMap, loadPipeline } from '../lib/store.js';
+import { loadMap, saveMap, loadPipeline, readCachedPaperText } from '../lib/store.js';
 import { startRun, finishRun, recordFailure, callHaiku } from '../lib/haiku.js';
 import { buildIndexSnapshot, spineProposalTask, spineProposalSchema } from '../lib/prompts.js';
 import { resolvePaper, arxivSearch } from './fetchers.js';
@@ -141,12 +141,18 @@ async function branch(sourceFile) {
 // Drain shallow concepts: decompose everything non-floor that hasn't been
 // broken down yet, until every branch reaches the floor (or the limit).
 
-async function deepen(limit) {
-  const run = startRun('deepen', 'drain shallow concepts');
+async function deepen(limit, paperId) {
+  const run = startRun('deepen', paperId ? `drain shallow concepts of ${paperId}` : 'drain shallow concepts');
   let map = loadMap();
   const snapshot = buildIndexSnapshot(map);
   const snapshotIds = new Set(Object.keys(map.concepts));
-  const queue = Object.values(map.concepts).filter((c) => !c.floor && !c.decomposed).map((c) => c.id);
+  const queue = Object.values(map.concepts)
+    .filter((c) => !c.floor && !c.decomposed && (!paperId || c.origin?.paperId === paperId))
+    .map((c) => c.id);
+  // Paper-scoped passes decompose against the actual paper, not general
+  // knowledge — the difference between naming the paper's real method and
+  // inventing a generic one.
+  const paperText = paperId ? readCachedPaperText(paperId) : null;
   console.log(`deepen: ${queue.length} shallow concept(s)${limit ? `, limit ${limit}` : ''}`);
   let done = 0;
   while (queue.length && (!limit || done < limit)) {
@@ -157,7 +163,7 @@ async function deepen(limit) {
     done++;
     try {
       const newIds = await decomposeOne(map, id, {
-        run, snapshot, snapshotIds, paperText: null,
+        run, snapshot, snapshotIds, paperText,
         contextNote: 'Part of a pass driving every branch of the map down to the floor.'
       });
       saveMap(map);
@@ -220,7 +226,7 @@ try {
       break;
     }
     case 'deepen':
-      await deepen(opt('limit') ? Number(opt('limit')) : 0);
+      await deepen(opt('limit') ? Number(opt('limit')) : 0, opt('paper'));
       break;
     case 'status':
       status();
