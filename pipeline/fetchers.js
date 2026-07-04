@@ -3,7 +3,7 @@
 // Extracted text is cached under data/papers/ so re-runs are free.
 import { readCachedPaperText, writeCachedPaperText } from '../lib/store.js';
 
-const UA = 'atlas-reader/0.1 (personal research reader)';
+const UA = 'paper-explorer/0.1 (personal research reader)';
 // Leave room in Haiku's 200K context for the instructions + map index.
 const MAX_TEXT_CHARS = 150_000;
 

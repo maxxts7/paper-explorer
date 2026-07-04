@@ -1,0 +1,300 @@
+{
+  "at": "2026-07-04T07:55:59.568Z",
+  "superThemeId": "l2-from-fine-tuning-to-prompting-the-emergence-of-in-context-task-ability",
+  "themeTies": [
+    {
+      "from": "theme-generative-pre-training-then-discriminative-fine-tuning",
+      "to": "theme-traversal-style-input-adaptation-for-structured-tasks",
+      "kind": "complements",
+      "hint": "The GPT-1 two-stage recipe supplies the pretrained backbone and fine-tuning procedure; traversal-style flattening is the missing half that lets structured tasks fit that single-sequence backbone without architectural surgery."
+    },
+    {
+      "from": "theme-traversal-style-input-adaptation-for-structured-tasks",
+      "to": "theme-zero-shot-task-extraction-via-probability-heuristics",
+      "kind": "evolves-into",
+      "hint": "GPT-2 keeps the flatten-everything-into-one-sequence idea but drops the learned delimiters and output heads, replacing them with natural-language prompts and hand-crafted probability-scoring rules."
+    },
+    {
+      "from": "theme-zero-shot-task-extraction-via-probability-heuristics",
+      "to": "theme-few-shot-prompt-format-and-in-context-pattern-recognition",
+      "kind": "evolves-into",
+      "hint": "GPT-3 replaces GPT-2's per-task hand-crafted scoring heuristics with one uniform interface — concatenate K demonstrations and a query — so the format itself communicates the task instead of a bespoke decoding rule per benchmark."
+    },
+    {
+      "from": "theme-implicit-task-structure-in-pretraining-text",
+      "to": "theme-zero-shot-task-extraction-via-probability-heuristics",
+      "kind": "explains",
+      "hint": "Zero-shot performance is not magic: prompted task-solving works because web text already contains unlabeled task demonstrations that language modeling internalizes."
+    },
+    {
+      "from": "theme-implicit-task-structure-in-pretraining-text",
+      "to": "theme-few-shot-prompt-format-and-in-context-pattern-recognition",
+      "kind": "explains",
+      "hint": "In-context pattern recognition works because demonstration-plus-query sequences mimic the definition-example and question-answer templates the model saw millions of times in the corpus."
+    },
+    {
+      "from": "theme-instruction-before-content-ordering-as-a-learned-regularity",
+      "to": "theme-implicit-task-structure-in-pretraining-text",
+      "kind": "complements",
+      "hint": "Implicit task structure says the corpus contains tasks; instruction-before-content ordering adds the positional half of the story — why putting the instruction first is what makes the model treat it as a control signal."
+    },
+    {
+      "from": "theme-few-shot-prompt-format-and-in-context-pattern-recognition",
+      "to": "theme-one-shot-novel-word-learning-from-definitions",
+      "kind": "enables",
+      "hint": "The demonstration-then-query format is the vehicle for the novel-word probe: one (definition, usage) pair in context is exactly a K=1 prompt, and the word-learning result is the sharpest evidence that in-context adaptation is real learning, not retrieval."
+    },
+    {
+      "from": "theme-pretraining-as-the-substrate-of-reasoning-knowledge",
+      "to": "theme-numeracy-and-arithmetic-in-language-models",
+      "kind": "enables",
+      "hint": "The world knowledge and problem-structure exposure deposited by pretraining is what arithmetic prompting activates: numeric constraint parsing and magnitude semantics are special cases of the substrate story."
+    }
+  ],
+  "conceptTies": {
+    "theme-generative-pre-training-then-discriminative-fine-tuning": [
+      {
+        "from": "transformer-architecture-s-capacity-for-long-range-pattern-capture",
+        "to": "transformer-vs-lstm-for-pre-training-and-transfer",
+        "kind": "explains",
+        "hint": "The Transformer's win in the architecture ablation is attributed to attention's ability to capture long-range structure that the LSTM's recurrence bottleneck loses."
+      },
+      {
+        "from": "task-agnostic-linguistic-feature-learning",
+        "to": "knowledge-transfer-via-shared-parameter-initialization",
+        "kind": "explains",
+        "hint": "Initialization only transfers knowledge because the features learned during pretraining are general-purpose linguistic representations rather than corpus-specific memorization."
+      },
+      {
+        "from": "layer-wise-transfer-contribution-analysis",
+        "to": "task-agnostic-linguistic-feature-learning",
+        "kind": "explains",
+        "hint": "The finding that every additional transferred layer improves downstream performance is the empirical evidence that transferable linguistic knowledge is distributed across the whole stack."
+      },
+      {
+        "from": "learned-conditional-probability-distribution-persistence-across-training-phases",
+        "to": "transfer-learning-knowledge-preservation-without-reinitialization",
+        "kind": "explains",
+        "hint": "What is actually preserved across the pretrain-to-finetune transition is the learned conditional token distribution — keeping the same parameters is how those distributions survive."
+      }
+    ],
+    "theme-traversal-style-input-adaptation-for-structured-tasks": [
+      {
+        "from": "implicit-context-inference-via-learned-patterns",
+        "to": "delimiter-tokens-in-structured-input-adaptation",
+        "kind": "contrasts-with",
+        "hint": "The road not taken: the model could be asked to infer segment boundaries from semantic shifts alone, but GPT-1 instead makes boundaries explicit with dedicated delimiter tokens."
+      },
+      {
+        "from": "learnable-token-embedding-for-segment-markers",
+        "to": "pre-training-corpus-delimiter-frequency-and-naturalness-alignment",
+        "kind": "contrasts-with",
+        "hint": "A design fork: learn fresh embeddings for arbitrary markers like $, or pick delimiters (newlines, colons) whose meaning the model already absorbed from the corpus — GPT-1 chose the former, GPT-2/3 the latter."
+      },
+      {
+        "from": "dual-forward-pass-processing",
+        "to": "multiple-independent-forward-passes-for-candidate-evaluation",
+        "kind": "complements",
+        "hint": "The same run-it-multiple-times trick serves two different structural problems: order symmetry in sentence pairs and candidate enumeration in multiple choice."
+      },
+      {
+        "from": "minimal-output-layer-adaptation",
+        "to": "catastrophic-forgetting-prevention-via-constrained-parameter-space",
+        "kind": "explains",
+        "hint": "Confining task-specific learning to a thin output head is precisely what constrains the update subspace and protects pretrained knowledge from being overwritten."
+      }
+    ],
+    "theme-zero-shot-task-extraction-via-probability-heuristics": [
+      {
+        "from": "task-conditioning-via-prompt-engineering",
+        "to": "hand-crafted-task-specific-interpretation-rule",
+        "kind": "complements",
+        "hint": "The prompt shapes the input side and the interpretation rule decodes the output side; zero-shot evaluation needs both halves because the raw model neither knows the task nor emits labels."
+      },
+      {
+        "from": "hand-crafted-task-specific-interpretation-rule",
+        "to": "zero-shot-task-transfer-via-language-modeling",
+        "kind": "in-tension-with",
+        "hint": "Every hand-crafted per-task decoding rule quietly reintroduces the task-specific engineering that zero-shot transfer claims to eliminate — the central awkwardness of the GPT-2 evaluation recipe."
+      },
+      {
+        "from": "correlation-between-language-model-probability-and-task-label-correctness",
+        "to": "cloze-test-scoring-via-conditional-probability-ranking",
+        "kind": "explains",
+        "hint": "Cloze ranking only works because higher model-assigned probability empirically correlates with the correct candidate — the correlation is the load-bearing assumption of every ranking heuristic."
+      },
+      {
+        "from": "reading-comprehension-via-greedy-decoding-with-history-conditioning",
+        "to": "cloze-test-scoring-via-conditional-probability-ranking",
+        "kind": "contrasts-with",
+        "hint": "Two extraction styles for the same raw model: generate an answer token-by-token versus score a fixed candidate set — the choice tracks whether the answer space is open or enumerable."
+      }
+    ],
+    "theme-few-shot-prompt-format-and-in-context-pattern-recognition": [
+      {
+        "from": "zero-shot-and-few-shot-task-performance-measurement",
+        "to": "pattern-recognition-from-sequence-context",
+        "kind": "explains",
+        "hint": "The measured accuracy gain from K=0 to K=1 to K=many is the primary evidence that the model is actually extracting the task pattern from in-context demonstrations."
+      },
+      {
+        "from": "newline-and-token-delimiter-specification",
+        "to": "pattern-recognition-from-sequence-context",
+        "kind": "enables",
+        "hint": "Consistent delimiters between (input, output) pairs are what make the repeated template visible, so the model can align the K instances and infer the mapping."
+      },
+      {
+        "from": "zero-shot-task-specification-via-natural-language-instruction",
+        "to": "few-shot-pattern-recognition-from-contextual-sequence",
+        "kind": "contrasts-with",
+        "hint": "Two channels for communicating a task: describe it in words versus demonstrate it by example — GPT-3's headline result is how much the demonstration channel adds over the description alone."
+      }
+    ],
+    "theme-implicit-task-structure-in-pretraining-text": [
+      {
+        "from": "semantic-role-assignment-and-slot-filling",
+        "to": "semantic-task-structure-extraction-from-syntactic-forms",
+        "kind": "enables",
+        "hint": "Recovering the (input, output, task) structure from varied phrasings requires first assigning passages to their semantic roles — which text is the query, which the answer."
+      },
+      {
+        "from": "delimiter-invariance-in-task-boundary-recognition",
+        "to": "generalization-across-format-variations-and-domains",
+        "kind": "explains",
+        "hint": "One concrete piece of format robustness: the model learns that a boundary is a boundary whether it is marked by a colon, a newline, or a dash."
+      }
+    ],
+    "theme-instruction-before-content-ordering-as-a-learned-regularity": [
+      {
+        "from": "frequency-biased-exposure-to-procedural-sequences-during-pre-training",
+        "to": "learned-position-conditional-control-logic",
+        "kind": "explains",
+        "hint": "The model reads early tokens as control because it saw instruction-then-content orderings overwhelmingly more often than the reverse — sheer exposure frequency builds the position-conditional logic."
+      },
+      {
+        "from": "genre-specific-documentation-conventions",
+        "to": "temporal-ordering-regularity-in-natural-text",
+        "kind": "explains",
+        "hint": "The instruction-first regularity is not an accident: tutorials, recipes, and documentation genres all conventionally state the goal before the material, and together they dominate procedural text."
+      },
+      {
+        "from": "instruction-output-association-learning-during-pretraining",
+        "to": "learned-position-conditional-control-logic",
+        "kind": "complements",
+        "hint": "Prompt following needs both pieces: knowing WHAT an instruction keyword implies about the output, and knowing WHERE in the sequence to look for the instruction at all."
+      }
+    ],
+    "theme-one-shot-novel-word-learning-from-definitions": [
+      {
+        "from": "pattern-generalization-from-sparse-exposure",
+        "to": "one-shot-lexical-acquisition-from-definition",
+        "kind": "explains",
+        "hint": "Learning a word from one definition is the extreme case of the model's general capacity to induce a rule from very few instances."
+      },
+      {
+        "from": "syntactic-position-and-part-of-speech-inference-from-context",
+        "to": "syntactic-integration-of-novel-words-into-sentence-slots",
+        "kind": "enables",
+        "hint": "Placing the novel word correctly in a fresh sentence depends on having first inferred its part of speech from how the definition and example used it."
+      }
+    ],
+    "theme-character-level-manipulation-under-subword-tokenization": [
+      {
+        "from": "bpe-token-vocabulary-constraint",
+        "to": "character-level-symbolic-manipulation-via-in-context-learning",
+        "kind": "in-tension-with",
+        "hint": "The task lives at the character level but the model's only interface is a fixed subword vocabulary that hides characters — every character task is solved despite, not through, the tokenization."
+      },
+      {
+        "from": "bpe-token-index-to-character-mapping-inference",
+        "to": "character-to-token-sequence-bijection-learning",
+        "kind": "complements",
+        "hint": "Decoding tokens into their hidden characters and re-encoding rearranged characters back into valid tokens are the two directions of the same bijection, and the task needs both."
+      },
+      {
+        "from": "attention-based-token-deconstruction-and-alignment",
+        "to": "few-shot-statistical-pattern-recognition-of-token-encodings",
+        "kind": "explains",
+        "hint": "The proposed mechanism for how the model learns token-character correspondences from a handful of scrambled/unscrambled pairs is attention aligning input tokens with output characters."
+      }
+    ],
+    "theme-learned-cross-lingual-translation-regularities": [
+      {
+        "from": "lexical-semantic-correspondence-learning-in-parallel-corpora",
+        "to": "syntactic-reordering-patterns-in-cross-lingual-transduction",
+        "kind": "complements",
+        "hint": "Word-level correspondences supply what to say and reordering patterns supply how to arrange it; incidental translation ability requires both learned from the same stray parallel text."
+      },
+      {
+        "from": "language-pair-specific-statistical-regularity-consolidation-during-pretraining",
+        "to": "lexical-semantic-correspondence-learning-in-parallel-corpora",
+        "kind": "enables",
+        "hint": "Repeated encounters with a given language pair during pretraining are what consolidate scattered co-occurrences into usable word-level translation associations."
+      }
+    ],
+    "theme-numeracy-and-arithmetic-in-language-models": [
+      {
+        "from": "positional-magnitude-encoding-as-power-of-10-weighting",
+        "to": "arithmetic-operation-execution",
+        "kind": "enables",
+        "hint": "Executing multi-digit addition or subtraction correctly requires the place-value understanding that leftmost digits weigh more — without power-of-10 encoding, carrying and borrowing are impossible."
+      },
+      {
+        "from": "magnitude-context-co-occurrence-patterns",
+        "to": "quantity-magnitude-representation-and-number-semantics",
+        "kind": "explains",
+        "hint": "The model's sense of numeric magnitude is built from learned associations between number sizes and the contexts they appear in — prices, populations, ages each cluster in characteristic ranges."
+      },
+      {
+        "from": "implicit-learning-of-statistical-frequency-clustering",
+        "to": "numeric-literal-pattern-clustering-in-pretraining",
+        "kind": "explains",
+        "hint": "The grouping of digits, spelled-out numbers, and quantity phrases into one numeric concept emerges from unsupervised frequency-distribution learning, not from any explicit numeric supervision."
+      },
+      {
+        "from": "exact-match-accuracy-on-generated-arithmetic-answers",
+        "to": "quantity-magnitude-representation-and-number-semantics",
+        "kind": "in-tension-with",
+        "hint": "Binary exact-match scoring erases partial numeric competence: an answer with the right magnitude but one wrong digit scores the same as nonsense, hiding what the magnitude representation actually got right."
+      }
+    ],
+    "theme-pretraining-as-the-substrate-of-reasoning-knowledge": [
+      {
+        "from": "statistical-co-occurrence-based-association-learning",
+        "to": "semantic-plausibility-encoding-in-probability-distributions",
+        "kind": "explains",
+        "hint": "Plausibility-shaped probability distributions are the accumulated product of learning which words and concepts reliably co-occur across billions of tokens."
+      },
+      {
+        "from": "semantic-plausibility-encoding-in-probability-distributions",
+        "to": "semantic-plausibility-judgments-in-commonsense-reasoning",
+        "kind": "enables",
+        "hint": "Commonsense judgments at inference time are just the learned plausibility distribution being read out: coherent completions were assigned higher probability during training."
+      },
+      {
+        "from": "statistical-co-occurrence-based-association-learning",
+        "to": "world-knowledge-grounding-and-factual-plausibility",
+        "kind": "in-tension-with",
+        "hint": "Co-occurrence learning produces fluent associations that are not always true — the gap between statistical plausibility and factual grounding is exactly where hallucination lives."
+      },
+      {
+        "from": "abundant-exposure-to-multi-step-reasoning-structures-in-pretraining-text",
+        "to": "multi-step-causal-and-temporal-reasoning-from-text-patterns",
+        "kind": "enables",
+        "hint": "The model's ability to follow causal and temporal chains comes from having consumed vast quantities of naturally occurring worked examples, explanations, and narratives with step structure."
+      },
+      {
+        "from": "pretraining-corpus-exposure-to-task-domain-linguistic-structures",
+        "to": "valid-reasoning-pattern-recognition-in-domain",
+        "kind": "enables",
+        "hint": "Knowing which algebraic moves or code patterns are sound presupposes dense pretraining exposure to that domain's characteristic linguistic and formal structures."
+      },
+      {
+        "from": "statistical-distribution-learning-from-exemplar-frequency",
+        "to": "valid-reasoning-pattern-recognition-in-domain",
+        "kind": "explains",
+        "hint": "Valid patterns are recognized because they appear far more frequently in the corpus than invalid ones — the model learns the distribution over reasoning moves, and validity rides on frequency."
+      }
+    ]
+  }
+}

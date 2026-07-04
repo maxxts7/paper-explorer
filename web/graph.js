@@ -1,6 +1,8 @@
 // Ancestry graph: a paper's concepts and everything they rest on, down to the
 // floor. Depth from the floor renders as elevation bands — the floor is sea
 // level, drawn at the bottom; heavily-reused concepts are drawn bigger.
+// Themes render as folders: members collapse into one theme node (edges
+// reroute to it) until the theme is expanded.
 
 const NS = 'http://www.w3.org/2000/svg';
 function el(name, attrs = {}, parent = null) {
@@ -42,6 +44,71 @@ function subgraphFor(map, paperId) {
   return { ids, edges: map.edges.filter((e) => ids.has(e.from) && ids.has(e.to)) };
 }
 
+// Fold collapsed-theme members into their theme node, and collapsed themes
+// into their super-theme node: every concept maps to a representative (itself,
+// its theme, or its theme's super-theme), edges reroute and dedupe.
+function collapseThemes(map, ids, edges, expandedThemes, expandedSuper) {
+  const themeOf = new Map();
+  for (const t of Object.values(map.themes || {})) {
+    for (const mid of t.memberIds || []) {
+      if (ids.has(mid) && !themeOf.has(mid)) themeOf.set(mid, t.id);
+    }
+  }
+  const superOf = new Map();
+  for (const s of Object.values(map.superThemes || {})) {
+    if (expandedSuper.has(s.id)) continue;
+    for (const tid of s.memberThemeIds || []) {
+      if (!superOf.has(tid)) superOf.set(tid, s.id);
+    }
+  }
+  // A collapsed super-theme swallows its themes' members even when a member
+  // theme is itself expanded — the outer fold wins.
+  const rep = (id) => {
+    const t = themeOf.get(id);
+    if (!t) return id;
+    const s = superOf.get(t);
+    if (s) return s;
+    return expandedThemes.has(t) ? id : t;
+  };
+  const nodeIds = new Set([...ids].map(rep));
+  const seen = new Set();
+  const drawEdges = [];
+  for (const e of edges) {
+    const from = rep(e.from);
+    const to = rep(e.to);
+    if (from === to) continue; // edges inside a folded theme vanish
+    const key = from + '|' + to;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    drawEdges.push({ from, to });
+  }
+
+  // Connective tissue rides along as dashed lateral edges wherever both
+  // endpoints are visible as distinct nodes: concept ties surface when their
+  // theme is unfolded, theme ties when their super-theme is.
+  const tissueEdges = [];
+  const tissueSeen = new Set();
+  const pushTie = (from, to) => {
+    if (!from || !to || from === to) return;
+    if (!nodeIds.has(from) || !nodeIds.has(to)) return;
+    const key = from < to ? from + '|' + to : to + '|' + from;
+    if (tissueSeen.has(key)) return;
+    tissueSeen.add(key);
+    tissueEdges.push({ from, to });
+  };
+  for (const t of Object.values(map.themes || {})) {
+    for (const tie of t.tissue || []) {
+      if (!ids.has(tie.from) || !ids.has(tie.to)) continue;
+      pushTie(rep(tie.from), rep(tie.to));
+    }
+  }
+  const repTheme = (tid) => superOf.get(tid) || (expandedThemes.has(tid) ? null : tid);
+  for (const s of Object.values(map.superThemes || {})) {
+    for (const tie of s.tissue || []) pushTie(repTheme(tie.from), repTheme(tie.to));
+  }
+  return { nodeIds, drawEdges, tissueEdges };
+}
+
 // Longest path down to a sink — sinks (floor and undecomposed leaves) sit at
 // depth 0, the bottom of the drawing.
 function computeDepths(ids, edges) {
@@ -54,7 +121,7 @@ function computeDepths(ids, edges) {
   const visiting = new Set();
   function dfs(id) {
     if (depth.has(id)) return depth.get(id);
-    if (visiting.has(id)) return 0; // cycles are forbidden upstream; stay safe anyway
+    if (visiting.has(id)) return 0; // rerouted theme edges may loop; stay safe
     visiting.add(id);
     const kids = (out.get(id) || []).filter((k) => ids.has(k));
     const d = kids.length ? 1 + Math.max(...kids.map(dfs)) : 0;
@@ -66,10 +133,11 @@ function computeDepths(ids, edges) {
   return depth;
 }
 
-export function renderGraph(container, map, { paperId = null, onNodeClick } = {}) {
+export function renderGraph(container, map, { paperId = null, onNodeClick, expandedThemes = new Set(), expandedSuper = new Set() } = {}) {
   container.innerHTML = '';
-  const { ids, edges } = subgraphFor(map, paperId);
-  if (!ids.size) {
+  const sub = subgraphFor(map, paperId);
+  const { nodeIds, drawEdges, tissueEdges } = collapseThemes(map, sub.ids, sub.edges, expandedThemes, expandedSuper);
+  if (!nodeIds.size) {
     const msg = document.createElement('div');
     msg.className = 'empty';
     msg.style.margin = '40px auto';
@@ -79,17 +147,17 @@ export function renderGraph(container, map, { paperId = null, onNodeClick } = {}
     return;
   }
 
-  const depth = computeDepths(ids, edges);
+  const depth = computeDepths(nodeIds, drawEdges);
   const maxDepth = Math.max(...depth.values());
   const layers = [];
   for (let d = 0; d <= maxDepth; d++) layers.push([]);
-  for (const id of ids) layers[depth.get(id)].push(id);
+  for (const id of nodeIds) layers[depth.get(id)].push(id);
 
   // Order within layers: a few barycenter sweeps to reduce crossings.
   const pos = new Map();
   layers.forEach((layer) => layer.sort().forEach((id, i) => pos.set(id, i)));
   const neighbors = new Map();
-  for (const e of edges) {
+  for (const e of [...drawEdges, ...tissueEdges]) {
     if (!neighbors.has(e.from)) neighbors.set(e.from, []);
     if (!neighbors.has(e.to)) neighbors.set(e.to, []);
     neighbors.get(e.from).push(e.to);
@@ -98,7 +166,7 @@ export function renderGraph(container, map, { paperId = null, onNodeClick } = {}
   for (let sweep = 0; sweep < 4; sweep++) {
     for (const layer of layers) {
       const score = (id) => {
-        const ns = (neighbors.get(id) || []).filter((n) => ids.has(n));
+        const ns = (neighbors.get(id) || []).filter((n) => nodeIds.has(n));
         return ns.length ? ns.reduce((s, n) => s + pos.get(n), 0) / ns.length : pos.get(id);
       };
       layer.sort((a, b) => score(a) - score(b));
@@ -145,7 +213,7 @@ export function renderGraph(container, map, { paperId = null, onNodeClick } = {}
     const t = maxDepth ? (maxDepth - d) / maxDepth : 1;
     el('rect', {
       x: 0, y: bandTop[d] - layerGap / 2, width: W, height: bandRows[d] * rowH + layerGap, class: 'band',
-      'fill-opacity': (0.015 + t * 0.05).toFixed(3)
+      'fill-opacity': (0.02 + t * 0.075).toFixed(3)
     }, world);
   }
   // The floor is sea level.
@@ -154,8 +222,8 @@ export function renderGraph(container, map, { paperId = null, onNodeClick } = {}
   const seaLabel = el('text', { x: 26, y: seaY + 16, class: 'band-label' }, world);
   seaLabel.textContent = 'the floor · classical ground — named, never explained';
 
-  // Edges: from the dependent concept down to what enabled it.
-  for (const e of edges) {
+  // Edges: from the dependent node down to what enabled it.
+  for (const e of drawEdges) {
     const a = xy.get(e.from), b = xy.get(e.to);
     if (!a || !b) continue;
     const midY = (a.y + b.y) / 2;
@@ -164,18 +232,49 @@ export function renderGraph(container, map, { paperId = null, onNodeClick } = {}
       class: 'g-edge'
     }, world);
   }
+  // Tissue: lateral ties, dashed. Same-band ties bow upward so they don't
+  // run through the nodes sitting between their endpoints.
+  for (const e of tissueEdges) {
+    const a = xy.get(e.from), b = xy.get(e.to);
+    if (!a || !b) continue;
+    const bow = Math.abs(a.y - b.y) < 40 ? 34 + Math.abs(a.x - b.x) * 0.04 : 0;
+    el('path', {
+      d: `M ${a.x} ${a.y} Q ${(a.x + b.x) / 2} ${(a.y + b.y) / 2 - bow}, ${b.x} ${b.y}`,
+      class: 'g-edge tissue'
+    }, world);
+  }
 
-  // Nodes: radius grows with reuse.
-  for (const id of ids) {
-    const c = map.concepts[id];
+  // Nodes: concepts sized by reuse; themes and super-themes drawn as folders
+  // sized by contents.
+  for (const id of nodeIds) {
+    const superT = (map.superThemes || {})[id];
+    const theme = (map.themes || {})[id];
+    const c = superT || theme || map.concepts[id];
+    if (!c) continue;
     const { x, y } = xy.get(id);
-    const r = Math.min(26, 8 + 3 * Math.sqrt(usageCount(map, id)));
-    const g = el('g', { class: 'g-node' + (c.floor ? ' floor' : ''), transform: `translate(${x},${y})`, tabindex: 0, role: 'button' }, world);
+    const conceptCount = superT
+      ? (superT.memberThemeIds || []).reduce((n, tid) => n + (((map.themes || {})[tid] || {}).memberIds || []).length, 0)
+      : theme ? (theme.memberIds || []).length : 0;
+    const r = superT
+      ? Math.min(38, 16 + 2 * Math.sqrt(conceptCount))
+      : theme
+        ? Math.min(30, 12 + 2 * Math.sqrt(conceptCount))
+        : Math.min(26, 8 + 3 * Math.sqrt(usageCount(map, id)));
+    const cls = 'g-node' + (superT ? ' theme l2' : theme ? ' theme' : c.floor ? ' floor' : '');
+    const g = el('g', { class: cls, transform: `translate(${x},${y})`, tabindex: 0, role: 'button' }, world);
     el('circle', { r }, g);
+    if (superT || theme) {
+      const count = el('text', { y: 4, 'text-anchor': 'middle', class: 'theme-count' }, g);
+      count.textContent = superT ? (superT.memberThemeIds || []).length : conceptCount;
+    }
     const label = el('text', { y: r + 13, 'text-anchor': 'middle' }, g);
     label.textContent = c.name.length > 26 ? c.name.slice(0, 24) + '…' : c.name;
     const title = el('title', {}, g);
-    title.textContent = `${c.name} — ${c.hoverLine}`;
+    title.textContent = superT
+      ? `${c.name} — L2 · ${(superT.memberThemeIds || []).length} themes · ${conceptCount} concepts inside — ${c.hoverLine}`
+      : theme
+        ? `${c.name} — theme · ${conceptCount} concepts inside — ${c.hoverLine}`
+        : `${c.name} — ${c.hoverLine}`;
     const open = () => onNodeClick && onNodeClick(id);
     g.addEventListener('click', open);
     g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } });

@@ -1,0 +1,11 @@
+# Static, read-only deploy of the finished map. The build assembles dist/ from
+# the web/ front-end + data/map.json; the reader runs entirely in the browser.
+# The pipeline (ingestion, synthesis, lazy breakdown) needs the Anthropic key
+# and a writable map, so it never runs here — it stays local.
+[build]
+  command = "npm run build:static"
+  publish = "dist"
+
+[build.environment]
+  # No native deps to compile for a static build.
+  NODE_VERSION = "20"

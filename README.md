@@ -1,4 +1,4 @@
-# Atlas Reader
+# Paper Explorer
 
 A personal paper-reading app. You search your library for a research paper and the app explains it: what it introduces, what it builds on. Every concept clicks open and breaks down into the concepts underneath it, as deep as you like — until it hits classical background (the *floor*) and stops.
 

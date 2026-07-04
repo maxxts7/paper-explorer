@@ -6923,6 +6923,141 @@
           "message": "edge from unified-gradient-coefficient-framework-for-rl-and-fine-tuning-methods: unknown target \"reinforcement-learning-for-language-models\""
         }
       ]
+    },
+    {
+      "id": "run-mr5a9nf7",
+      "kind": "synthesize",
+      "label": "theme synthesis (target 100)",
+      "startedAt": "2026-07-03T18:45:10.483Z",
+      "finishedAt": "2026-07-03T18:54:25.021Z",
+      "status": "failed",
+      "calls": 1,
+      "inputTokens": 289,
+      "outputTokens": 64000,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 159932,
+      "costUSD": 5.202,
+      "failures": [
+        {
+          "at": "2026-07-03T18:54:24.999Z",
+          "message": "no text block in response (stop_reason: max_tokens)"
+        }
+      ]
+    },
+    {
+      "id": "run-mr5an3kw",
+      "kind": "synthesize",
+      "label": "theme synthesis (target 100)",
+      "startedAt": "2026-07-03T18:55:37.952Z",
+      "finishedAt": "2026-07-03T21:50:52.013Z",
+      "status": "done",
+      "calls": 108,
+      "inputTokens": 516181,
+      "outputTokens": 269119,
+      "cacheReadTokens": 147210,
+      "cacheWriteTokens": 162736,
+      "costUSD": 9.5597,
+      "failures": []
+    },
+    {
+      "id": "run-mr5gxpnq",
+      "kind": "synthesize",
+      "label": "theme review pass",
+      "startedAt": "2026-07-03T21:51:50.822Z",
+      "finishedAt": "2026-07-03T22:00:14.993Z",
+      "status": "done",
+      "calls": 15,
+      "inputTokens": 150331,
+      "outputTokens": 36696,
+      "cacheReadTokens": 18226,
+      "cacheWriteTokens": 113882,
+      "costUSD": 3.2358,
+      "failures": []
+    },
+    {
+      "id": "run-mr5tgo1e",
+      "kind": "synthesize",
+      "label": "adopt free nodes into themes",
+      "startedAt": "2026-07-04T03:42:30.578Z",
+      "finishedAt": "2026-07-04T03:48:12.167Z",
+      "status": "done",
+      "calls": 1,
+      "inputTokens": 16409,
+      "outputTokens": 38713,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 110695,
+      "costUSD": 3.4834,
+      "failures": []
+    },
+    {
+      "id": "run-mr5tofyq",
+      "kind": "synthesize",
+      "label": "super-theme (L2) synthesis, target 12",
+      "startedAt": "2026-07-04T03:48:33.362Z",
+      "finishedAt": "2026-07-04T03:54:44.170Z",
+      "status": "done",
+      "calls": 13,
+      "inputTokens": 67554,
+      "outputTokens": 25016,
+      "cacheReadTokens": 16313,
+      "cacheWriteTokens": 2743,
+      "costUSD": 1.2271,
+      "failures": []
+    },
+    {
+      "id": "run-mr620y5f",
+      "kind": "synthesize",
+      "label": "connective tissue, 4 super-theme(s)",
+      "startedAt": "2026-07-04T07:42:13.731Z",
+      "finishedAt": "2026-07-04T07:57:53.857Z",
+      "status": "done-with-failures",
+      "calls": 8,
+      "inputTokens": 216458,
+      "outputTokens": 82246,
+      "cacheReadTokens": 11238,
+      "cacheWriteTokens": 3746,
+      "costUSD": 4.9256,
+      "failures": [
+        {
+          "at": "2026-07-04T07:47:52.844Z",
+          "message": "tissue theme-extrapolation-uncertainty-in-fitted-scaling-laws: non-member pair \"small-denominator-amplification-in-division\" -> \"nearly-parallel-curve-instability\""
+        }
+      ]
+    },
+    {
+      "id": "run-mr6371ko",
+      "kind": "synthesize",
+      "label": "super-tissue, 4 super-theme(s)",
+      "startedAt": "2026-07-04T08:14:57.720Z",
+      "finishedAt": "2026-07-04T10:31:32.035Z",
+      "status": "done-with-failures",
+      "calls": 6,
+      "inputTokens": 53145,
+      "outputTokens": 25809,
+      "cacheReadTokens": 6132,
+      "cacheWriteTokens": 3066,
+      "costUSD": 1.3352,
+      "failures": [
+        {
+          "at": "2026-07-04T10:31:31.992Z",
+          "message": "supertissue l2-chain-of-thought-why-verbalized-reasoning-works (Fable): terminated"
+        }
+      ]
+    },
+    {
+      "id": "run-mr683fam",
+      "kind": "synthesize",
+      "label": "super-tissue, 1 super-theme(s)",
+      "startedAt": "2026-07-04T10:32:06.958Z",
+      "finishedAt": "2026-07-04T10:33:46.097Z",
+      "status": "done",
+      "calls": 2,
+      "inputTokens": 15214,
+      "outputTokens": 7333,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 3066,
+      "costUSD": 0.3954,
+      "failures": []
     }
   ]
 }

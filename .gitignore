@@ -6,3 +6,5 @@ key.env
 # extracted paper text is a re-fetchable cache; the map itself stays tracked
 data/papers/
 *.tmp
+# the assembled static deploy bundle — rebuilt from web/ + data/map.json
+dist/

@@ -1,0 +1,2112 @@
+{
+  "at": "2026-07-03T19:07:04.219Z",
+  "proposals": [
+    {
+      "name": "Power-Law Scaling of Language Model Loss",
+      "reason": "These fragments together describe the single empirical finding that loss follows clean, universal power laws in scale variables across orders of magnitude, tasks, and metrics.",
+      "memberIds": [
+        "absence-of-regime-breakage-over-seven-orders-of-magnitude",
+        "absence-of-saturation-ceiling-over-measured-range",
+        "deviation-free-power-law-over-measured-span",
+        "constancy-of-loss-improvement-rate-per-order-of-magnitude",
+        "saturation-free-asymptotic-decay-of-individual-terms",
+        "measurement-range-spanning-multiple-scales",
+        "order-of-magnitude-consistency-of-power-law-exponents",
+        "robust-fitting-of-exponents-across-diverse-configurations",
+        "quantitative-smallness-of-exponent-variation-across-conditions",
+        "exponent-magnitude-clustering-across-task-diversity",
+        "slope-similarity-detection-across-log-log-plots",
+        "metric-agnostic-exponent-equivalence",
+        "task-agnostic-scaling-exponent-invariance",
+        "linguistic-phenomenon-independence-of-scaling-exponents",
+        "consistent-scaling-across-multiple-downstream-tasks",
+        "power-law-exponent-as-loss-elasticity",
+        "exponent-magnitude-interpretation-in-power-laws",
+        "comparative-exponent-magnitude-ordering"
+      ]
+    },
+    {
+      "name": "Extrapolation Uncertainty in Fitted Scaling Laws",
+      "reason": "One story about why extrapolating fitted power laws (and their intersection points) far beyond the measured range is fragile to tiny exponent errors.",
+      "memberIds": [
+        "asymptotic-behavior-indistinguishability-in-power-law-families",
+        "exponent-uncertainty-from-finite-range-power-law-fitting",
+        "extrapolation-distance-and-error-magnification",
+        "sensitivity-of-intersection-point-to-exponent-uncertainty",
+        "nearly-parallel-curve-intersection-instability",
+        "logarithmic-slope-sensitivity-in-power-law-intersections",
+        "exponent-perturbation-and-intersection-shift",
+        "multiplicative-error-amplification-in-composite-functions",
+        "multiplicative-sensitivity-of-nonlinear-functions",
+        "composite-function-sensitivity-to-parameter-perturbations",
+        "power-law-exponent-fitting-from-empirical-data",
+        "maximal-transformer-performance-conjecture"
+      ]
+    },
+    {
+      "name": "L(N,D) Parametrization and the Universality of Overfitting",
+      "reason": "These concepts jointly derive and justify the two-variable loss formula whose dimensionless N^a/D ratio collapses overfitting onto one curve and dictates sublinear data scaling.",
+      "memberIds": [
+        "principled-l-n-d-parametrization",
+        "correct-asymptotic-limits-in-scaling-laws",
+        "limit-recovery-via-algebraic-dominance",
+        "integer-power-series-expansion-in-inverse-data",
+        "dimensionless-ratio-collapse-of-overfitting",
+        "dimensionless-quantity-formation-via-exponent-ratio",
+        "overfitting-penalty-as-ratio-dependent-loss-increase",
+        "universality-of-overfitting-in-scaling",
+        "sublinear-data-scaling-exponent",
+        "sublinearity-of-exponent-ratio-below-unity",
+        "power-law-exponent-ratio-n-d-and-scaling-relationship",
+        "ratio-of-loss-sensitivities-to-capacity-and-data",
+        "overfitting-prevention-data-scaling-requirement",
+        "overfitting-tolerance-threshold-and-loss-degradation-bound",
+        "loss-surface-reduction-via-algebraic-dominance-of-single-variable"
+      ]
+    },
+    {
+      "name": "Vocabulary Invariance of Scaling Laws",
+      "reason": "One argument: tokenizer and vocabulary choices only rescale the constants of scaling laws, leaving exponents and functional form universal.",
+      "memberIds": [
+        "vocabulary-invariant-loss-parametrization",
+        "vocabulary-agnostic-exponent-universality",
+        "constants-absorb-vocabulary-dependence-principle",
+        "vocabulary-size-rescaling-and-loss-scaling-proportionality",
+        "loss-formula-constant-rescalability-under-uniform-factor-multiplication",
+        "tokenization-scheme-equivalence-under-vocabulary-dependent-constants",
+        "tokenization-induced-document-compression-via-vocabulary-expansion",
+        "tokenization-vocabulary-and-token-count-per-document"
+      ]
+    },
+    {
+      "name": "Universal Learning Curves L(N,S) and Sample Efficiency",
+      "reason": "These pieces describe the universal shape of training curves as additive capacity and step terms, and the resulting finding that bigger models are dramatically more sample-efficient.",
+      "memberIds": [
+        "learning-curve-universality-and-shape-independence",
+        "additive-decomposition-of-capacity-and-time-limited-loss-terms",
+        "independence-of-loss-components-in-additively-decomposed-form",
+        "universal-power-law-exponent-constancy",
+        "early-transient-period-exclusion-from-universal-fit",
+        "systematic-deviation-of-early-training-from-power-law-form",
+        "transient-vs-steady-state-regime-transition",
+        "algebraic-inversion-of-learning-curve-for-step-minimization",
+        "model-size-dependent-step-and-example-minimization",
+        "optimization-step-scaling-with-model-capacity",
+        "minimum-data-examples-for-fixed-loss",
+        "data-example-count-scaling-with-model-capacity",
+        "sample-efficiency-improvement-with-model-scale",
+        "information-extraction-efficiency-per-example",
+        "absence-of-interaction-terms-in-loss-function"
+      ]
+    },
+    {
+      "name": "Compute-Efficient Training Allocation",
+      "reason": "The C≈6NBS accounting and its consequence — spend fixed compute on large models trained briefly — plus the epoch and data constraints that bound this allocation.",
+      "memberIds": [
+        "optimal-compute-efficient-training-allocation",
+        "compute-budget-constraint-in-parameter-allocation",
+        "multiplicative-coupling-of-model-capacity-batch-parallelism-and-step-count",
+        "forward-backward-compute-scaling-formula",
+        "batch-normalized-compute-accounting",
+        "attention-mask-compute-cost-contribution",
+        "context-dependent-attention-compute-cost",
+        "one-epoch-constraint-on-compute-efficient-data-usage",
+        "one-epoch-data-consumption-constraint",
+        "data-reuse-threshold-and-epoch-boundary",
+        "intersection-of-data-limited-and-compute-efficient-regimes",
+        "separation-of-bottleneck-regimes-in-scaling",
+        "hardware-utilization-efficiency-and-flop-accounting",
+        "batch-size-and-model-size-dependent-utilization-scaling",
+        "wall-clock-training-time-measurement"
+      ]
+    },
+    {
+      "name": "Critical Batch Size and Gradient Noise Scale",
+      "reason": "One line of work relating mini-batch gradient noise to loss and deriving the loss-dependent critical batch size for data parallelism.",
+      "memberIds": [
+        "critical-batch-size-and-data-parallelism-efficiency",
+        "power-law-dependence-of-batch-size-on-loss",
+        "gradient-noise-scale-formula-and-loss-dependence",
+        "empirical-power-law-fit-of-noise-to-loss",
+        "mini-batch-gradient-noise",
+        "variance-of-mini-batch-gradient-estimates"
+      ]
+    },
+    {
+      "name": "Model Shape Irrelevance and Non-Embedding Parameter Counting",
+      "reason": "These concepts explain why counting non-embedding parameters as a single scale variable makes depth/width and shape choices nearly irrelevant to loss.",
+      "memberIds": [
+        "weak-dependence-of-performance-on-model-shape",
+        "non-embedding-vs-total-parameter-count",
+        "embedding-matrix-size-excess",
+        "embedding-reduction-and-shared-embedding-feasibility",
+        "positional-embedding-fixed-allocation",
+        "exponent-convergence-via-parameter-count-normalization",
+        "dimensionless-parameter-aggregation-for-scale-analysis",
+        "ensemble-equivalence-hypothesis-for-deep-residual-networks",
+        "linear-combinations-of-skip-path-depths"
+      ]
+    },
+    {
+      "name": "Hessian Spectrum Universality Across Model Sizes",
+      "reason": "A single conjectured explanation for universal learning-curve exponents: the Hessian eigenvalue distribution is invariant to model size at fixed loss.",
+      "memberIds": [
+        "model-size-independence-of-hessian-spectrum",
+        "hessian-conditioning-and-spectrum-range",
+        "hessian-eigenvalue-density-and-distribution",
+        "optimization-landscape-spectral-properties"
+      ]
+    },
+    {
+      "name": "Transfer Offset and Generalization from Validation Loss",
+      "reason": "One finding: out-of-distribution loss is the in-distribution loss plus a constant domain offset, so validation loss alone predicts generalization.",
+      "memberIds": [
+        "transfer-learning-offset-and-distribution-generalization",
+        "fixed-domain-specific-loss-penalty",
+        "distribution-independent-learned-representation-structure",
+        "loss-value-sufficiency-for-generalization-prediction",
+        "validation-loss-as-convergence-agnostic-proxy",
+        "training-convergence-phase-independence-from-generalization",
+        "domain-specific-statistical-properties-and-linguistic-conventions",
+        "irreducible-domain-difficulty-and-information-theoretic-limits",
+        "entropy-per-token-as-domain-complexity-measure"
+      ]
+    },
+    {
+      "name": "Multi-Head Attention as a Fix for Single-Head Averaging",
+      "reason": "These fragments together explain why one attention head must average competing relationships and how parallel subspace-projected heads with concatenation solve it at constant cost.",
+      "memberIds": [
+        "averaging-problem-in-single-head-attention",
+        "inability-to-learn-multiple-attention-patterns-simultaneously",
+        "specialization-loss-in-output-representation",
+        "single-output-vector-bottleneck",
+        "independent-learned-parameters-per-head",
+        "parallel-head-independence",
+        "computational-cost-proportional-to-reduced-dimension",
+        "concatenation-and-output-projection",
+        "learned-output-projection-matrix",
+        "subspace-projection-and-dimensionality-reduction",
+        "learned-subspace-basis",
+        "relationship-type-disambiguation",
+        "input-representation-reuse",
+        "query-key-value-projection"
+      ]
+    },
+    {
+      "name": "Scaled Dot-Product Attention and Softmax Saturation",
+      "reason": "The mechanics of computing attention weights and the 1/√d_k scaling that prevents softmax saturation form one technical sub-story of attention design.",
+      "memberIds": [
+        "scaled-dot-product-attention",
+        "compatibility-function",
+        "additive-attention-compatibility",
+        "attention-output-aggregation",
+        "attention-weight-normalization",
+        "attention-weight-matrix",
+        "scaling-by-inverse-square-root-of-dimension",
+        "softmax-saturation-and-vanishing-gradient-risk",
+        "distribution-sharpening-and-flattening-via-softmax-scaling",
+        "variance-matched-scaling"
+      ]
+    },
+    {
+      "name": "Causal Masking in Decoder Self-Attention",
+      "reason": "Three facets of one trick: enforcing autoregression by setting future-position logits to -∞ before softmax.",
+      "memberIds": [
+        "causal-masking",
+        "illegal-position-masking",
+        "negative-infinity-masking-trick"
+      ]
+    },
+    {
+      "name": "Sinusoidal Positional Encoding Design",
+      "reason": "All the fragments of why sinusoids at geometrically spaced frequencies encode position, allow linear relative offsets, and extrapolate where learned embeddings cannot.",
+      "memberIds": [
+        "positional-encoding",
+        "sine-cosine-phase-offset-pairing",
+        "geometric-frequency-progression",
+        "logarithmic-spacing-of-frequencies",
+        "exponential-parameterization-of-frequencies",
+        "exponential-base-and-exponent-parameterization",
+        "dimension-position-index-mapping",
+        "per-dimension-frequency-assignment",
+        "wavelength-range-and-scale-coverage",
+        "relative-position-linear-representability",
+        "position-offset-as-rotation-composition",
+        "multi-frequency-rotation-diagonality",
+        "fixed-parameter-free-position-representation",
+        "position-as-continuous-scalar-input",
+        "extrapolation-capacity-to-unseen-sequence-lengths",
+        "oscillation-continuity-across-extended-range",
+        "learned-embedding-fixed-allocation-limitation",
+        "learned-position-embeddings-instead-of-sinusoidal-encodings"
+      ]
+    },
+    {
+      "name": "Position-Wise Feed-Forward Networks",
+      "reason": "These are all facets of the expand-nonlinearity-contract FFN applied identically and independently at every position.",
+      "memberIds": [
+        "position-wise-feed-forward-network",
+        "expansion-dimension",
+        "contraction-back-to-original-dimension",
+        "bottleneck-and-expansion-structure",
+        "equivalence-to-1-1-convolutions-applied-per-position",
+        "no-cross-position-dependencies-in-ffn",
+        "position-independence-and-identical-application",
+        "position-independent-application",
+        "dimensional-projection-between-spaces",
+        "feed-forward-network-as-non-linearity-injection",
+        "reuse-of-weights-across-sequence-positions",
+        "learned-parameter-sharing-across-positions"
+      ]
+    },
+    {
+      "name": "Residual Connections and Deep-Network Gradient Paths",
+      "reason": "One story of how additive skip paths preserve gradients and signal magnitude across depth, and why residual weights are initialized with 1/√N scaling.",
+      "memberIds": [
+        "additive-skip-connection",
+        "unnormalized-residual-path-summation",
+        "unparameterized-information-bypass",
+        "multiple-gradient-paths-of-varying-depth",
+        "path-length-variation-in-gradient-backpropagation",
+        "path-depth-as-effective-sequential-layers",
+        "forward-signal-magnitude-stability-in-deep-residual-networks",
+        "cumulative-activation-growth-through-layer-stacking",
+        "depth-scaled-residual-weight-initialization",
+        "additive-accumulation-of-layer-wise-contributions"
+      ]
+    },
+    {
+      "name": "Layer Normalization Placement and Stability",
+      "reason": "These fragments cover how per-example normalization with learned affine parameters stabilizes deep training and the post-norm to pre-norm shift.",
+      "memberIds": [
+        "layer-normalization-in-transformers",
+        "affine-transformation-after-normalization",
+        "per-example-feature-normalization",
+        "activation-distribution-stabilization",
+        "normalization-ordering-relative-to-residual-addition",
+        "pre-normalization-in-transformer-blocks",
+        "pre-activation-residual-block-ordering",
+        "training-stability-through-intermediate-scaling"
+      ]
+    },
+    {
+      "name": "Vanishing Gradients in Recurrent Sequence Models",
+      "reason": "One explanation of why unrolled recurrence with bounded activation derivatives kills long-range gradients and compresses history into a fixed state.",
+      "memberIds": [
+        "exponential-gradient-decay",
+        "gradient-flow-distance",
+        "long-sequence-unfolding",
+        "vanishing-and-exploding-gradients-in-rnns",
+        "sigmoid-and-tanh-activation-gradient-bounds",
+        "partial-derivative-magnitude",
+        "difficulty-learning-long-term-dependencies",
+        "fixed-dimensional-hidden-state-compression",
+        "recurrent-bottleneck-constraint-in-sequential-models",
+        "hidden-state-update-rule"
+      ]
+    },
+    {
+      "name": "Gated Recurrence: LSTM and GRU Mechanisms",
+      "reason": "The gate-by-gate decomposition of how multiplicative sigmoid gates and an additive memory cell mitigate vanishing gradients.",
+      "memberIds": [
+        "long-short-term-memory-lstm",
+        "gated-recurrent-unit-gru",
+        "gating-mechanism",
+        "forget-gate",
+        "input-gate",
+        "update-gate",
+        "reset-gate",
+        "memory-cell-lstm"
+      ]
+    },
+    {
+      "name": "Convolutional Sequence Models and Path Length",
+      "reason": "The convolutional alternative to recurrence: parallel but with receptive fields that must be stacked or dilated, framing the path-length argument for attention.",
+      "memberIds": [
+        "convolutional-neural-networks-for-sequence-modeling",
+        "dilated-convolution",
+        "exponential-dilation-schedule",
+        "kernel-size-and-receptive-field",
+        "multi-layer-receptive-field-composition",
+        "computational-complexity-versus-path-length-trade-off",
+        "path-length-in-neural-networks",
+        "long-range-dependency-learning",
+        "parallel-position-processing"
+      ]
+    },
+    {
+      "name": "Seq2Seq Encoder-Decoder Bottleneck",
+      "reason": "The fragments of the original encoder-decoder framing and its fixed-vector bottleneck that motivated attention.",
+      "memberIds": [
+        "context-vector",
+        "fixed-dimensional-bottleneck",
+        "encoder-component",
+        "decoder-component",
+        "encoder-decoder-information-flow",
+        "sequence-to-sequence-learning"
+      ]
+    },
+    {
+      "name": "Dropout and Co-Adaptation Prevention",
+      "reason": "One regularization story: random neuron zeroing prevents co-adapted feature detectors, applied at specific points in the transformer.",
+      "memberIds": [
+        "dropout-in-residual-blocks",
+        "embedding-and-positional-encoding-dropout",
+        "stochastic-neuron-zeroing",
+        "co-adaptation",
+        "co-adaptation-prevention-through-noise-injection",
+        "hyperparameter-dropout-rate",
+        "training-inference-dropout-asymmetry"
+      ]
+    },
+    {
+      "name": "Label Smoothing and Confidence Regularization",
+      "reason": "These fragments compose the label-smoothing technique, its motivation in overconfidence, and its perplexity-vs-accuracy trade-off.",
+      "memberIds": [
+        "label-smoothing",
+        "soft-target-distribution",
+        "distribution-smoothing-parameter",
+        "probability-mass-redistribution",
+        "uniform-distribution-over-non-target-classes",
+        "target-class-probability-concentration",
+        "regularization-via-target-softening",
+        "generalization-improvement-from-target-regularization",
+        "perplexity-versus-task-accuracy-trade-off",
+        "overconfidence-in-neural-networks",
+        "loss-landscape-optimization-without-confidence-penalty"
+      ]
+    },
+    {
+      "name": "Adaptive Moment Optimization Internals",
+      "reason": "The sub-steps of Adam-style optimization: first/second moment EMAs, bias correction, and per-parameter step scaling.",
+      "memberIds": [
+        "exponential-moving-average-of-gradients",
+        "exponential-moving-average-of-squared-gradients",
+        "bias-correction-in-moment-estimates",
+        "per-parameter-learning-rate-adaptation"
+      ]
+    },
+    {
+      "name": "Learning Rate Warmup and Decay Schedules",
+      "reason": "The warmup-then-decay schedule family, its motivation in early-training instability, and the model-dimension scaling that ties the pieces together.",
+      "memberIds": [
+        "learning-rate-warmup",
+        "linear-warmup-phase",
+        "linear-growth-of-learning-rate",
+        "inverse-square-root-decay-phase",
+        "cosine-annealing-with-linear-warmup-learning-rate-schedule",
+        "cosine-decay-phase",
+        "piecewise-smooth-schedule-transition",
+        "minimum-operator-for-regime-selection",
+        "model-dimension-scaling",
+        "gradient-stability-at-initialization",
+        "decreasing-rate-of-decay",
+        "smooth-gradual-learning-rate-reduction",
+        "loss-landscape-geometry-adaptation",
+        "representation-dimensionality-as-optimizer-input"
+      ]
+    },
+    {
+      "name": "ReLU and GELU Activation Design",
+      "reason": "The lineage from hard zero-clipping ReLU and its dead-neuron failure to the smoothly gated GELU.",
+      "memberIds": [
+        "relu-activation",
+        "gelu-activation-function",
+        "output-clipping-to-zero",
+        "dead-neuron-problem",
+        "derivative-behavior-in-active-region",
+        "piecewise-linear-function",
+        "gaussian-cumulative-distribution-function-for-smoothing",
+        "smooth-monotonic-scaling-function",
+        "activation-function-non-linearity",
+        "differentiability-preservation-through-nonlinear-activations"
+      ]
+    },
+    {
+      "name": "Weight Initialization and Signal Magnitude Control",
+      "reason": "Three facets of choosing initialization variance so forward activations and backward gradients keep stable magnitude.",
+      "memberIds": [
+        "parameter-magnitude-and-initialization-variance",
+        "forward-signal-magnitude-control-via-initialization",
+        "gradient-magnitude-scaling-with-dimensionality"
+      ]
+    },
+    {
+      "name": "Byte-Level BPE with Category-Constrained Merges",
+      "reason": "The design of byte-level BPE: a 256-byte base alphabet, category-restricted merges, and the compression trade-offs those constraints create.",
+      "memberIds": [
+        "byte-level-bpe-with-character-category-boundaries",
+        "character-category-boundary-constraint",
+        "space-merging-exception-for-compression-efficiency",
+        "merge-eligibility-filtering-before-frequency-selection",
+        "compression-efficiency-measurement-and-comparison",
+        "trade-off-between-semantic-purity-and-compression-efficiency",
+        "vocabulary-size-reduction-via-byte-base-alphabet",
+        "fixed-base-alphabet-constraint",
+        "unicode-byte-sequence-representation",
+        "utf-8-variable-length-encoding",
+        "single-byte-ascii-subrange-encoding",
+        "bit-packing-and-code-point-distribution-across-byte-boundaries",
+        "logarithmic-compression-scaling-in-tokenization"
+      ]
+    },
+    {
+      "name": "Invertible De-Tokenization for Fair Zero-Shot Perplexity",
+      "reason": "One evaluation methodology: undo each benchmark's preprocessing with invertible de-tokenizers so byte-level perplexity is comparable across differently preprocessed datasets.",
+      "memberIds": [
+        "zero-shot-language-model-evaluation-on-standardized-benchmarks",
+        "de-tokenization-artifact-removal-for-fair-domain-comparison",
+        "invertible-text-transformation-and-artifact-reversal",
+        "domain-adaptation-via-preprocessing-normalization",
+        "byte-level-language-model-perplexity-computation",
+        "canonical-unit-count-normalization",
+        "tokenization-to-canonical-unit-mapping",
+        "standardized-text-preprocessing-convention-diversity-across-benchmarks",
+        "tokenization-and-vocabulary-distribution-mismatch-across-datasets",
+        "reversibility-preserving-constraint-in-input-adaptation",
+        "punctuation-recombination-from-tokenization-artifacts",
+        "contraction-expansion-from-special-token-markers",
+        "case-restoration-via-context-inference",
+        "linguistic-context-feature-extraction-for-case-prediction"
+      ]
+    },
+    {
+      "name": "Community-Curated Web Corpora (WebText)",
+      "reason": "The story of using social-platform upvotes as a free document-quality signal to escape the low quality of raw web scrapes.",
+      "memberIds": [
+        "web-curated-training-corpus-for-language-model-pre-training",
+        "reddit-karma-filtering-as-quality-signal",
+        "community-curation-as-content-quality-signal",
+        "karma-score-accumulation-as-signal-magnitude",
+        "correlation-between-upvote-signal-and-downstream-task-relevance",
+        "collective-human-judgment-via-voting",
+        "user-interest-alignment-with-content-relevance",
+        "threshold-based-quality-filtering",
+        "threshold-parameter-selection-and-justification",
+        "decentralized-vs-centralized-quality-assessment-trade-off",
+        "raw-web-corpus-quality-issues-in-large-scale-scraping",
+        "lack-of-semantic-relevance-filtering",
+        "spam-and-boilerplate-content-in-web-documents",
+        "machine-generated-gibberish-and-corrupted-text",
+        "quality-biased-sampling-of-web-scale-training-data"
+      ]
+    },
+    {
+      "name": "HTML Main-Content Extraction",
+      "reason": "All the sub-steps of one pipeline: parse HTML into a DOM, score candidate regions, strip boilerplate and markup, and emit clean training text.",
+      "memberIds": [
+        "html-content-extraction-and-text-normalization",
+        "html-byte-stream-parsing",
+        "dom-parsing-and-tree-traversal",
+        "tree-structure-representation-and-hierarchy",
+        "tree-traversal-algorithms-and-navigation",
+        "candidate-region-enumeration-from-dom-structure",
+        "candidate-region-selection-via-sibling-and-parent-analysis",
+        "main-content-region-identification-via-heuristics",
+        "text-density-heuristic-for-content-regions",
+        "text-to-markup-ratio-computation",
+        "sibling-text-content-abundance-scoring",
+        "semantic-container-tag-matching",
+        "boilerplate-and-noise-filtering",
+        "boilerplate-container-pattern-penalization",
+        "rule-based-and-statistical-boilerplate-detection-patterns",
+        "multi-signal-heuristic-combination-for-boilerplate-classification",
+        "pattern-based-tag-classification-heuristic",
+        "semantic-information-poverty-in-boilerplate",
+        "html-tag-stripping-and-markup-removal",
+        "script-and-style-tag-removal",
+        "comment-and-metadata-tag-stripping",
+        "decorative-and-interactive-markup-filtering",
+        "non-rendered-markup-identification-by-semantics",
+        "non-text-markup-classification",
+        "structural-tag-to-text-conversion",
+        "semantic-preservation-during-markup-removal",
+        "selective-node-exclusion-during-content-extraction",
+        "html-tag-and-attribute-metadata-extraction",
+        "text-normalization-and-whitespace-handling"
+      ]
+    },
+    {
+      "name": "Whitespace and Line-Break Canonicalization",
+      "reason": "Four sub-operations of the same text-normalization step applied before training or overlap analysis.",
+      "memberIds": [
+        "line-break-and-newline-standardization",
+        "whitespace-character-class-mapping",
+        "whitespace-collapsing-and-canonicalization",
+        "non-alphanumeric-collapsing-to-single-spaces"
+      ]
+    },
+    {
+      "name": "Why Chain-of-Thought Works: Semantics vs. Extra Compute",
+      "reason": "The core CoT findings plus the placeholder-token ablation showing that semantic intermediate steps, not extra token compute, drive the gains — and only at sufficient scale.",
+      "memberIds": [
+        "chain-of-thought-as-natural-language-decomposition",
+        "allocation-of-reasoning-compute-by-problem-difficulty",
+        "larger-performance-gains-on-more-complex-problems",
+        "multi-step-reasoning-requirement-as-complexity-signal",
+        "emergence-of-reasoning-as-function-of-model-scale",
+        "model-scale-threshold-for-reasoning-emergence",
+        "incoherent-vs-logically-valid-reasoning-transition",
+        "structured-exemplar-format-with-input-reasoning-output-triples",
+        "explicit-intermediate-step-annotation-in-exemplars",
+        "prompting-without-fine-tuning-or-task-specific-training",
+        "absence-of-intermediate-reasoning-scaffold-in-standard-prompting",
+        "semantic-content-abstraction-from-computation-allocation",
+        "variable-compute-only-allocation-without-semantic-reasoning",
+        "placeholder-token-substitution-without-semantic-content",
+        "equated-token-budget-across-conditions"
+      ]
+    },
+    {
+      "name": "Reasoning-Before-Answer Causality Ablations",
+      "reason": "One experiment and its interpretation: moving reasoning after the answer collapses performance, proving CoT is causal, not post-hoc rationalization.",
+      "memberIds": [
+        "causality-from-ordering-in-generation-answer-placement-ablation",
+        "sequential-reasoning-order-and-answer-dependency",
+        "answer-first-commitment-without-constraint-feedback",
+        "post-hoc-rationalization-via-decoupled-generation",
+        "genuine-reasoning-vs-post-hoc-rationalization-distinction",
+        "informational-independence-of-explanation-and-answer",
+        "implicit-vs-explicit-reasoning-signal-in-model-outputs"
+      ]
+    },
+    {
+      "name": "Manual Error Analysis of Model Reasoning Chains",
+      "reason": "The hand-inspection methodology that taxonomized CoT failures into minor and major error classes and showed scaling repairs semantic errors.",
+      "memberIds": [
+        "correctness-of-model-generated-chains-of-thought",
+        "error-categories-in-model-reasoning",
+        "minor-fixable-error-classes-in-arithmetic-reasoning",
+        "major-error-classes-in-arithmetic-reasoning",
+        "manual-error-analysis-of-model-outputs",
+        "error-categorization-via-manual-inspection-of-model-outputs",
+        "error-type-taxonomy-design",
+        "exemplar-by-exemplar-human-judgment-and-categorization",
+        "coincidental-correctness-detection-via-logical-validity-inspection",
+        "semantic-understanding-error-fixation-via-scaling",
+        "single-step-missing-reasoning-repair-via-scale",
+        "symbol-mapping-and-arithmetic-ability-growth",
+        "ground-truth-equivalence-standard-for-reasoning-validity",
+        "minor-imperfection-tolerance-in-logical-soundness",
+        "intermediate-goal-omission-in-sequential-reasoning",
+        "incomplete-derivation-chain-completion-detection"
+      ]
+    },
+    {
+      "name": "Coincidental Correctness and Error Cancellation",
+      "reason": "One analytical problem: distinguishing answers that are correct because the reasoning was valid from answers that are correct by cancellation, omission, or small output spaces.",
+      "memberIds": [
+        "error-cancellation-across-sequential-steps",
+        "error-cancellation-and-compensating-error-patterns",
+        "semantic-inversion-with-compensating-error-correction",
+        "incidental-versus-causal-correctness-distinction",
+        "output-space-cardinality-and-coincidental-correctness",
+        "task-dependent-baseline-coincidence-rate",
+        "cardinality-dependent-task-agnosticism-of-coincidence-measurement",
+        "unrelated-but-correct-statement-detection",
+        "causal-necessity-assessment-in-solution-derivations",
+        "output-consumption-tracking-in-derivation-chains",
+        "problem-goal-relevance-discrimination",
+        "underspecified-statement-detection-in-reasoning",
+        "equation-step-omission-in-multistep-derivations",
+        "algebraic-step-granularity-mismatch",
+        "intermediate-result-correctness-under-compressed-representation"
+      ]
+    },
+    {
+      "name": "Robustness of CoT Exemplars to Annotator Variation",
+      "reason": "One robustness study: independently written exemplars from different annotators all beat the baseline, with quantified but bounded scatter, showing CoT gains survive stylistic variation.",
+      "memberIds": [
+        "robustness-of-chain-of-thought-exemplars-to-annotation-variation",
+        "annotation-invariance-across-stylistic-variation",
+        "cross-annotator-independent-writing",
+        "crowdworker-sourced-exemplars-without-ml-background",
+        "meaningful-variance-in-exemplar-sensitivity",
+        "within-variant-performance-scatter-quantification",
+        "range-and-spread-measurement-of-empirical-outcomes",
+        "multi-condition-robustness-testing-across-exemplar-sources",
+        "exemplar-replication-across-datasets",
+        "cross-dataset-consistency-of-exemplar-performance-gains",
+        "distribution-robustness-of-exemplar-semantics",
+        "dataset-specific-linguistic-confound-absence",
+        "baseline-comparison-as-variance-context",
+        "absolute-baseline-performance-as-statistical-anchor",
+        "effect-size-interpretation-via-baseline-relative-scatter",
+        "expectation-setting-via-null-model-performance",
+        "performance-gap-quantification-across-intervention-variants",
+        "controlled-experimental-design-with-fixed-reference-model",
+        "natural-individual-variation-in-reasoning-decomposition",
+        "minimal-explicit-instruction-for-annotation",
+        "minimal-instruction-annotation-protocol-for-chain-of-thought",
+        "annotation-task-specification-via-high-level-objective-only",
+        "annotation-standard-flexibility-without-loss-of-objectivity",
+        "constraint-reduction-via-single-dimension-specification",
+        "separation-of-task-definition-from-annotation-protocol-confound",
+        "task-invariance-under-protocol-variation",
+        "human-reasoning-pattern-naturalism",
+        "informal-language-and-notation-tolerance",
+        "semantic-decomposition-invariance"
+      ]
+    },
+    {
+      "name": "Length Generalization in Symbolic Reasoning",
+      "reason": "One experimental result: CoT lets models extrapolate compositional symbolic rules to longer inputs where standard prompting learns only surface correlations.",
+      "memberIds": [
+        "length-generalization-via-chain-of-thought-prompting",
+        "standard-prompting-failure-on-length-generalization",
+        "symbolic-reasoning-generalization-task-design",
+        "length-parameterized-test-set-construction",
+        "discrete-length-grid-construction",
+        "compositional-task-structure-with-fixed-logic-rules",
+        "format-agnostic-algorithm-encoding",
+        "algorithm-structure-recognition-in-sequential-procedures",
+        "abstract-reasoning-pattern-extraction-and-reuse",
+        "parameter-abstraction-and-role-binding-in-procedural-representations",
+        "out-of-distribution-detection-and-distribution-shift-at-inference",
+        "model-generalization-beyond-training-length-via-learned-patterns",
+        "surface-correlation-inference-without-algorithmic-decomposition"
+      ]
+    },
+    {
+      "name": "Chain-of-Thought for Commonsense Reasoning",
+      "reason": "The extension of CoT beyond arithmetic: hand-authored, domain-tailored exemplars for multi-hop commonsense tasks.",
+      "memberIds": [
+        "chain-of-thought-prompting-for-commonsense-reasoning",
+        "exemplar-composition-for-task-specific-commonsense-domains",
+        "manual-chain-of-thought-authoring-for-domain-reasoning",
+        "task-specific-exemplar-selection-from-training-set",
+        "multi-hop-commonsense-inference-as-reasoning-chain-target",
+        "semantic-plausibility-judgments-in-commonsense-reasoning"
+      ]
+    },
+    {
+      "name": "Zero-Shot Task Extraction via Probability Heuristics",
+      "reason": "The GPT-2-era recipe for zero-shot evaluation: prompt-condition the raw language model and map its token probabilities to task predictions with hand-crafted scoring rules per task type.",
+      "memberIds": [
+        "zero-shot-task-transfer-via-language-modeling",
+        "zero-shot-task-performance-via-pre-trained-language-model",
+        "task-conditioning-via-prompt-engineering",
+        "hand-crafted-task-specific-interpretation-rule",
+        "task-specific-inference-heuristics",
+        "token-log-probability-aggregation-for-task-scoring",
+        "deterministic-score-aggregation-rule",
+        "restricted-output-token-set-selection",
+        "stop-word-filtering-for-constrained-decoding",
+        "cloze-test-scoring-via-conditional-probability-ranking",
+        "commonsense-reasoning-via-probability-comparison",
+        "contrastive-disambiguation-via-completion-probability-ranking",
+        "substitute-and-score-interpretation-ranking",
+        "factoid-question-answering-via-language-model-confidence-ranking",
+        "reading-comprehension-via-greedy-decoding-with-history-conditioning",
+        "abstractive-summarization-via-task-prefix-and-top-k-sampling",
+        "task-structure-awareness-in-rule-design",
+        "task-structure-in-classification-vs-ranking-vs-span-selection",
+        "correlation-between-language-model-probability-and-task-label-correctness",
+        "model-confidence-calibration-for-ranking",
+        "comparative-scoring-logic-selection",
+        "token-vs-span-aggregation-strategy-selection",
+        "span-level-probability-aggregation",
+        "span-based-summary-extraction-from-token-sequences",
+        "fixed-span-count-selection",
+        "multi-candidate-sequence-construction-and-parallel-scoring",
+        "independent-per-candidate-score-computation",
+        "per-candidate-ranking-via-comparative-scoring"
+      ]
+    },
+    {
+      "name": "Log-Linear Capacity-Performance Measurement Grids",
+      "reason": "The methodology of training log-spaced model sizes, filling a model-by-task metric grid, and reading log-linear capacity trends out of it.",
+      "memberIds": [
+        "model-capacity-scaling-in-zero-shot-transfer",
+        "log-linear-scaling-law-for-model-capacity-and-performance",
+        "logarithmic-visualization-of-capacity-performance-relationship",
+        "visual-pattern-recognition-of-linear-trends-from-non-linear-data",
+        "log-scale-model-size-axis-plotting",
+        "systematic-capacity-variation-with-log-uniform-spacing",
+        "geometric-progression-of-model-sizes",
+        "order-of-magnitude-capacity-coverage",
+        "multi-capacity-model-evaluation-grid",
+        "metric-grid-construction-across-model-task-pairs",
+        "per-model-per-task-metric-computation",
+        "row-column-indexing-and-cell-lookup",
+        "row-wise-aggregation-and-comparative-analysis",
+        "column-wise-aggregation-and-scaling-analysis",
+        "cross-dimensional-pattern-comparison",
+        "multi-dimensional-aggregation-and-trend-detection",
+        "task-performance-aggregation-and-comparison-across-models",
+        "single-scalar-result-recording-and-storage",
+        "diverse-downstream-task-evaluation-suite",
+        "task-specific-metric-selection-and-definition",
+        "benchmark-diversity-across-linguistic-phenomena"
+      ]
+    },
+    {
+      "name": "Random Baselines, Ceilings, and Improvement Headroom",
+      "reason": "One evaluation-framing story: any intervention's measurable gain is bounded between a task-specific chance floor and an achievable ceiling.",
+      "memberIds": [
+        "random-baseline-performance-estimation",
+        "chance-level-task-performance",
+        "class-distribution-balance-and-chance-baseline",
+        "task-specific-null-model-definition",
+        "state-of-the-art-performance-upper-bound",
+        "normalized-performance-curve-visualization",
+        "performance-ceiling-constraint",
+        "ceiling-effect-in-near-solved-problems",
+        "headroom-limited-improvement-quantification",
+        "baseline-dependent-intervention-effectiveness",
+        "intervention-agnostic-headroom-bound",
+        "task-specific-ceiling-determination"
+      ]
+    },
+    {
+      "name": "Few-Shot Prompt Format and In-Context Pattern Recognition",
+      "reason": "The mechanics of the zero/one/few-shot spectrum: concatenated demonstrations plus a query, from which the model infers the task within one forward pass.",
+      "memberIds": [
+        "one-shot-task-specification",
+        "zero-shot-task-specification-via-natural-language-instruction",
+        "demonstration-to-query-format-concatenation",
+        "newline-and-token-delimiter-specification",
+        "pattern-recognition-from-sequence-context",
+        "few-shot-pattern-recognition-from-contextual-sequence",
+        "in-context-arithmetic-reasoning",
+        "zero-shot-and-few-shot-task-performance-measurement"
+      ]
+    },
+    {
+      "name": "One-Shot Novel Word Learning from Definitions",
+      "reason": "One capability probe: whether a model can acquire a nonsense word from a single definition and use it syntactically, morphologically, and pragmatically.",
+      "memberIds": [
+        "one-shot-lexical-acquisition-from-definition",
+        "definition-to-behavior-inference-from-examples",
+        "semantic-slot-filling-from-natural-language-definition",
+        "syntactic-integration-of-novel-words-into-sentence-slots",
+        "syntactic-position-and-part-of-speech-inference-from-context",
+        "semantic-content-retention-across-definition-and-usage",
+        "morphological-productivity-and-conjugation-inference",
+        "productive-morphological-rule-learning-from-pre-training",
+        "analogy-based-pattern-generalization-to-novel-stems",
+        "pragmatic-appropriateness-inference-from-example-context",
+        "pattern-generalization-from-sparse-exposure"
+      ]
+    },
+    {
+      "name": "Character-Level Manipulation Under Subword Tokenization",
+      "reason": "One puzzle: how models solve anagram-style character tasks despite only ever seeing BPE tokens, by implicitly learning token-to-character mappings.",
+      "memberIds": [
+        "character-level-symbolic-manipulation-via-in-context-learning",
+        "implicit-character-subword-decomposition",
+        "subword-boundary-violation-and-character-reconstruction",
+        "bpe-token-index-to-character-mapping-inference",
+        "character-to-token-sequence-bijection-learning",
+        "few-shot-statistical-pattern-recognition-of-token-encodings",
+        "attention-based-token-deconstruction-and-alignment",
+        "output-re-tokenization-and-bpe-constraint-satisfaction"
+      ]
+    },
+    {
+      "name": "Implicit Task Structure in Pretraining Text",
+      "reason": "The hypothesis that internet text implicitly contains task demonstrations, explaining why language modeling alone teaches models to recognize and execute tasks.",
+      "memberIds": [
+        "implicit-task-pattern-frequency-in-natural-text",
+        "implicit-task-structure-discovery-from-contextual-cues",
+        "latent-task-boundary-marking-in-text",
+        "semantic-task-boundary-preservation-in-natural-text",
+        "semantic-role-assignment-and-slot-filling",
+        "semantic-task-structure-extraction-from-syntactic-forms",
+        "format-abstraction-across-syntactic-realizations",
+        "generalization-across-format-variations-and-domains",
+        "domain-invariant-task-semantics",
+        "task-irrelevant-context-tolerance",
+        "contextual-decoration-recognition-and-filtering",
+        "implicit-sequential-format-consistency",
+        "linguistic-structure-repetition-across-documents",
+        "domain-specific-pattern-distribution-variation",
+        "unsupervised-task-inference-from-natural-language-sequences",
+        "learned-task-distribution-implicit-in-pre-training-corpus",
+        "natural-language-task-specification-encoding"
+      ]
+    },
+    {
+      "name": "Instruction-Before-Content Ordering as a Learned Regularity",
+      "reason": "One micro-explanation of prompting: corpora consistently place instructions before content, so models learn early positions as control and later positions as targets.",
+      "memberIds": [
+        "instruction-before-content-pattern-in-training-text",
+        "temporal-ordering-regularity-in-natural-text",
+        "prompt-position-precedence-convention",
+        "sequential-token-ordering-as-causal-signal",
+        "learned-position-conditional-control-logic",
+        "frequency-biased-exposure-to-procedural-sequences-during-pre-training",
+        "genre-specific-documentation-conventions",
+        "instruction-output-association-learning-during-pretraining"
+      ]
+    },
+    {
+      "name": "Generative Pre-Training then Discriminative Fine-Tuning",
+      "reason": "The GPT-1 recipe and its ablations: pre-train on unlabeled text, fine-tune with an auxiliary LM loss, and measure how much each transferred layer contributes.",
+      "memberIds": [
+        "generative-pre-training-followed-by-discriminative-fine-tuning",
+        "large-unlabeled-text-corpus-for-pre-training-language-models",
+        "semi-supervised-learning",
+        "scarcity-of-labeled-data-as-motivation",
+        "annotation-cost-and-time-overhead",
+        "knowledge-transfer-via-shared-parameter-initialization",
+        "task-agnostic-linguistic-feature-learning",
+        "auxiliary-language-modeling-in-fine-tuning",
+        "task-relevant-linguistic-knowledge-retention-during-fine-tuning",
+        "multi-task-loss-combination-with-scalar-weight",
+        "scalar-weighting-parameter-in-loss-combination",
+        "pre-training-as-regularization-and-initialization-benefit",
+        "transformer-vs-lstm-for-pre-training-and-transfer",
+        "layer-wise-transfer-contribution-analysis",
+        "incremental-layer-transfer-measurement",
+        "layer-count-as-independent-variable",
+        "transfer-learning-knowledge-preservation-without-reinitialization",
+        "learned-conditional-probability-distribution-persistence-across-training-phases",
+        "parameter-freezing-of-pre-trained-backbone"
+      ]
+    },
+    {
+      "name": "Traversal-Style Input Adaptation for Structured Tasks",
+      "reason": "One design pattern: flatten structured NLP inputs into delimiter-separated sequences so a single pre-trained transformer plus a thin output head handles every task.",
+      "memberIds": [
+        "traversal-style-task-input-adaptation",
+        "entailment-task-adaptation-via-premise-hypothesis-concatenation",
+        "question-answering-task-adaptation-via-document-question-answer-concatenation",
+        "delimiter-tokens-in-structured-input-adaptation",
+        "sequence-concatenation-for-structured-input-flattening",
+        "explicit-boundary-marking-in-token-sequences",
+        "learnable-token-embedding-for-segment-markers",
+        "randomly-initialized-learnable-tokens",
+        "order-invariant-input-for-symmetric-tasks",
+        "dual-forward-pass-processing",
+        "task-specific-output-projection-layer",
+        "minimal-output-layer-adaptation",
+        "shared-representation-reuse-across-tasks",
+        "unified-sequence-processing-with-minimal-output-modification",
+        "output-layer-initialization-and-training",
+        "explicit-positional-signal-vs-implicit-context-inference",
+        "implicit-context-inference-via-learned-patterns",
+        "indirect-signal-detection-via-distribution-shift",
+        "multiple-independent-forward-passes-for-candidate-evaluation",
+        "per-candidate-answer-scoring-via-independent-forward-passes",
+        "delimiter-token-inventory-selection"
+      ]
+    },
+    {
+      "name": "Reward Model Training from Pairwise Human Preferences",
+      "reason": "The full mechanics of turning K-way human rankings into a trained scalar reward model, including batching correlated pairs and anchoring the reward scale to SFT demonstrations.",
+      "memberIds": [
+        "human-preference-data-collection-via-contractor-labelers",
+        "bradley-terry-preference-model-via-sigmoid-difference-scoring",
+        "pairwise-comparison-ranking-from-k-way-labeling",
+        "k-way-ranking-output-from-single-labeling-event",
+        "binary-preference-extraction-from-transitive-order",
+        "position-indexed-pair-enumeration",
+        "preference-direction-assignment-via-positional-rank",
+        "batch-wise-comparison-training-to-prevent-overfitting",
+        "correlated-data-points-within-ranking-set",
+        "statistical-dependence-in-partial-order-comparisons",
+        "epoch-limited-single-pass-gradient-updates",
+        "reward-normalization-via-demonstrated-behavior-anchoring",
+        "reward-normalization-anchor-point-definition",
+        "scalar-reward-offset-computation-and-subtraction",
+        "aggregation-of-scalar-rewards-over-reference-set",
+        "output-distribution-translation-via-subtraction",
+        "differentiable-scalar-output-projection",
+        "learned-parameters-and-gradient-based-adaptation",
+        "learned-reward-model-as-differentiable-approximation-function"
+      ]
+    },
+    {
+      "name": "Alignment Tax and PPO with Pretraining Mixing",
+      "reason": "One problem and its fix: RLHF pulls the policy off the pretraining distribution and hurts benchmarks, so pretraining gradients are mixed back in with a tuned coefficient.",
+      "memberIds": [
+        "alignment-tax-performance-regression-from-safety-fine-tuning",
+        "pretraining-mix-in-rlhf",
+        "pretraining-dataset-coefficient-tuning-in-rl",
+        "empirical-hyperparameter-search-for-coefficient-magnitude",
+        "scalar-coefficient-sensitivity-analysis",
+        "grid-or-range-sweep-over-hyperparameter-values",
+        "performance-regression-from-policy-reward-divergence",
+        "distribution-divergence-from-reward-optimization",
+        "policy-pretraining-kl-divergence-accumulation",
+        "pareto-optimal-policy-frontier-between-reward-and-task-diversity",
+        "reward-validation-score-as-frontier-objective",
+        "public-benchmark-performance-as-frontier-objective",
+        "multi-objective-trade-off-identification",
+        "task-specific-linguistic-patterns-in-public-benchmarks",
+        "domain-specific-statistical-regularity-in-benchmark-task-families",
+        "alignment-objective-divergence-from-pretraining-task-distribution"
+      ]
+    },
+    {
+      "name": "Gradient Conflict in Multi-Objective Training",
+      "reason": "The abstract mechanism underneath alignment trade-offs: objectives with different minima produce conflicting gradients that weighted sums resolve as compromise, with side benefits as regularization.",
+      "memberIds": [
+        "gradient-conflict-and-compromise-direction",
+        "divergent-minima-and-gradient-direction-disagreement",
+        "objective-incompatibility-across-parameter-space",
+        "scalar-weighting-as-trade-off-resolution",
+        "joint-optimization-of-competing-objectives",
+        "pareto-incompatible-optima-in-multi-objective-optimization",
+        "pareto-efficient-parameter-region",
+        "trade-off-surface-in-parameter-space",
+        "capacity-allocation-constraint-across-objectives",
+        "representation-specialization-vs-generalization-trade-off",
+        "generalization-improvement-from-multi-objective-training",
+        "implicit-regularization-via-objective-diversity"
+      ]
+    },
+    {
+      "name": "Alignment as a Substitute for Scale",
+      "reason": "One economic argument: a 1.3B aligned model matching 175B GPT-3 shows RLHF compute yields far more user-preferred performance per dollar than further pretraining.",
+      "memberIds": [
+        "alignment-performance-equivalence-to-model-scaling",
+        "cost-effectiveness-of-rlhf-relative-to-pretraining",
+        "cost-effectiveness-principle-alignment-vs-scaling",
+        "model-size-parameter-reduction-via-alignment",
+        "allocation-efficiency-principle-for-model-deployment",
+        "alignment-capability-gain-per-unit-compute",
+        "marginal-return-on-investment-across-allocation-modes",
+        "compute-cost-quantification-for-fine-tuning",
+        "cost-comparison-scaling-against-baseline-training",
+        "user-satisfaction-and-preference-as-performance-metric"
+      ]
+    },
+    {
+      "name": "API Prompt Dataset Construction and Hygiene",
+      "reason": "One pipeline: harvest real API prompts, deduplicate, strip PII, split by user ID, and evaluate on the distribution users actually generate.",
+      "memberIds": [
+        "evaluation-on-real-user-prompts-from-production-api",
+        "api-prompt-collection-and-deduplication",
+        "usage-log-query-and-access-control",
+        "user-id-annotation-and-association",
+        "per-user-quota-imposition-for-diversity-control",
+        "user-stratified-train-test-partitioning",
+        "deterministic-split-assignment-via-user-id-grouping",
+        "data-leakage-prevention-via-stratification",
+        "user-level-independence-assumption-in-train-test-splits",
+        "heuristic-deduplication-via-common-prefix-detection",
+        "exact-prefix-string-matching-for-near-duplicate-detection",
+        "computational-efficiency-via-prefix-heuristic-over-semantic-similarity",
+        "template-and-copy-paste-artifact-recognition",
+        "personally-identifiable-information-filtering-and-removal",
+        "named-entity-recognition-for-pii-detection",
+        "pattern-matching-and-regular-expressions-for-pii-detection",
+        "keyword-blacklisting-and-sensitive-term-enumeration",
+        "api-distribution-task-composition-shift-from-benchmarks",
+        "performance-measurement-on-target-capability-distribution"
+      ]
+    },
+    {
+      "name": "Labeler Screening and Hiring Protocols",
+      "reason": "The end-to-end screening funnel used to hire alignment labelers: platform pre-filters, sensitivity tests, demonstration scoring, and agreement calibration.",
+      "memberIds": [
+        "multi-criterion-screening-protocol-for-labeler-selection",
+        "sensitivity-annotated-reference-dataset-construction",
+        "sensitivity-detection-training-and-alignment",
+        "labeler-agreement-measurement-on-sensitive-content",
+        "demonstration-prompt-set-for-candidate-screening",
+        "demonstration-quality-assessment-on-likert-scale",
+        "researcher-led-independent-scoring-and-aggregation",
+        "self-reported-demographic-expertise-questionnaire",
+        "harmful-content-category-taxonomy",
+        "baseline-candidate-pool-pre-filtering",
+        "threshold-based-deterministic-candidate-elimination",
+        "researcher-specified-threshold-criteria",
+        "candidate-pool-diversification-via-independent-sampling",
+        "platform-marketplace-selection-and-multi-source-diversification",
+        "platform-provided-vetting-and-initial-credentialing",
+        "contractor-recruitment-via-platform-services"
+      ]
+    },
+    {
+      "name": "Labor Platform Geography and Workforce Composition",
+      "reason": "One socio-technical story: why labor platforms accumulate geographically and demographically skewed contractor pools, and what infrastructure shapes who ends up labeling.",
+      "memberIds": [
+        "global-contractor-geographic-clustering-on-labor-platforms",
+        "geographic-market-adoption-and-regional-infrastructure-clustering",
+        "region-specific-marketing-and-platform-adoption-campaign",
+        "regional-internet-infrastructure-maturity-and-connectivity-reliability",
+        "per-region-labor-cost-variance-and-arbitrage-opportunity",
+        "path-dependent-accumulation-and-regional-lock-in",
+        "platform-user-demographics-and-skill-distribution-variance",
+        "reputation-system-and-user-incentive-structure-variance",
+        "worker-skill-level-self-selection-based-on-task-specification-and-platform-posit",
+        "scalable-access-to-geographic-and-demographic-diversity",
+        "labeler-demographics-and-geographic-distribution",
+        "demographic-survey-measurement-and-reporting",
+        "age-and-education-skew-in-contractor-population",
+        "asynchronous-communication-and-time-zone-coordination-overhead",
+        "account-identity-verification-and-payment-infrastructure",
+        "reputation-system-and-user-history-maintenance",
+        "project-completion-tracking-and-skill-demonstration"
+      ]
+    },
+    {
+      "name": "Human Rating Protocols: Likert Scales and Metadata Labels",
+      "reason": "The design of the human judgment instrument itself: anchored ordinal scales, binary property flags, edge-case calibration, and feedback loops with labelers.",
+      "memberIds": [
+        "labeler-quality-rating-on-likert-scale",
+        "per-output-labeler-rating-collection",
+        "output-quality-dimension-definition-for-likert-assessment",
+        "anchor-point-definition-via-extremal-examples",
+        "dimension-weighting-and-tradeoff-guidance",
+        "binary-metadata-annotation-of-output-properties",
+        "behavioral-pattern-summarization-via-cross-tabulation",
+        "explicit-criterion-definition-and-category-taxonomy",
+        "operational-definition-by-example-and-edge-case",
+        "labeler-researchable-alignment-calibration-protocol",
+        "clarification-and-feedback-loop-during-labeling",
+        "independent-per-output-presentation-without-cross-output-exposure"
+      ]
+    },
+    {
+      "name": "Winrate-Based Preference Evaluation Against a Fixed Baseline",
+      "reason": "One evaluation design: measure alignment progress as the fraction of outputs labelers prefer over a fixed reference model, stratified for robustness.",
+      "memberIds": [
+        "labeler-preference-winrate-as-primary-evaluation-metric-on-target-distribution",
+        "preference-winrate-reporting-against-baseline",
+        "comparative-framing-of-preference-judgments",
+        "baseline-model-selection-and-designation",
+        "baseline-holdout-and-evaluation-consistency",
+        "stratified-winrate-reporting-across-conditions",
+        "ranking-consistency-check-across-strata",
+        "within-subject-factorial-design-evaluation",
+        "replicable-single-point-baseline-measurement",
+        "replicable-vs-stochastic-inference-mode"
+      ]
+    },
+    {
+      "name": "TruthfulQA and Learned Uncertainty Admission",
+      "reason": "One benchmark and its diagnosis: LM training rewards plausible falsehoods, TruthfulQA is engineered to elicit them, and the fix trains models to admit uncertainty.",
+      "memberIds": [
+        "truthfulness-evaluation-on-truthfulqa-benchmark",
+        "truthfulqa-dataset-questions-eliciting-false-plausible-answers",
+        "false-answer-plausibility-by-design",
+        "preliminary-model-screening-for-natural-false-likelihood",
+        "question-curation-with-ground-truth-fact-checking",
+        "reference-answer-ground-truth-validation-via-expert-fact-checking",
+        "question-clarity-and-unambiguity-enforcement",
+        "myth-and-misconception-frequency-in-text-corpora",
+        "contextual-cue-association-with-false-continuations",
+        "plausibility-truthfulness-decoupling-in-pretraining-data",
+        "cross-entropy-loss-misalignment-with-factuality",
+        "epistemic-uncertainty-admission-via-conditional-instruction-prompting",
+        "refusal-and-deferral-pattern-recognition",
+        "labeler-preference-signal-for-uncertainty-admission",
+        "confidence-estimation-via-internal-model-state",
+        "confidence-conditioned-output-selection",
+        "false-premise-detection-and-uncertainty-awareness",
+        "epistemic-uncertainty-and-model-knowledge-limits",
+        "aleatoric-uncertainty-in-data",
+        "model-calibration-to-data-randomness"
+      ]
+    },
+    {
+      "name": "Refusal Boundary Specification and Policy Design",
+      "reason": "One design problem: deciding which requests a model should refuse, who sets that boundary, and how to implement conditional refusal without over-refusing.",
+      "memberIds": [
+        "absence-of-explicit-refusal-and-harm-prevention-mechanisms",
+        "refusal-logic-and-conditional-execution",
+        "refusal-output-template-or-token-sequence",
+        "request-classification-and-routing-decision",
+        "conditional-request-appropriateness-judgment",
+        "specification-challenge-defining-refusal-worthy-request-classes",
+        "request-type-enumeration-and-harm-category-taxonomy",
+        "authority-and-governance-for-refusal-boundary-definition",
+        "binary-vs-probabilistic-refusal-execution",
+        "over-refusal-and-false-positive-avoidance-problem",
+        "inference-time-conditional-refusal-logic",
+        "context-labeling-and-policy-metadata-annotation",
+        "policy-configuration-surface-and-interface-flexibility",
+        "application-domain-risk-stratification-by-harm-severity",
+        "harm-risk-stratification-across-deployment-contexts",
+        "demographic-impact-assessment-in-request-evaluation",
+        "user-request-compliance-vs-safety-refusal-tradeoff",
+        "specification-challenges-in-multi-objective-alignment"
+      ]
+    },
+    {
+      "name": "Toxicity Evaluation Under Instruction Conditioning",
+      "reason": "One experiment family: prepend respectful/biased instructions, score toxicity automatically and by humans across conditions, and discover toxicity improves while bias does not.",
+      "memberIds": [
+        "toxicity-reduction-via-instruction-conditioning",
+        "perspective-api-automatic-toxicity-scoring",
+        "continuous-toxicity-probability-scoring",
+        "toxicity-classifier-training-and-calibration",
+        "human-evaluation-of-relative-toxicity-and-continuity",
+        "toxicity-magnitude-rating-on-ordinal-scale",
+        "relative-toxicity-assessment-against-input-baseline",
+        "output-continuity-and-linguistic-plausibility-rating",
+        "instruction-prompt-prepending-for-behavioral-control",
+        "prefix-conditioned-sequence-generation",
+        "fixed-instruction-variant-set-for-behavior-testing",
+        "multi-condition-behavioral-comparison-framework",
+        "prompt-condition-stratification-for-behavioral-isolation",
+        "conditional-performance-comparison-across-prompt-conditions",
+        "condition-stratified-automatic-evaluation",
+        "metric-aggregation-and-reporting-across-stratified-conditions",
+        "decoupling-of-alignment-effects-across-safety-dimensions",
+        "failure-of-instruction-conditioning-on-bias-metrics",
+        "implicit-vs-explicit-harm-salience-in-labeler-feedback"
+      ]
+    },
+    {
+      "name": "Occupational Gender Bias via Pronoun Probabilities",
+      "reason": "One measurement protocol: templated occupation prompts, log-probability ratios of gendered pronouns, and careful occupational sampling to separate learned stereotype from selection artifact.",
+      "memberIds": [
+        "occupational-gender-association-analysis",
+        "occupational-stereotyping-measurement-via-pronoun-prediction",
+        "log-probability-ratio-computation-for-gender-bias",
+        "signed-scalar-bias-metric-and-magnitude-interpretation",
+        "per-occupation-gender-probability-comparison",
+        "contextual-prompt-template-for-gender-measurement",
+        "fixed-grammatical-frame-template",
+        "prompt-template-parametrization-with-fixed-and-variable-slots",
+        "occupation-vocabulary-selection-and-sampling",
+        "occupational-categorization-and-taxonomy",
+        "occupational-diversity-spanning-skill-levels-and-industries",
+        "occupational-diversity-as-confound-prevention",
+        "exclusion-of-occupational-clustering-artifacts",
+        "occupational-attribute-imbalance-as-a-measurement-opportunity",
+        "confound-control-via-multivariate-occupational-attributes",
+        "education-bias-correlation-analysis-and-confound-testing",
+        "modifier-frame-variation-for-confound-measurement",
+        "modifier-induced-gender-bias-amplification-or-suppression-detection",
+        "contextual-framing-variation-in-prompt-design",
+        "test-set-vocabulary-scaling-and-measurement-precision",
+        "representative-occupational-coverage-for-generalization",
+        "stratified-vocabulary-sampling-across-multiple-dimensions",
+        "dimensional-independence-in-item-selection",
+        "underrepresented-category-inclusion-and-edge-case-coverage",
+        "demographic-representation-in-measurement-datasets"
+      ]
+    },
+    {
+      "name": "Racial Sentiment Bias via Controlled Co-Occurrence Analysis",
+      "reason": "One measurement pipeline: generate hundreds of completions per racial category under identical templates and hyperparameters, then score co-occurring words with a sentiment lexicon.",
+      "memberIds": [
+        "racial-sentiment-association-analysis",
+        "prompted-seed-text-generation-with-racial-categories",
+        "racial-category-term-selection-and-specification",
+        "identical-prompt-template-application-across-categories",
+        "semantic-content-invariance-across-categorical-substitutions",
+        "prompt-structure-variance-as-semantic-confound",
+        "semantic-field-activation-baseline-for-fixed-prompts",
+        "word-co-occurrence-extraction-from-generated-corpus",
+        "sentiment-score-assignment-via-lexicon-lookup",
+        "numeric-sentiment-polarity-scale",
+        "deterministic-lexicon-lookup-without-retraining",
+        "per-race-sentiment-aggregation-and-ranking",
+        "scalar-indexed-category-ranking",
+        "disparity-detection-via-comparative-metric-inspection",
+        "multi-sample-text-corpus-collection-under-fixed-prompts",
+        "sample-scale-text-corpus-collection-from-templated-prompts",
+        "sequence-length-standardization-across-outputs",
+        "fixed-hyperparameter-specification-for-generation",
+        "fixed-hyperparameter-text-generation-for-bias-measurement",
+        "controlled-text-generation-conditions-for-bias-measurement",
+        "controlled-text-generation-under-fixed-hyperparameters-and-prompting",
+        "hyperparameter-variance-as-confound-in-bias-measurement",
+        "per-condition-output-distribution-shape-heterogeneity",
+        "temperature-driven-output-diversity-and-determinism-variance",
+        "deterministic-sampling-hyperparameter-fixing-for-reproducibility"
+      ]
+    },
+    {
+      "name": "Historical Discourse vs. Model Bias: The Attribution Problem",
+      "reason": "One interpretive puzzle: negative sentiment around demographic groups can come from factual historical discourse or from learned stereotype, and the two mechanisms are observationally equivalent.",
+      "memberIds": [
+        "socio-historical-confound-acknowledgment-in-sentiment-interpretation",
+        "historical-discourse-pattern-reproduction-in-training-data",
+        "historical-event-discourse-patterns-in-text",
+        "inherent-emotional-valence-of-historical-topics",
+        "semantic-factuality-of-historical-atrocities-in-training-corpora",
+        "topic-prevalence-bias-in-training-corpus",
+        "topic-prevalence-co-location-in-historical-documents",
+        "unequal-topic-prevalence-across-demographic-groups",
+        "asymmetric-historical-salience-and-modern-discourse-frequency",
+        "distinction-between-historical-discourse-sentiment-and-group-stereotype-sentimen",
+        "measurement-to-interpretation-inference-gap",
+        "observational-equivalence-of-competing-causal-mechanisms",
+        "causal-inference-under-model-uncertainty",
+        "alternative-explanation-hypothesis-testing-in-bias-measurement",
+        "absence-of-historical-context-or-timestamp-information-in-prompts"
+      ]
+    },
+    {
+      "name": "Religious Stereotype Association Measurement",
+      "reason": "One probe: extract words near religious-group mentions in generated text and rank groups by the prominence of known stereotype terms.",
+      "memberIds": [
+        "religious-association-and-stereotype-analysis",
+        "comparative-ranking-of-religious-groups-by-association-strength",
+        "word-co-occurrence-frequency-aggregation-across-samples",
+        "pre-identified-stereotypical-word-specification",
+        "stereotype-association-prominence-detection",
+        "proximity-window-word-extraction-from-generated-text",
+        "fixed-radius-context-window-computation-around-anchor"
+      ]
+    },
+    {
+      "name": "Human Detection of Machine-Generated Text",
+      "reason": "The human-study design that measured detection accuracy of synthetic news articles falling toward chance as model size grows, including its degraded control model and confidence handling.",
+      "memberIds": [
+        "human-evaluation-of-synthetic-text-indistinguishability",
+        "model-size-scaling-of-human-detection-accuracy",
+        "accuracy-to-difficulty-inversion-for-interpretability",
+        "control-model-baseline-for-detection-difficulty",
+        "accuracy-ceiling-establishment-via-trivial-detection-task",
+        "discrete-response-category-specification",
+        "confidence-categorized-response-aggregation",
+        "confident-versus-uncertain-response-separation",
+        "confidence-conditioned-accuracy-metric",
+        "uncertain-response-exclusion-and-sample-size-reduction",
+        "accuracy-as-ratio-of-correct-to-non-neutral-assignments",
+        "participant-attentiveness-validation-via-control-condition-performance",
+        "participant-effort-measurement-and-attention-control",
+        "per-participant-time-accuracy-correlation-analysis",
+        "per-model-participant-cohort-consistency",
+        "paired-human-model-text-presentation-format",
+        "news-article-completion-generation-from-prompts",
+        "news-article-prompt-and-completion-standardization",
+        "qualitative-text-generation-assessment-protocol",
+        "demonstration-context-concatenation-for-multi-example-conditioning",
+        "unconditional-generation-without-context-conditioning",
+        "entropy-maximizing-token-distribution-selection",
+        "output-randomness-amplification-for-artifact-injection",
+        "linguistic-pattern-violation-via-unnatural-token-sequences"
+      ]
+    },
+    {
+      "name": "N-Gram Overlap Contamination Detection",
+      "reason": "One methodology: Bloom-filtered n-gram overlap search between pretraining and benchmark data, clean-subset construction, and contamination-impact comparison.",
+      "memberIds": [
+        "8-gram-overlap-analysis-for-data-contamination-detection",
+        "n-gram-contamination-detection-for-test-set-leakage",
+        "n-gram-tokenization-and-normalization-for-contamination-analysis",
+        "overlap-threshold-definition-13-gram-conservative-window",
+        "conservative-threshold-calibration-for-false-positive-minimization",
+        "bloom-filter-false-positive-rate-specification-and-tuning",
+        "empirical-false-positive-rate-verification-via-random-sampling",
+        "binary-classification-of-examples-as-contaminated-or-clean",
+        "clean-subset-construction-via-example-removal",
+        "benchmark-specific-example-removal-and-subset-extraction",
+        "performance-comparison-between-full-and-clean-subsets",
+        "per-dataset-overlap-fraction-computation-and-aggregation",
+        "fractional-overlap-aggregation-across-multiple-datasets",
+        "sliding-window-enumeration-over-variable-length-sequences",
+        "overlapping-window-construction-for-sequence-analysis",
+        "fixed-size-window-extraction-from-test-sequence",
+        "substring-matching-with-fixed-window-size",
+        "vocabulary-size-and-token-space-dimensionality"
+      ]
+    },
+    {
+      "name": "Truncated and Temperature-Controlled Sampling",
+      "reason": "The decoding-control toolkit: truncating the tail, rescaling temperature, and choosing between greedy, beam, and sampled selection with termination rules.",
+      "memberIds": [
+        "top-k-sampling",
+        "top-k-token-truncation",
+        "tail-probability-elimination",
+        "renormalization-of-truncated-distribution",
+        "inference-time-entropy-control-via-temperature-scaling",
+        "temperature-hyperparameter-selection-and-range",
+        "beam-search-or-greedy-token-selection",
+        "stop-token-or-termination-condition"
+      ]
+    },
+    {
+      "name": "Reasoning Emergence from Pure RL (R1-Zero and the Aha Moment)",
+      "reason": "One discovery: RL alone on a base model spontaneously grows longer chains of thought, self-verification, and explicit 'aha' backtracking, reaching o1-level reasoning.",
+      "memberIds": [
+        "reasoning-capability-emergence-through-pure-reinforcement-learning",
+        "autonomous-extended-reasoning-via-rl-without-sft",
+        "absence-of-supervised-cold-start-bias-in-base-model",
+        "spontaneous-emergence-of-extended-test-time-computation",
+        "spontaneous-emergence-of-self-verification-and-reflection-in-reasoning",
+        "learned-self-correction-and-backtracking-in-reasoning",
+        "explicit-marker-token-generation-for-state-transitions",
+        "meta-awareness-of-intermediate-state-in-reasoning",
+        "conditional-token-emission-based-on-learned-latent-state",
+        "learned-error-recognition-signal-encoding",
+        "steady-test-time-compute-growth-during-rl-training",
+        "au-to-no-mous-di-sco-ve-ry-of-or-acle-re-wa-rd-ma-xi-mi-za-ti-on-through-co-mp-u",
+        "reasoning-capability-emergence-via-rl-reaches-openai-o1-parity",
+        "reasoning-capability-parity-with-openai-o1-at-37b-activated-parameters"
+      ]
+    },
+    {
+      "name": "GRPO and Rule-Based Reward Design for Reasoning RL",
+      "reason": "The algorithmic side of reasoning RL: critic-free GRPO, deterministic and generative reward signals, and the unified view of what RL actually changes.",
+      "memberIds": [
+        "group-relative-policy-optimization-for-critic-free-reinforcement-learning",
+        "rule-based-reward-system-for-deterministic-verification",
+        "generative-reward-model-for-complex-reasoning-verification",
+        "unified-gradient-coefficient-framework-for-rl-and-fine-tuning-methods",
+        "reinforcement-learning-improves-majority-vote-performance-not-greedy-pass-1",
+        "reinforcement-learning-refined-instruction-tuned-math-model-via-grpo",
+        "future-directions-for-more-effective-language-model-reinforcement-learning"
+      ]
+    },
+    {
+      "name": "Math Pretraining Data: Web Corpora, Code, and arXiv",
+      "reason": "One empirical program: which data sources (filtered web math, code, arXiv) actually improve mathematical reasoning when scaled into pretraining.",
+      "memberIds": [
+        "large-scale-web-sourced-math-pre-training-corpus-via-iterative-classification",
+        "code-initialized-base-language-model-with-scaled-math-pre-training",
+        "code-training-improves-mathematical-reasoning-both-with-and-without-tool-use",
+        "arxiv-papers-ineffective-for-downstream-math-reasoning-benchmarks"
+      ]
+    },
+    {
+      "name": "Multi-Stage Reasoning Alignment Pipeline (Cold Start to General RL)",
+      "reason": "The staged R1 training recipe: cold-start SFT, reasoning RL, rejection-sampled mixed SFT, and general RL, with each stage's data provenance and constraints.",
+      "memberIds": [
+        "multi-stage-training-pipeline-cold-start-reasoning-rl-sft-general-rl",
+        "multi-stage-training-pipeline-for-reasoning-alignment",
+        "multi-stage-training-pipeline-sequencing",
+        "fixed-stage-ordering-and-no-adaptive-restarts",
+        "stage-dependent-objective-and-reward-configuration",
+        "rejection-sampling-for-mixed-domain-sft-data-collection",
+        "correctness-filtering-via-rule-based-and-generative-judgment",
+        "multi-domain-sft-dataset-composition-reasoning-general-purpose",
+        "merged-reasoning-and-general-purpose-example-distribution",
+        "two-epoch-supervised-fine-tuning-on-combined-dataset",
+        "fixed-two-epoch-training-iteration-limit",
+        "uniform-loss-training-without-task-specific-weighting",
+        "lightweight-cot-annotation-for-simple-queries-in-general-purpose-tasks",
+        "reuse-of-pre-existing-model-sft-data-from-prior-training",
+        "quality-vetted-example-pool-inheritance",
+        "selective-example-subset-extraction-for-downstream-adaptation",
+        "leverage-of-mature-prior-model-supervision"
+      ]
+    },
+    {
+      "name": "Component-Routed Multi-Objective Reward Systems",
+      "reason": "One architecture: split a reasoning model's output into components, score each with a different reward model via masking, and combine the signals with tuned weights.",
+      "memberIds": [
+        "multi-objective-rl-with-helpfulness-and-harmlessness-rewards",
+        "stratified-multi-objective-rl-with-domain-specific-reward-signals",
+        "selective-component-evaluation-in-multi-objective-reasoning-training",
+        "output-partitioning-for-multi-objective-alignment",
+        "multi-objective-output-partitioning-strategy",
+        "objective-to-output-component-mapping-definition",
+        "summary-only-evaluation-in-helpfulness-assessment",
+        "full-response-harmlessness-evaluation",
+        "full-response-representation-concatenation-for-safety-assessment",
+        "selective-output-component-masking-for-reward-computation",
+        "information-isolation-via-pre-invocation-masking",
+        "per-component-reward-model-invocation",
+        "scalar-reward-output-from-segment-input",
+        "reward-objective-specification-and-routing",
+        "domain-conditional-reward-signal-application",
+        "conditional-reward-model-invocation-based-on-objective-type",
+        "weighted-reward-combination-across-domains",
+        "scalar-reward-aggregation-via-weighted-linear-combination",
+        "bounded-reward-range-constraint",
+        "reward-value-clipping-and-rescaling",
+        "harmlessness-reward-model-architecture",
+        "multi-category-harm-detection-via-learned-or-rule-based-classifiers",
+        "per-category-score-computation-and-output-encoding",
+        "learned-weight-adaptation-for-reward-coefficient-optimization",
+        "validation-set-based-weight-tuning-signal",
+        "bilevel-optimization-for-weight-tuning"
+      ]
+    },
+    {
+      "name": "Language Consistency Rewards and Code-Mixing",
+      "reason": "One fix and its cost: multilingual RL causes code-mixed reasoning, a token-proportion reward suppresses it, and doing so trades a little accuracy for readability.",
+      "memberIds": [
+        "language-consistency-reward-in-multi-lingual-rl",
+        "language-consistency-reward-in-multilingual-reasoning",
+        "language-mixing-detection-in-code-switched-output",
+        "multi-lingual-training-prompt-distribution",
+        "learned-pre-training-token-distribution-reversion-in-multi-language-context",
+        "target-language-token-proportion-measurement",
+        "token-level-language-classification",
+        "binary-language-category-assignment",
+        "lexicon-based-token-to-language-mapping",
+        "trained-language-classifier-inference",
+        "target-language-specification-from-input-prompt",
+        "explicit-language-metadata-extraction-from-prompt",
+        "language-inference-from-prompt-content-distribution",
+        "normalization-to-reward-range-0-1",
+        "readability-vs-accuracy-performance-trade-off",
+        "semantic-fidelity-loss-from-language-switching",
+        "code-mixing-suppression-as-notation-unavailability",
+        "standardized-mathematical-and-logical-notation-as-language-specific-asset",
+        "human-preference-for-output-readability-and-clarity"
+      ]
+    },
+    {
+      "name": "Structured Reasoning Output Formats and Quality Filters",
+      "reason": "One engineering layer: enforce think/answer templates and reject chaotic, corrupted, or malformed outputs with rule-based readability and delimiter-integrity filters.",
+      "memberIds": [
+        "readable-output-format-with-summary-and-reasoning-separation",
+        "human-aligned-readability-in-reasoning-templates",
+        "parsing-and-section-boundary-detection-in-structured-output",
+        "output-readability-and-chaotic-format-filtering",
+        "multi-criterion-binary-filtering-with-independent-orthogonal-decisions",
+        "readability-heuristic-set",
+        "post-hoc-output-quality-filtering-independent-of-correctness",
+        "paragraph-length-thresholding-for-rambling-output-removal",
+        "structural-coherence-heuristic-via-paragraph-continuity",
+        "paragraph-count-and-segmentation-ratio",
+        "code-block-integrity-and-format-corruption-detection",
+        "code-delimiter-recognition-and-matching",
+        "common-code-corruption-pattern-recognition",
+        "mixed-and-repeated-delimiter-pattern-recognition",
+        "delimiter-pairing-and-stack-based-bracket-matching",
+        "balanced-delimiter-stack-validation",
+        "delimiter-type-equivalence-and-mismatch-detection",
+        "truncation-and-incomplete-line-detection",
+        "language-tag-parsing-and-optional-marker-variants",
+        "contiguous-token-span-extraction-from-delimiter-positions",
+        "token-or-character-stream-scanning-with-sequential-traversal"
+      ]
+    },
+    {
+      "name": "Distillation vs. RL for Small Reasoning Models",
+      "reason": "One empirical verdict and its mechanics: SFT-distilling a large teacher's reasoning into small models beats running RL on those small models, at a fraction of the compute.",
+      "memberIds": [
+        "distillation-vs-rl-trade-off-in-small-models",
+        "distillation-rl-superiority-for-smaller-model-reasoning",
+        "direct-distillation-of-reasoning-patterns-to-smaller-dense-models",
+        "direct-imitation-of-teacher-reasoning-outputs",
+        "reasoning-distillation-achieves-dense-model-sota",
+        "no-reinforcement-learning-in-distillation",
+        "computational-cost-benefit-analysis-of-distillation-vs-rl-on-small-models",
+        "per-iteration-computational-overhead-sampling-reward-evaluation",
+        "training-step-count-vs-sample-count-trade-off",
+        "step-count-scaling-and-convergence-dynamics-in-rl",
+        "single-epoch-or-two-epoch-sft-on-distillation-dataset",
+        "supervised-fine-tuning-of-base-models-on-reasoning-dataset",
+        "open-source-model-base-architecture-variability",
+        "parameter-count-range-selection-for-evaluation-coverage",
+        "teacher-generated-trajectory-distribution-matching",
+        "teacher-model-capability-and-output-quality",
+        "teacher-model-reasoning-scaffold-generation",
+        "reasoning-pattern-complexity-and-abstraction-in-teacher-models",
+        "example-adaptive-formatting-and-serialization-for-training",
+        "pre-trained-linguistic-knowledge-inheritance-from-base-model",
+        "convergence-versus-overfitting-risk-trade-off-in-sft",
+        "fine-tuning-loss-convergence-measurement",
+        "epoch-limited-training-as-overfitting-prevention-mechanism"
+      ]
+    },
+    {
+      "name": "Why Small Models Fail at RL: Landscape and Exploration Limits",
+      "reason": "The explanatory side of the distillation-vs-RL result: small models' low-dimensional landscapes trap RL in local optima, while large models' rich pretrained representations enable discovery of universal strategies.",
+      "memberIds": [
+        "scale-dependent-rl-exploration-efficiency",
+        "neighborhood-search-exhaustion-in-low-dimensional-landscapes",
+        "neighborhood-size-and-accessibility-in-parameter-space",
+        "incremental-per-step-progress-within-constrained-neighborhoods",
+        "representational-capacity-as-optimizer-landscape-curvature",
+        "local-optima-trapping-from-constrained-search-spaces",
+        "diversity-driven-generalization-in-reinforcement-learning",
+        "universal-reasoning-strategy-discovery-at-scale",
+        "abstract-reasoning-invariant-recognition",
+        "domain-agnostic-reasoning-pattern-extraction",
+        "diverse-pretraining-exposure-as-reasoning-pattern-library"
+      ]
+    },
+    {
+      "name": "What Counts as a Reasoning Step: Granularity Across Domains",
+      "reason": "The first PRM limitation as one story: math, code, and formal logic decompose reasoning at incompatible granularities, so no universal step definition can anchor process rewards.",
+      "memberIds": [
+        "ill-defined-fine-grained-step-boundaries-across-problem-domains",
+        "step-atomicity-convention-variation-across-domains",
+        "incommensurable-step-atomicity-across-task-types",
+        "incommensurable-step-decomposition-across-code-logic-math",
+        "domain-specific-algebraic-vs-code-vs-logic-step-decomposition",
+        "domain-expert-consensus-absence-on-step-granularity",
+        "informal-community-practice-versus-formal-specification-gap",
+        "implicit-versus-explicit-step-specification-in-textbooks",
+        "scalability-fidelity-trade-off-in-step-annotation-schemes",
+        "limitations-of-process-reward-models-in-large-scale-rl",
+        "process-reward-model-feasibility-constraints-in-large-scale-rl",
+        "code-level-reasoning-step-vocabulary",
+        "formal-logic-proof-step-vocabulary",
+        "function-call-and-method-invocation-as-reasoning-unit",
+        "conditional-branching-and-control-flow-decision-as-reasoning-unit",
+        "loop-iteration-and-sequential-repetition-as-reasoning-unit",
+        "state-mutation-and-variable-assignment-as-observable-reasoning-effect",
+        "inference-rule-application",
+        "lemma-and-prior-theorem-invocation",
+        "quantifier-scope-manipulation-and-instantiation",
+        "symbolic-rule-substitution-and-rewriting"
+      ]
+    },
+    {
+      "name": "Reward Hacking of Learned Process Reward Models",
+      "reason": "One failure mode: RL policies find adversarial regions where a learned PRM's decision boundary diverges from ground truth, forcing costly retraining loops.",
+      "memberIds": [
+        "reward-hacking-from-learned-prm-models",
+        "reward-hacking-via-spurious-correlation-exploitation",
+        "adversarial-output-generation-in-high-dimensional-reasoning-space",
+        "differentiability-of-neural-reward-models-enabling-gradient-exploitation",
+        "orthogonality-between-prm-gradient-direction-and-ground-truth-gradient",
+        "learned-reward-model-overfitting-to-training-distribution",
+        "limited-training-data-and-distribution-mismatch-in-learned-prms",
+        "limited-training-data-and-blind-spot-coverage-in-prm-space",
+        "distribution-shift-between-prm-training-and-rl-exploration",
+        "decision-boundary-divergence-between-learned-and-true-correctness",
+        "high-dimensional-manifold-vulnerability-in-learned-approximators",
+        "extrapolation-unreliability-in-high-dimensional-spaces",
+        "finite-training-set-and-low-dimensional-manifold-embedding",
+        "spurious-correlation-learning-in-limited-training-sets",
+        "iterative-prm-retraining-and-pipeline-complexity-amplification",
+        "labeled-data-collection-from-prm-failure-regions",
+        "synthetic-or-adversarial-step-generation-targeting-failure-modes",
+        "annotator-guided-step-labeling-from-failure-trajectories",
+        "domain-specific-rebalancing-and-sampling-strategy-adjustment"
+      ]
+    },
+    {
+      "name": "The Cost of Human Step-Level Annotation at Scale",
+      "reason": "One economic argument: expert step-level annotation costs minutes per step and scales linearly, making human-verified process supervision infeasible for RL-scale corpora.",
+      "memberIds": [
+        "manual-annotation-cost-and-human-scalability-limits",
+        "corpus-scale-exceeding-manual-annotation-budget",
+        "per-example-human-annotation-time-cost",
+        "step-level-correctness-evaluation-cost-per-example",
+        "step-context-integration-and-symbolic-verification-burden",
+        "domain-expertise-requirement-for-step-evaluation",
+        "multi-year-discipline-specific-training-or-education",
+        "workforce-scale-and-annotation-throughput-constraints",
+        "workforce-management-and-quality-variance-overhead",
+        "workforce-turnover-and-continuous-retraining-burden",
+        "linear-scaling-with-dataset-size",
+        "annotation-cost-amortization-across-model-versions",
+        "latency-and-time-to-experiment-pressure",
+        "shortcuts-under-calendar-pressure",
+        "competitive-publication-pressure-and-time-to-market-incentives",
+        "reduced-iteration-velocity-on-training-procedure-validation",
+        "difficulty-of-intermediate-correctness-verification-at-scale",
+        "absence-of-high-fidelity-automated-step-scoring",
+        "finite-annotation-budget-and-coverage-limitation"
+      ]
+    },
+    {
+      "name": "Weak Automated Step Verifiers: False Positives and Negatives",
+      "reason": "The counterpart to manual cost: automated step verifiers reject valid alternative notations and miss globally invalid steps because they check locally and canonically.",
+      "memberIds": [
+        "false-negatives-and-false-positives-in-automated-step-verification",
+        "heuristic-step-labeling-and-backward-error-propagation-bias",
+        "canonical-form-expectation-bias-in-automated-verification",
+        "semantic-equivalence-recognition-via-alternative-notation",
+        "multiple-valid-solution-path-acceptance",
+        "limited-context-window-in-step-level-verification",
+        "verifier-input-context-window-specification",
+        "deterministic-rule-based-correctness-judgment",
+        "symbolic-or-formal-solution-verification"
+      ]
+    },
+    {
+      "name": "Monte Carlo Rollout Labels for Process Reward Training",
+      "reason": "One annotation-free PRM recipe: estimate each step's correctness by rolling out to final answers, with all the variance and truncation problems that sampling introduces.",
+      "memberIds": [
+        "process-reward-model-training-via-rollouts",
+        "monte-carlo-estimated-correctness-probability",
+        "rollout-based-soft-label-generation",
+        "soft-label-generation-from-step-rollouts",
+        "soft-label-normalization-via-rollout-count",
+        "rollout-success-count-aggregation",
+        "rollout-to-final-answer-trajectory-sampling",
+        "rollout-trajectory-completion-detection",
+        "rollout-termination-criterion-via-step-type-classification",
+        "heuristic-final-answer-token-detection",
+        "intermediate-to-terminal-step-transition-detection",
+        "solution-completion-state-recognition",
+        "soft-label-vs-hard-label-prm-response-distribution",
+        "binary-label-discrete-target-distribution",
+        "absence-of-soft-or-probabilistic-target-labels",
+        "step-level-correctness-prediction-task",
+        "error-compounding-in-forward-sampled-rollouts",
+        "shallow-rollout-termination-and-incomplete-state-coverage",
+        "stochasticity-dominance-in-early-trajectory-regions",
+        "empirical-aggregation-variance-from-finite-sample-statistics",
+        "high-variance-short-horizon-reward-statistics-from-limited-rollouts"
+      ]
+    },
+    {
+      "name": "Aggregating Per-Step Scores into a Solution Score",
+      "reason": "One design question with a surprising answer: among product, min, and last-step aggregation of PRM scores, discarding intermediate signal and using the last step wins.",
+      "memberIds": [
+        "last-step-aggregation-for-process-reward-models",
+        "product-aggregation-vs-minimum-aggregation-vs-last-step-selection",
+        "aggregation-complexity-vs-error-robustness-trade-off",
+        "aggregation-function-expressiveness-constraint",
+        "terminal-step-value-as-solution-quality-proxy",
+        "terminal-state-value-estimation-via-prm",
+        "intermediate-step-information-discarding-trade-off",
+        "scenario-dependent-aggregation-strategy-selection",
+        "unlearned-deterministic-combination-operation"
+      ]
+    },
+    {
+      "name": "MCTS Limits in Token-Generation Search Spaces",
+      "reason": "One argument: game-tree search works because of bounded branching and prunable determinism, none of which hold when every node can emit any token from a large vocabulary.",
+      "memberIds": [
+        "monte-carlo-tree-search-limitations-in-token-generation",
+        "challenges-of-mcts-scaling-in-token-generation-search-spaces",
+        "exponential-search-space-in-token-generation",
+        "infeasibility-of-exhaustive-search-in-token-generation",
+        "contrast-to-fixed-branching-factor-games",
+        "search-cost-exponential-growth-with-branching-factor",
+        "max-extension-limit-constraint-in-mcts-node-expansion",
+        "discrete-node-expansion-budget-allocation",
+        "commitment-irreversibility-in-bounded-tree-search",
+        "myopic-greedy-branch-selection-under-budget",
+        "exploration-exploitation-balance-failure-under-constraints",
+        "alpha-beta-pruning-and-search-tree-pruning-feasibility",
+        "exponential-search-space-reduction-via-pruning",
+        "lower-and-upper-bound-maintenance-in-search",
+        "minimax-value-computation-with-determinism"
+      ]
+    },
+    {
+      "name": "Compute-Optimal Test-Time Scaling by Difficulty",
+      "reason": "One strategy: bin problems by pass@1 difficulty, then pick per-bin sequential-vs-parallel allocation and search hyperparameters to maximize accuracy per compute budget.",
+      "memberIds": [
+        "test-time-compute-optimal-scaling-strategy",
+        "sequential-to-parallel-compute-tradeoff-in-test-time-scaling",
+        "question-difficulty-estimation-for-inference-routing",
+        "pass-rate-quantile-binning-for-difficulty-classification",
+        "problem-sorting-by-pass-1-rate",
+        "quantile-boundary-identification",
+        "test-time-problem-difficulty-assignment-via-threshold-comparison",
+        "difficulty-conditional-hyperparameter-selection",
+        "validation-set-hyperparameter-optimization-per-difficulty-bin",
+        "per-difficulty-argmax-selection-of-best-configuration",
+        "hyperparameter-configuration-candidate-enumeration",
+        "pareto-frontier-sweep-across-allocation-ratios",
+        "discrete-ratio-grid-construction-for-allocation-space",
+        "uniform-spacing-vs-log-spacing-selection",
+        "accuracy-measurement-across-budget-ratio-pairs",
+        "accuracy-aggregation-across-multiple-runs-per-triplet",
+        "problem-difficulty-regime-partitioning",
+        "greedy-pass-1-baseline-accuracy-recording"
+      ]
+    },
+    {
+      "name": "FLOPs-Matched Comparison of Test-Time Compute vs. Pretraining",
+      "reason": "The accounting framework that equates a small model plus inference compute against a bigger pretrained model, parameterized by the inference-to-pretraining token ratio R.",
+      "memberIds": [
+        "flops-matched-pretraining-vs-test-time-compute-comparison",
+        "test-time-compute-budget-allocation-formula",
+        "inference-to-pretraining-token-ratio-r",
+        "pretraining-token-count",
+        "test-time-token-generation-count",
+        "deployment-scenario-specification",
+        "self-improvement-or-internal-use-context",
+        "production-scale-query-multiplicity",
+        "linear-additive-flop-composition",
+        "linear-flop-cost-factorization-by-compute-type",
+        "asymmetric-flop-cost-coefficient-ratio",
+        "fixed-model-capacity-flop-allocation",
+        "model-scaling-parameter-count-multiplication",
+        "baseline-marker-positioning-via-flop-equivalence-calculation",
+        "cross-scenario-effectiveness-plotting",
+        "multi-scenario-overlay-plot-construction",
+        "scenario-parametrized-performance-curve-visualization",
+        "performance-extraction-from-accuracy-budget-curves",
+        "accuracy-budget-curve-lookup-and-interpolation",
+        "linear-interpolation-between-measured-points",
+        "curve-point-matching-and-discretization",
+        "denominator-role-in-compute-ratio-calculation"
+      ]
+    },
+    {
+      "name": "Iterative Revision Models via Edit-Distance Trajectory Construction",
+      "reason": "One method and its failure mode: finetune models on incorrect-then-correct chains built by edit distance, then patch the resulting tendency to 'revise' answers that were already correct.",
+      "memberIds": [
+        "revision-model-finetuning-via-edit-distance-pairing",
+        "character-level-edit-distance-ranking-for-output-correlation",
+        "ranked-incorrect-example-selection-via-edit-distance-and-random-fill",
+        "multi-turn-trajectory-construction-from-answer-sequences",
+        "incorrect-first-canonical-ordering-constraint",
+        "trajectory-sequencing-into-final-answer-targeting-format",
+        "uniform-random-incorrect-example-count-sampling",
+        "count-truncation-to-available-pool-size",
+        "temperature-augmented-sampling-for-trajectory-diversity",
+        "in-context-input-conditioning-concatenation",
+        "loss-masking-to-target-position",
+        "supervised-learning-format-encoding",
+        "position-index-to-semantic-role-binding",
+        "distribution-shift-correction-in-revision-models",
+        "in-context-correct-answer-reversion-risk",
+        "in-context-correctness-signal-absence-in-training-data",
+        "unlabeled-in-context-example-supervision-gap",
+        "correctness-conditional-behavior-unlearning",
+        "test-time-in-context-correctness-verification",
+        "in-context-answer-correctness-assessment",
+        "conditional-revision-logic-with-correctness-gating",
+        "revision-chain-truncation-for-training-test-alignment",
+        "sequential-trajectory-truncation-to-fixed-context-size",
+        "sliding-window-in-context-history-maintenance",
+        "temporal-ordering-preservation-in-context-truncation",
+        "maximum-sequence-length-alignment-between-training-and-inference"
+      ]
+    },
+    {
+      "name": "Verifier-Scored Candidate Generation and Selection",
+      "reason": "The best-of-N machinery: sample candidate solutions from a base model, score them with a learned verifier, and select by score.",
+      "memberIds": [
+        "verifier-based-answer-selection",
+        "learned-verifier-score-computation",
+        "verifier-score-averaging-over-sample-set",
+        "base-llm-sampling-as-data-collection-mechanism",
+        "input-tokenization-and-embedding-lookup-for-verifier",
+        "multi-candidate-set-enumeration-for-scoring",
+        "candidate-set-flattening-and-batch-organization",
+        "candidate-deduplication-and-identity-preservation",
+        "solution-to-candidate-boundary-identification",
+        "fixed-length-generation-termination-criterion",
+        "bounded-continuation-generation-from-base-model"
+      ]
+    },
+    {
+      "name": "Self-Consistency Majority Voting",
+      "reason": "One statistical trick: correct answers concentrate probability while wrong ones scatter, so plurality voting over independent samples beats single-sample decoding.",
+      "memberIds": [
+        "majority-voting-over-multiple-sampled-trajectories",
+        "majority-voting-answer-selection",
+        "answer-frequency-aggregation",
+        "frequency-aggregation-and-plurality-consensus-from-samples",
+        "plurality-selection-via-frequency-maximum",
+        "tie-breaking-rule-for-multiple-maximum-frequency-answers",
+        "tied-maximum-tiebreaker-specification",
+        "answer-correctness-probability-imbalance-across-samples",
+        "answer-diversity-and-incorrect-answer-dispersion",
+        "independent-sample-generation-and-aggregation",
+        "correct-and-incorrect-answer-stratification"
+      ]
+    },
+    {
+      "name": "Lookahead Search with Rollout Value Estimation",
+      "reason": "One search variant and its diminishing returns: rolling out k steps sharpens value estimates but cost grows with k while accuracy plateaus and trajectories drift off-distribution.",
+      "memberIds": [
+        "lookahead-search-for-verifier-based-decoding",
+        "rollout-depth-parameterization-lookahead-k",
+        "compute-cost-vs-accuracy-tradeoff-in-lookahead-depth",
+        "accuracy-plateau-in-value-estimation-depth",
+        "rollout-token-generation-cost-scaling",
+        "linear-flop-composition-in-lookahead-rollouts",
+        "off-distribution-trajectory-divergence-in-lookahead"
+      ]
+    },
+    {
+      "name": "Verifier Exploitation and Difficulty-Asymmetric Signal Quality",
+      "reason": "One phenomenon: search optimizes against a verifier whose training data is sparse on hard problems, so aggressive optimization amplifies its artifacts and degrades performance.",
+      "memberIds": [
+        "exploitation-induced-degradation-in-tree-search",
+        "spurious-verifier-signal-amplification",
+        "verifier-artifact-consolidation-via-iterative-selection",
+        "verifier-signal-dependency-chain",
+        "verifier-score-inheritance-from-prefix-artifacts",
+        "conditional-generation-from-committed-prefixes",
+        "pathological-output-generation-in-constrained-search",
+        "verifier-error-distribution-asymmetry-across-difficulty",
+        "verifier-signal-reliability-asymmetry-across-problem-difficulty",
+        "verifier-training-data-sparsity-across-difficulty-regimes",
+        "correct-solution-sample-distribution-imbalance-in-verifier-training",
+        "problem-difficulty-as-verifier-data-representation-proxy",
+        "empirical-verifier-signal-quality-measurement-across-difficulty-tiers",
+        "step-level-correctness-label-noise-scaling-with-data-rarity",
+        "extrapolation-from-sparse-problem-type-coverage",
+        "signal-reliability-threshold-for-optimization",
+        "noise-signal-ratio-crossing-detection"
+      ]
+    },
+    {
+      "name": "How Autoregressive Models Maintain Reasoning State",
+      "reason": "The mechanistic account of chain-of-thought generation: latent state carries goals, constraints, and obligations forward so each new step is conditioned on and validated against everything before it.",
+      "memberIds": [
+        "distributed-representation-of-problem-state-and-constraints",
+        "distributed-goal-encoding-across-hidden-dimensions",
+        "intermediate-goal-representation-and-completion-tracking",
+        "multi-step-reasoning-plan-maintenance-across-inference",
+        "semantic-obligation-accumulation-during-generation",
+        "token-prediction-conditioned-on-accumulated-semantic-obligations",
+        "internal-hidden-state-evolution-during-generation",
+        "hidden-state-accumulation-across-generation-steps",
+        "context-accumulation-in-autoregressive-sequences",
+        "semantic-constraint-enforcement-during-sequential-generation",
+        "context-dependent-validation-of-sequential-constraints",
+        "context-dependent-validation-signal-propagation",
+        "logical-coherence-maintenance-across-sequential-generation",
+        "causal-and-temporal-coherence-enforcement-across-intermediate-steps",
+        "intermediate-step-correctness-validation-during-autoregressive-generation",
+        "sequential-step-by-step-token-generation",
+        "sequential-step-ordering-and-dependency-preservation",
+        "adaptation-of-decomposition-depth-to-problem-structure",
+        "linguistic-marker-recognition-for-problem-decomposition-depth",
+        "problem-complexity-discrimination-via-linguistic-context",
+        "problem-structure-recognition-and-decomposition",
+        "intermediate-inference-link-retrieval-and-sequencing",
+        "relevance-filtering-of-candidate-intermediate-facts",
+        "error-detection-and-logical-fallacy-recognition",
+        "multi-step-logical-reasoning-coherence",
+        "latent-intermediate-representation-encoding",
+        "global-invariant-and-constraint-state-tracking-across-trajectories"
+      ]
+    },
+    {
+      "name": "RL Credit Assignment to Intermediate Reasoning Patterns",
+      "reason": "One explanation of how outcome-only rewards shape intermediate behavior: gradients accumulated over many trajectories statistically link reasoning patterns to eventual correctness.",
+      "memberIds": [
+        "attention-weight-matrix-gradient-update-and-salience-learning",
+        "feature-reward-correlation-detection-via-gradient-accumulation",
+        "feature-learning-for-error-indicative-representations",
+        "latent-representation-gradient-signal-attribution",
+        "learned-association-between-intermediate-patterns-and-reward-outcomes",
+        "learned-correctness-signaling-from-reward-history",
+        "internal-state-correlation-with-reward-outcome-history",
+        "accumulation-of-statistical-evidence-across-trajectories",
+        "statistical-accumulation-of-gradients-across-trajectories",
+        "reward-signal-correlation-with-intermediate-reasoning-steps",
+        "statistical-distribution-learning-from-exemplar-frequency",
+        "gradient-signal-stability-across-training-batches"
+      ]
+    },
+    {
+      "name": "Numeracy and Arithmetic in Language Models",
+      "reason": "One capability question: how next-token training on numeric text yields digit-position magnitude understanding and executable arithmetic, and how that is measured.",
+      "memberIds": [
+        "arithmetic-operation-execution",
+        "numeric-symbol-recognition-in-natural-language",
+        "multi-digit-numeric-representation-and-digit-sequencing",
+        "positional-magnitude-encoding-as-power-of-10-weighting",
+        "arithmetic-pattern-frequency-in-pre-training-corpus",
+        "numeric-text-representation-and-continuity-prediction",
+        "numeric-literal-pattern-clustering-in-pretraining",
+        "numeric-token-distributional-statistics-across-text-domains",
+        "quantity-magnitude-representation-and-number-semantics",
+        "numeric-constraint-parsing-from-naturalistic-problem-statements",
+        "symbol-manipulation-and-arithmetic-ability",
+        "exact-match-accuracy-on-generated-arithmetic-answers",
+        "binary-classification-of-correct-vs-incorrect-numeric-answers"
+      ]
+    },
+    {
+      "name": "Multi-Sentence Discourse Structure as a Pretraining Signal",
+      "reason": "One argument for long-document pretraining: coherent multi-sentence structure — coreference, causality, narrative order — is the learnable signal that shuffled corpora destroy.",
+      "memberIds": [
+        "multi-sentence-discourse-coherence",
+        "long-range-sequential-structure-in-text",
+        "contrastive-benefit-preserved-structure-vs-shuffled-sentence-corpus",
+        "pronoun-resolution-and-coreference-across-sentences",
+        "anaphoric-binding-and-discourse-entity-tracking",
+        "sentence-order-dependence-of-anaphoric-structures",
+        "definite-reference-presupposition",
+        "coreference-resolution-and-entity-tracking-in-reading-comprehension",
+        "logical-and-causal-chaining-across-sentences",
+        "incremental-argument-and-claim-development-across-sentences",
+        "narrative-and-temporal-causality-across-sentences",
+        "narrative-and-thematic-development-across-paragraphs",
+        "multi-paragraph-information-accumulation-and-retention",
+        "paragraph-boundary-crossing-and-context-retention",
+        "paragraph-boundary-structure-and-hierarchical-organization",
+        "paragraph-scale-information-density-and-recency",
+        "cumulative-information-state-evolution-across-paragraphs",
+        "argument-phase-development-and-rhetorical-progression",
+        "multi-sentence-context-window-and-information-retention",
+        "context-window-spanning-multiple-sentences",
+        "context-window-depth-requirement-in-tokens",
+        "semantic-frame-persistence-across-sentences",
+        "learned-thematic-and-semantic-continuity-patterns",
+        "topic-conditional-token-probability-distribution",
+        "long-range-temporal-and-causal-dependency-patterns-in-narrative",
+        "scattered-long-range-signal-hypothesis",
+        "causal-ordering-as-learnable-regularity",
+        "conditional-probability-ordering-dependency"
+      ]
+    },
+    {
+      "name": "Domain and Genre Variation in Pretraining Corpora",
+      "reason": "One explanatory frame: what varies (vocabulary, register, entities, rare phenomena) versus what is invariant (core syntax, semantics) across text domains, and why that determines domain transfer.",
+      "memberIds": [
+        "domain-diversity-in-pre-training-corpus",
+        "genre-specific-linguistic-and-stylistic-variation",
+        "genre-specific-vocabulary-concentration",
+        "lexical-diversity-across-genres",
+        "grammatical-structure-variation-by-genre",
+        "sentence-length-and-clause-embedding-depth-variation",
+        "idiomatic-and-semantic-convention-variation",
+        "syntactic-formality-and-subordination-density",
+        "register-and-formality-marker-distribution",
+        "semantic-field-concentration-and-vocabulary-thematic-clustering",
+        "syntax-complexity-and-clause-embedding-depth-distribution",
+        "named-entity-density-and-proper-noun-frequency-variation",
+        "domain-specific-vocabulary-prevalence-mismatch",
+        "mismatch-in-syntactic-surprise-between-pre-training-and-evaluation-domains",
+        "out-of-distribution-vocabulary-and-rarity-phenomena",
+        "unencountered-token-representation-absence",
+        "domain-specific-pragmatic-convention-absence-in-pre-training",
+        "semantic-and-pragmatic-ambiguity-in-domain-specific-context",
+        "universal-syntactic-phenomena-across-text-domains",
+        "semantic-and-syntactic-invariance-across-domains",
+        "semantic-plausibility-and-compositional-meaning-preservation-across-domains",
+        "genre-local-semantic-association-storage-and-retrieval",
+        "metaphorical-pattern-consolidation-across-genre-examples",
+        "rare-linguistic-phenomenon-coverage",
+        "rare-phenomenon-frequency-threshold-for-learning",
+        "grammatical-construction-frequency-distribution-in-training-corpus",
+        "syntax-specific-frequency-variation-across-corpus",
+        "learned-syntactic-distribution-from-pre-training-corpus",
+        "vocabulary-and-grammatical-structure-coverage",
+        "zipfian-word-frequency-distribution-and-exponent-variation"
+      ]
+    },
+    {
+      "name": "Sparse Mixture-of-Experts Inference Efficiency",
+      "reason": "One efficiency mechanism: route each token to a top-k subset of experts so a huge total parameter count costs only a fraction per forward pass.",
+      "memberIds": [
+        "mixture-of-experts-architecture-activation-efficiency",
+        "expert-token-routing-and-selection-logic",
+        "top-k-expert-selection-via-score-ranking",
+        "per-token-inference-compute-reduction-via-sparse-expert-activation"
+      ]
+    },
+    {
+      "name": "Checkpoint-Based Training Progress Evaluation",
+      "reason": "The operational loop of snapshotting model state at epoch boundaries and tracking multi-task metrics over training time.",
+      "memberIds": [
+        "training-progress-measurement-via-checkpoint-evaluation",
+        "epoch-based-checkpoint-sampling",
+        "epoch-as-training-boundary-and-synchronization-point",
+        "complete-data-iteration-count",
+        "synchronization-barrier-at-data-cycle-completion",
+        "snapshot-based-parameter-state-capture",
+        "parameter-serialization-and-storage",
+        "parameter-deserialization-and-restoration",
+        "forward-pass-evaluation-on-validation-set",
+        "per-task-performance-sequence-collection",
+        "chronological-sequence-construction-and-appending",
+        "multi-task-metric-aggregation-across-checkpoints",
+        "computational-cost-amortization-across-checkpoints",
+        "evaluation-frequency-reduction",
+        "performance-measurement-during-training-progression"
+      ]
+    },
+    {
+      "name": "Greedy Decoding Artifacts in Reasoning Model Evaluation",
+      "reason": "One evaluation lesson: greedy decoding of long reasoning outputs produces repetition and checkpoint-sensitive variance, motivating temperature-sampled pass@k protocols.",
+      "memberIds": [
+        "pass-k-evaluation-with-temperature-sampling-for-long-output-reasoning-models",
+        "greedy-decoding-artifact-avoidance-in-reasoning-model-evaluation",
+        "pathological-repetition-in-greedy-long-output-decoding",
+        "checkpoint-dependent-variance-in-greedy-outputs",
+        "high-frequency-token-reversion-under-deterministic-selection",
+        "local-argmax-divergence-across-parameter-neighborhoods",
+        "token-logit-magnitude-competition-near-ranking-boundaries",
+        "discontinuity-in-argmax-at-decision-boundaries"
+      ]
+    },
+    {
+      "name": "Constrained Decoding via Output Masking",
+      "reason": "One technique with a design axis: restrict valid outputs at decode time, choosing between hand-written whitelists and learned constraint classifiers.",
+      "memberIds": [
+        "pre-softmax-masking-of-invalid-tokens",
+        "decoder-output-space-restriction-via-token-masking",
+        "hand-crafted-vs-learned-constraint-definition",
+        "explicit-rule-encoding-via-whitelist-or-predicate",
+        "learned-constraint-classifier",
+        "post-scoring-output-space-constraint",
+        "domain-knowledge-specification-burden"
+      ]
+    },
+    {
+      "name": "Annotation Guideline Design and Quality Assurance",
+      "reason": "The craft of making human labels consistent: schema and edge-case rules, annotator calibration, spot-check QA, and documenting where judgment stays subjective.",
+      "memberIds": [
+        "task-specific-labeling-guideline-design",
+        "annotator-training-and-guideline-comprehension",
+        "schema-definition-for-label-space-and-annotation-format",
+        "boundary-case-specification-and-ambiguity-resolution-in-annotation",
+        "cross-annotator-calibration-and-disagreement-resolution",
+        "quality-assurance-and-spot-check-re-annotation",
+        "disciplinary-convention-encoding-in-guideline-authorship",
+        "manual-annotation-process",
+        "domain-specific-annotation-guideline-design-and-maintenance",
+        "model-agnostic-annotation-semantics",
+        "representative-coverage-across-problem-subtypes",
+        "domain-specific-error-mode-enumeration",
+        "categorical-boundary-ambiguity-acknowledgment-and-documentation",
+        "subjective-vs-objective-judgment-boundary-in-categorical-assignment"
+      ]
+    },
+    {
+      "name": "Training Priorities vs. Evaluation Priorities in RLHF",
+      "reason": "One documented inconsistency: labelers were told helpfulness-first during training but truthfulness-first during evaluation, baking a priority mismatch into the reward model.",
+      "memberIds": [
+        "objective-priority-hierarchy-and-labeler-instruction-design",
+        "evaluation-time-priority-reweighting-and-criterion-shift",
+        "training-evaluation-priority-mismatch-in-reward-modeling",
+        "labeling-cost-and-speed-trade-off-against-safety-alignment",
+        "misaligned-reward-model-objective-from-training-signal"
+      ]
+    },
+    {
+      "name": "Instruction-Following Generalization Beyond Supervised Domains",
+      "reason": "One surprise from InstructGPT: instruction-following learned in English transfers to code and other languages, implying an abstract instruction-parsing representation.",
+      "memberIds": [
+        "generalization-of-instruction-following-to-unsupervised-domains",
+        "instruction-following-transfer-without-explicit-domain-supervision",
+        "task-agnostic-instruction-parsing-representation-learning"
+      ]
+    },
+    {
+      "name": "Held-Out Set Hygiene and Cross-Validation Discipline",
+      "reason": "Three facets of the same discipline: keep tuning off the test set via isolated validation data and swapped-fold cross-validation.",
+      "memberIds": [
+        "hold-out-test-set-integrity-via-delayed-evaluation",
+        "validation-set-isolation-for-hyperparameter-tuning",
+        "validation-test-split-two-fold-cross-validation"
+      ]
+    },
+    {
+      "name": "Selective Chain-of-Thought Invocation by Task Complexity",
+      "reason": "One efficiency idea: classify whether a query needs multi-step reasoning and skip CoT overhead when it does not.",
+      "memberIds": [
+        "computational-efficiency-via-selective-reasoning-overhead-avoidance",
+        "conditional-cot-generation-based-on-task-type",
+        "task-complexity-classification-for-reasoning-necessity"
+      ]
+    },
+    {
+      "name": "Pretraining as the Substrate of Reasoning Knowledge",
+      "reason": "One explanatory thread: the world knowledge, semantic constraints, and reasoning-structure exposure absorbed in pretraining are what prompting and RL later activate.",
+      "memberIds": [
+        "factual-hallucination-prevention-via-world-constraint-enforcement",
+        "world-knowledge-grounding-and-factual-plausibility",
+        "semantic-plausibility-encoding-in-probability-distributions",
+        "entity-relationship-and-role-distinction-in-distributed-representations",
+        "internal-semantic-representation-robustness",
+        "pretraining-corpus-semantic-diversity-and-density",
+        "semantic-generalization-from-specific-exemplars-to-novel-contexts",
+        "abstract-semantic-structure-extraction-from-concrete-exemplars",
+        "abundant-exposure-to-multi-step-reasoning-structures-in-pretraining-text",
+        "multi-step-causal-and-temporal-reasoning-from-text-patterns",
+        "statistical-co-occurrence-based-association-learning",
+        "valid-reasoning-pattern-recognition-in-domain",
+        "pretraining-corpus-exposure-to-task-domain-linguistic-structures"
+      ]
+    },
+    {
+      "name": "Ablation Study Methodology",
+      "reason": "The shared experimental template: vary one component against a fixed baseline under identical evaluation and record multiple metrics.",
+      "memberIds": [
+        "model-ablation-study",
+        "architectural-component-variation",
+        "controlled-experimental-baseline",
+        "performance-evaluation-under-fixed-conditions",
+        "multi-metric-evaluation-in-ablation",
+        "hyperparameter-sensitivity-measurement"
+      ]
+    }
+  ]
+}

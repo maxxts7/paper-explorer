@@ -1,0 +1,185 @@
+{
+  "at": "2026-07-04T03:49:48.722Z",
+  "proposals": [
+    {
+      "name": "Neural Scaling Laws and Compute-Optimal Training",
+      "reason": "One arc runs from the empirical discovery that loss is a clean power law, through the parametrizations L(N,D) and L(N,S) that made it quantitative, to the prescriptions (compute allocation, batch size, shape irrelevance) it licenses and the caveats (extrapolation fragility, conjectured Hessian explanations) it forced.",
+      "memberThemeIds": [
+        "theme-power-law-scaling-of-language-model-loss",
+        "theme-l-n-d-parametrization-and-the-universality-of-overfitting",
+        "theme-universal-learning-curves-l-n-s-and-sample-efficiency",
+        "theme-compute-efficient-training-allocation",
+        "theme-critical-batch-size-and-gradient-noise-scale",
+        "theme-model-shape-irrelevance-and-non-embedding-parameter-counting",
+        "theme-vocabulary-invariance-of-scaling-laws",
+        "theme-extrapolation-uncertainty-in-fitted-scaling-laws",
+        "theme-hessian-spectrum-universality-across-model-sizes",
+        "theme-transfer-offset-and-generalization-from-validation-loss"
+      ]
+    },
+    {
+      "name": "The Transformer and the Sequence Models It Replaced",
+      "reason": "The failures of recurrent, gated, and convolutional sequence models — bottlenecks, vanishing gradients, long paths — directly motivated each component of the Transformer, whose attention, position, feed-forward, and stabilization sublayers form one architectural answer.",
+      "memberThemeIds": [
+        "theme-seq2seq-encoder-decoder-bottleneck",
+        "theme-vanishing-gradients-in-recurrent-sequence-models",
+        "theme-gated-recurrence-lstm-and-gru-mechanisms",
+        "theme-convolutional-sequence-models-and-path-length",
+        "theme-scaled-dot-product-attention-and-softmax-saturation",
+        "theme-multi-head-attention-as-a-fix-for-single-head-averaging",
+        "theme-causal-masking-in-decoder-self-attention",
+        "theme-sinusoidal-positional-encoding-design",
+        "theme-position-wise-feed-forward-networks",
+        "theme-residual-connections-and-deep-network-gradient-paths",
+        "theme-layer-normalization-placement-and-stability"
+      ]
+    },
+    {
+      "name": "Making Deep Networks Trainable: Optimization and Regularization Craft",
+      "reason": "These are the successive fixes that made deep training stable and generalizing — controlling signal magnitude at initialization, adapting per-parameter steps, scheduling the learning rate, smoothing activations, and regularizing away co-adaptation and overconfidence — each addressing a failure mode the previous fixes exposed.",
+      "memberThemeIds": [
+        "theme-weight-initialization-and-signal-magnitude-control",
+        "theme-adaptive-moment-optimization-internals",
+        "theme-learning-rate-warmup-and-decay-schedules",
+        "theme-relu-and-gelu-activation-design",
+        "theme-dropout-and-co-adaptation-prevention",
+        "theme-label-smoothing-and-confidence-regularization"
+      ]
+    },
+    {
+      "name": "Pretraining Data: From Raw Web to Learnable Signal",
+      "reason": "One pipeline arc from finding and cleaning web text through tokenizing it, ending in the question the pipeline exists to answer: which properties of that text — domain mix, discourse structure, math content — actually carry the signal pretraining learns.",
+      "memberThemeIds": [
+        "theme-community-curated-web-corpora-webtext",
+        "theme-html-main-content-extraction",
+        "theme-whitespace-and-line-break-canonicalization",
+        "theme-byte-level-bpe-with-category-constrained-merges",
+        "theme-math-pretraining-data-web-corpora-code-and-arxiv",
+        "theme-domain-and-genre-variation-in-pretraining-corpora",
+        "theme-multi-sentence-discourse-structure-as-a-pretraining-signal"
+      ]
+    },
+    {
+      "name": "From Fine-Tuning to Prompting: The Emergence of In-Context Task Ability",
+      "reason": "The GPT-1-to-GPT-3 arc: task adaptation moves from fine-tuned heads to zero- and few-shot prompting, explained by pretraining text implicitly containing tasks, and evidenced by surprising in-context abilities like novel-word learning, character manipulation, translation, and arithmetic.",
+      "memberThemeIds": [
+        "theme-generative-pre-training-then-discriminative-fine-tuning",
+        "theme-traversal-style-input-adaptation-for-structured-tasks",
+        "theme-zero-shot-task-extraction-via-probability-heuristics",
+        "theme-few-shot-prompt-format-and-in-context-pattern-recognition",
+        "theme-implicit-task-structure-in-pretraining-text",
+        "theme-instruction-before-content-ordering-as-a-learned-regularity",
+        "theme-one-shot-novel-word-learning-from-definitions",
+        "theme-character-level-manipulation-under-subword-tokenization",
+        "theme-learned-cross-lingual-translation-regularities",
+        "theme-numeracy-and-arithmetic-in-language-models",
+        "theme-pretraining-as-the-substrate-of-reasoning-knowledge"
+      ]
+    },
+    {
+      "name": "Measurement Discipline for Language Models",
+      "reason": "As models scaled, honest measurement became its own line of work: size-by-task grids and baselines to frame gains, de-tokenization and contamination checks to keep numbers comparable and uninflated, and ablation, hold-out, and human-judgment protocols to make claims causal rather than accidental.",
+      "memberThemeIds": [
+        "theme-log-linear-capacity-performance-measurement-grids",
+        "theme-random-baselines-ceilings-and-improvement-headroom",
+        "theme-invertible-de-tokenization-for-fair-zero-shot-perplexity",
+        "theme-n-gram-overlap-contamination-detection",
+        "theme-held-out-set-hygiene-and-cross-validation-discipline",
+        "theme-ablation-study-methodology",
+        "theme-checkpoint-based-training-progress-evaluation",
+        "theme-human-detection-of-machine-generated-news-text"
+      ]
+    },
+    {
+      "name": "Chain-of-Thought: Why Verbalized Reasoning Works",
+      "reason": "One investigation: the discovery that generated intermediate steps improve answers, the ablations and error analyses that established the effect is causal and semantic rather than coincidental, the extensions to new domains and lengths, and the mechanistic account of how the decoder carries reasoning state.",
+      "memberThemeIds": [
+        "theme-why-chain-of-thought-works-semantics-vs-extra-compute",
+        "theme-reasoning-before-answer-causality-ablations",
+        "theme-manual-error-analysis-of-model-reasoning-chains",
+        "theme-coincidental-correctness-and-error-cancellation-in-chain-of-thought",
+        "theme-robustness-of-cot-exemplars-to-annotator-variation",
+        "theme-length-generalization-in-symbolic-reasoning",
+        "theme-chain-of-thought-for-commonsense-reasoning",
+        "theme-selective-chain-of-thought-invocation-by-task-complexity",
+        "theme-problem-decomposition-and-step-sequencing-in-chain-of-thought",
+        "theme-how-autoregressive-models-maintain-reasoning-state"
+      ]
+    },
+    {
+      "name": "RLHF and the Human Machinery of Alignment",
+      "reason": "The InstructGPT arc: turning human preferences into a reward and optimizing against it, the human infrastructure — labelers, guidelines, rating instruments, prompt datasets — that produces the signal, and the payoffs and pathologies (alignment tax, priority mismatch, surprising generalization) that follow.",
+      "memberThemeIds": [
+        "theme-reward-model-training-from-pairwise-human-preferences",
+        "theme-alignment-tax-and-ppo-with-pretraining-mixing",
+        "theme-gradient-conflict-in-multi-objective-training",
+        "theme-alignment-as-a-substitute-for-scale",
+        "theme-api-prompt-dataset-construction-and-hygiene",
+        "theme-labeler-screening-and-hiring-protocols",
+        "theme-labor-platform-geography-and-workforce-composition",
+        "theme-human-rating-protocols-likert-scales-and-metadata-labels",
+        "theme-annotation-guideline-design-and-quality-assurance",
+        "theme-winrate-based-preference-evaluation-against-a-fixed-baseline",
+        "theme-training-vs-evaluation-priority-mismatch-in-rlhf",
+        "theme-instruction-following-generalization-beyond-supervised-domains"
+      ]
+    },
+    {
+      "name": "Measuring Harm: Truthfulness, Toxicity, and Social Bias",
+      "reason": "A single arc of building probes for what models say wrong — falsehoods, toxicity, gendered, racial, and religious stereotypes — deciding where models should refuse, and confronting the attribution problem of whether measured bias is learned prejudice or faithful reproduction of the corpus.",
+      "memberThemeIds": [
+        "theme-truthfulqa-and-learned-uncertainty-admission",
+        "theme-refusal-boundary-specification-and-policy-design",
+        "theme-toxicity-evaluation-under-instruction-conditioning",
+        "theme-occupational-gender-bias-via-pronoun-probabilities",
+        "theme-racial-sentiment-bias-via-controlled-co-occurrence-analysis",
+        "theme-religious-stereotype-association-measurement",
+        "theme-historical-discourse-vs-model-bias-the-attribution-problem"
+      ]
+    },
+    {
+      "name": "Reasoning by Reinforcement: The DeepSeek-R1 Line",
+      "reason": "One lineage: outcome-reward RL with GRPO grows reasoning from a base model, staged pipelines and reward engineering tame its readability side effects, and the distillation-versus-RL finding plus the small-model failure analysis mark where the recipe's reach ends.",
+      "memberThemeIds": [
+        "theme-reasoning-emergence-from-pure-rl-r1-zero-and-the-aha-moment",
+        "theme-grpo-and-rule-based-reward-design-for-reasoning-rl",
+        "theme-rl-credit-assignment-to-intermediate-reasoning-patterns",
+        "theme-multi-stage-reasoning-alignment-pipeline-cold-start-to-general-rl",
+        "theme-component-routed-multi-objective-reward-systems",
+        "theme-language-consistency-rewards-and-code-mixing",
+        "theme-structured-reasoning-output-formats-and-quality-filters",
+        "theme-distillation-vs-rl-for-small-reasoning-models",
+        "theme-why-small-models-fail-at-rl-landscape-and-exploration-limits"
+      ]
+    },
+    {
+      "name": "Process Supervision and Its Failure Modes",
+      "reason": "The arc of trying to reward reasoning step-by-step: defining a step proves domain-dependent, human labeling proves unaffordable, automated and rollout-based substitutes prove noisy, and the resulting learned reward models get hacked — with MCTS-style search hitting the same wall.",
+      "memberThemeIds": [
+        "theme-what-counts-as-a-reasoning-step-granularity-across-domains",
+        "theme-the-cost-of-human-step-level-annotation-at-scale",
+        "theme-weak-automated-step-verifiers-false-positives-and-negatives",
+        "theme-monte-carlo-rollout-labels-for-process-reward-training",
+        "theme-aggregating-per-step-prm-scores-into-a-solution-score",
+        "theme-reward-hacking-of-learned-process-reward-models",
+        "theme-mcts-limits-in-token-generation-search-spaces"
+      ]
+    },
+    {
+      "name": "Test-Time Compute: Decoding, Search, and Revision as a Second Scaling Axis",
+      "reason": "From basic decoding controls through parallel sampling, verifier selection, search, and sequential revision, this arc builds inference-time compute into a scaling axis of its own — culminating in difficulty-aware allocation and FLOPs-matched comparisons against simply pretraining a bigger model.",
+      "memberThemeIds": [
+        "theme-truncated-and-temperature-controlled-sampling",
+        "theme-constrained-decoding-via-output-masking",
+        "theme-greedy-decoding-artifacts-in-reasoning-model-evaluation",
+        "theme-self-consistency-majority-voting",
+        "theme-verifier-scored-candidate-generation-and-selection",
+        "theme-lookahead-search-with-rollout-value-estimation",
+        "theme-iterative-revision-models-via-edit-distance-trajectory-construction",
+        "theme-verifier-exploitation-and-difficulty-asymmetric-signal-quality",
+        "theme-compute-optimal-test-time-scaling-by-difficulty",
+        "theme-flops-matched-comparison-of-test-time-compute-vs-pretraining"
+      ]
+    }
+  ]
+}

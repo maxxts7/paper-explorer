@@ -1,20 +1,33 @@
-// Atlas Reader front end. All derivation happens here from two documents:
+// Paper Explorer front end. All derivation happens here from two documents:
 // /api/map (the map is the database) and /api/pipeline (run health).
-import { barChart, legend, bindTooltip } from './charts.js';
 import { renderGraph } from './graph.js';
+
+// Read-only when served as a static site (Netlify): the deployed reader shows
+// the finished map but hides every editing affordance, since there is no server
+// behind it to persist a change. Localhost keeps the full curation UI; append
+// ?ro=1 to preview the read-only view locally (?ro=0 forces it off).
+const READONLY = (() => {
+  const q = new URLSearchParams(location.search).get('ro');
+  if (q !== null) return q !== '0';
+  return location.hostname !== 'localhost' && location.hostname !== '127.0.0.1';
+})();
 
 const state = { map: null, pipeline: null };
 const view = document.getElementById('view');
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtDate = (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '');
-const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
 async function fetchState() {
+  const safe = (url, fallback) => fetch(url).then((r) => (r.ok ? r.json() : fallback)).catch(() => fallback);
+  // The map must load. A static deploy serves it as a file, so fall back to
+  // /data/map.json when there's no live /api/map. Run-health is optional and
+  // unused by the reader; its absence (404) just yields an empty log.
   const [map, pipeline] = await Promise.all([
-    fetch('/api/map').then((r) => r.json()),
-    fetch('/api/pipeline').then((r) => r.json())
+    safe('/api/map', null).then((m) => m || safe('/data/map.json', null)),
+    safe('/api/pipeline', { runs: [] })
   ]);
+  if (!map) throw new Error('map unavailable');
   state.map = map;
   state.pipeline = pipeline;
 }
@@ -43,22 +56,6 @@ function isFamiliar(conceptId, paper) {
   return papersUsing(conceptId).some((p) => (p.ingestedAt || '') < (paper.ingestedAt || ''));
 }
 
-function allMerges() {
-  const out = [];
-  for (const c of Object.values(state.map.concepts)) {
-    for (const m of c.merges || []) out.push({ ...m, into: c.name, intoId: c.id });
-  }
-  return out.sort((a, b) => (b.at || '').localeCompare(a.at || ''));
-}
-
-function estimateIndexTokens() {
-  let chars = 0;
-  for (const c of Object.values(state.map.concepts)) {
-    chars += c.id.length + c.name.length + (c.aliases || []).join(' ').length + (c.hoverLine || '').length + 12;
-  }
-  return Math.round(chars / 4);
-}
-
 // ---------------------------------------------------------------------------
 // Router
 // ---------------------------------------------------------------------------
@@ -69,9 +66,15 @@ function route() {
     a.classList.toggle('active', a.dataset.tab === (page === 'paper' ? 'library' : page));
   });
   view.className = page === 'graph' ? 'wide' : '';
+  // The entry rise plays only when the page actually changes, so in-page
+  // re-renders (fold toggles, edits) don't replay it.
+  const routeKey = page + '/' + (arg || '');
+  if (route.last !== routeKey) view.classList.add('page-enter');
+  route.last = routeKey;
   if (page === 'paper' && arg) renderPaper(decodeURIComponent(arg));
+  else if (page === 'explorer') renderExplorer();
+  else if (page === 'tissue') renderTissue();
   else if (page === 'graph') renderGraphView(arg ? decodeURIComponent(arg) : null);
-  else if (page === 'dashboard') renderDashboard();
   else renderLibrary();
 }
 window.addEventListener('hashchange', route);
@@ -125,6 +128,60 @@ function conceptRow(id, paper) {
     </button>`;
 }
 
+// Where a paper sits in the narrative layers: which themes its concepts fall
+// into, grouped under their super-themes, with per-theme concept counts.
+// Each L2 group folds; expanding it lists every node inside that super-theme,
+// with the ones this paper touches highlighted.
+const expandedPaperL2 = new Set();
+
+function paperThemesHtml(p) {
+  const memberOf = new Map();
+  for (const t of Object.values(state.map.themes || {})) {
+    for (const cid of t.memberIds || []) if (!memberOf.has(cid)) memberOf.set(cid, t.id);
+  }
+  const paperConcepts = new Set(conceptsOfPaper(p));
+  const counts = new Map();
+  for (const cid of paperConcepts) {
+    const tid = memberOf.get(cid);
+    if (tid) counts.set(tid, (counts.get(tid) || 0) + 1);
+  }
+  if (!counts.size) return '';
+  const groups = new Map(); // super-theme id ('' = standalone) -> { super, themes }
+  for (const [tid, n] of counts) {
+    const s = superOfTheme(tid);
+    const key = s ? s.id : '';
+    if (!groups.has(key)) groups.set(key, { super: s, themes: [] });
+    groups.get(key).themes.push({ t: state.map.themes[tid], n });
+  }
+  const ordered = [...groups.values()]
+    .map((g) => ({ ...g, total: g.themes.reduce((s, x) => s + x.n, 0) }))
+    .sort((a, b) => b.total - a.total);
+
+  const chips = (g) => g.themes.sort((a, b) => b.n - a.n).map(({ t, n }) =>
+    `<button class="pt-chip" data-concept="${esc(t.id)}">${esc(t.name)} <b>${n}</b></button>`).join('');
+
+  return `
+    <section class="paper-themes">
+      <h2>Where it sits on the map</h2>
+      ${ordered.map((g) => {
+        if (!g.super) {
+          return `
+            <div class="pt-group">
+              <span class="pt-super plain">stand-alone</span>
+              <div class="pt-chips">${chips(g)}</div>
+            </div>`;
+        }
+        const open = expandedPaperL2.has(g.super.id);
+        return `
+          <div class="pt-group l2 ${open ? 'open' : ''}">
+            <button class="pt-toggle" data-l2-toggle="${esc(g.super.id)}" title="${open ? 'Fold' : `Show this paper's ${g.themes.length} theme(s) here`}">${open ? '−' : '+'}</button>
+            <button class="pt-super" data-concept="${esc(g.super.id)}">${esc(g.super.name)}<span class="badge theme l2">L2</span><span class="pt-count">${g.themes.length} theme${g.themes.length === 1 ? '' : 's'} · ${g.total} concept${g.total === 1 ? '' : 's'}</span></button>
+            ${open ? `<div class="pt-chips wide">${chips(g)}</div>` : ''}
+          </div>`;
+      }).join('')}
+    </section>`;
+}
+
 function renderPaper(id) {
   const p = state.map.papers[id];
   if (!p) { view.innerHTML = '<div class="empty">No such paper.</div>'; return; }
@@ -138,6 +195,7 @@ function renderPaper(id) {
         <a class="outlink" href="${esc(p.url)}" target="_blank" rel="noopener">open the paper ↗</a></p>
       <p class="paper-contrib"><b>Contribution:</b> ${esc(p.contribution || '—')}</p>
     </div>
+    ${paperThemesHtml(p)}
     <div class="legend-panels">
       <section class="legend-panel">
         <h2>Introduces</h2>
@@ -154,6 +212,14 @@ function renderPaper(id) {
   `;
   view.querySelectorAll('[data-concept]').forEach((btn) => {
     btn.addEventListener('click', () => openConcept(btn.dataset.concept, true));
+  });
+  view.querySelectorAll('[data-l2-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sid = btn.dataset.l2Toggle;
+      if (expandedPaperL2.has(sid)) expandedPaperL2.delete(sid);
+      else expandedPaperL2.add(sid);
+      renderPaper(id);
+    });
   });
 }
 
@@ -191,15 +257,89 @@ function edgeRow(e, direction) {
       <div class="edge-head">
         <button class="edge-target" data-goto="${esc(otherId)}">${direction === 'out' ? '↓' : '↑'} ${esc(other.name)}</button>
         <span class="kind-chip">${esc(e.kind)}</span>
-        <span class="edge-tools"><button class="icon-btn" data-edit-edge="${esc(e.id)}" title="Edit explanation">✎</button></span>
+        ${READONLY ? '' : `<span class="edge-tools"><button class="icon-btn" data-edit-edge="${esc(e.id)}" title="Edit explanation">✎</button></span>`}
       </div>
       <p class="edge-why" data-edge-why="${esc(e.id)}">${esc(e.explanation)}</p>
       ${src ? `<span class="edge-src">${esc(src)}</span>` : ''}
     </div>`;
 }
 
+// Connective tissue rows: the lateral ties (rivalries, trade-offs, lineages)
+// living on a theme or super-theme. Same shape at both levels — only the
+// endpoint names and the delete endpoint differ.
+const TISSUE_SYMMETRIC = new Set(['contrasts-with', 'in-tension-with', 'complements']);
+
+function tissueSection(container) {
+  const nameOf = (id) => state.map.concepts[id]?.name || (state.map.themes || {})[id]?.name || id;
+  const exists = (id) => state.map.concepts[id] || (state.map.themes || {})[id];
+  const ties = (container.tissue || []).filter((x) => exists(x.from) && exists(x.to));
+  if (!ties.length) return '';
+  const tieRow = (x) => `
+    <div class="edge-row tissue-row">
+      <div class="edge-head">
+        <button class="edge-target" data-goto="${esc(x.from)}">${esc(nameOf(x.from))}</button>
+        <span class="kind-chip tissue">${TISSUE_SYMMETRIC.has(x.kind) ? '⇄' : '→'} ${esc(x.kind)}</span>
+        <button class="edge-target" data-goto="${esc(x.to)}">${esc(nameOf(x.to))}</button>
+        ${READONLY ? '' : `<span class="edge-tools"><button class="icon-btn" data-del-tissue="${esc(x.id)}" title="Remove this tie">✕</button></span>`}
+      </div>
+      <p class="edge-why">${esc(x.prose)}</p>
+    </div>`;
+  // Braids first: each super-tissue group carries its ties; loose ties follow.
+  const byId = new Map(ties.map((t) => [t.id, t]));
+  const braids = (container.superTissue || [])
+    .map((g) => ({ ...g, ties: (g.tieIds || []).map((id) => byId.get(id)).filter(Boolean) }))
+    .filter((g) => g.ties.length >= 2);
+  const braided = new Set(braids.flatMap((g) => g.ties.map((t) => t.id)));
+  const loose = ties.filter((t) => !braided.has(t.id));
+  return `<h2>Connective tissue</h2>
+    ${braids.map((g) => `
+    <div class="tissue-group">
+      <div class="tissue-group-head">
+        <span class="badge theme">braid</span> <b>${esc(g.name)}</b>
+        ${READONLY ? '' : `<span class="edge-tools"><button class="icon-btn" data-del-braid="${esc(g.id)}" title="Remove this braid (its ties stay)">✕</button></span>`}
+      </div>
+      <p class="edge-why braid-prose">${esc(g.prose)}</p>
+      ${g.ties.map(tieRow).join('')}
+    </div>`).join('')}
+    ${loose.map(tieRow).join('')}`;
+}
+
+function wireTissueDeletes(containerId, apiPath) {
+  drawer.querySelectorAll('[data-del-tissue]').forEach((b) => b.addEventListener('click', async () => {
+    await fetch(`/api/${apiPath}/${encodeURIComponent(containerId)}/tissue/${encodeURIComponent(b.dataset.delTissue)}`, { method: 'DELETE' });
+    await refresh();
+  }));
+  drawer.querySelectorAll('[data-del-braid]').forEach((b) => b.addEventListener('click', async () => {
+    await fetch(`/api/${apiPath}/${encodeURIComponent(containerId)}/supertissue/${encodeURIComponent(b.dataset.delBraid)}`, { method: 'DELETE' });
+    await refresh();
+  }));
+}
+
+function crumbLabel(cid) {
+  return state.map.concepts[cid]?.name || (state.map.themes || {})[cid]?.name || (state.map.superThemes || {})[cid]?.name || cid;
+}
+
+function crumbsHtml() {
+  return drawerStack.map((cid, i) => {
+    const last = i === drawerStack.length - 1;
+    return `${i ? '<span class="crumb-sep">›</span>' : ''}<button class="crumb ${last ? 'here' : ''}" data-crumb="${i}">${esc(crumbLabel(cid))}</button>`;
+  }).join('');
+}
+
+function wireCrumbs() {
+  drawer.querySelector('.close').addEventListener('click', closeDrawer);
+  drawer.querySelectorAll('[data-crumb]').forEach((b) => b.addEventListener('click', () => {
+    drawerStack = drawerStack.slice(0, Number(b.dataset.crumb) + 1);
+    drawerEditing = false;
+    renderDrawer();
+  }));
+  drawer.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => openConcept(b.dataset.goto)));
+}
+
 function renderDrawer() {
   const id = drawerStack[drawerStack.length - 1];
+  if ((state.map.superThemes || {})[id]) { renderSuperDrawer(id); return; }
+  if ((state.map.themes || {})[id]) { renderThemeDrawer(id); return; }
   const c = state.map.concepts[id];
   if (!c) { closeDrawer(); return; }
   drawer.hidden = false;
@@ -209,32 +349,14 @@ function renderDrawer() {
   const supports = state.map.edges.filter((e) => e.to === id);
   const used = papersUsing(id);
 
-  const crumbs = drawerStack.map((cid, i) => {
-    const cc = state.map.concepts[cid];
-    const last = i === drawerStack.length - 1;
-    return `${i ? '<span class="crumb-sep">›</span>' : ''}<button class="crumb ${last ? 'here' : ''}" data-crumb="${i}">${esc(cc ? cc.name : cid)}</button>`;
-  }).join('');
+  const crumbs = crumbsHtml();
 
-  const body = drawerEditing ? `
-    <label class="edit-label" for="f-hover">Hover line</label>
-    <input id="f-hover" class="edit-field" value="${esc(c.hoverLine)}" />
-    <label class="edit-label" for="f-mech">Mechanism</label>
-    <textarea id="f-mech" class="edit-field">${esc(c.mechanism)}</textarea>
-    <label class="edit-label" for="f-why">Why it matters</label>
-    <textarea id="f-why" class="edit-field">${esc(c.whyItMatters)}</textarea>
-    <div class="btn-row">
-      <button class="btn primary" id="save-concept">Save changes</button>
-      <button class="btn" id="cancel-edit">Cancel</button>
-    </div>` : c.floor ? `
+  const body = c.floor ? `
     <div class="floor-banner"><b>Floor concept.</b> Named so arrows can point at it, never explained or broken down.<br>${esc(c.floorReason || '')}</div>` : `
     <h2>Mechanism</h2>
     <p class="prose">${esc(c.mechanism) || '<span class="note">Not written yet.</span>'}</p>
     <h2>Why it matters</h2>
     <p class="prose">${esc(c.whyItMatters) || '<span class="note">Not written yet.</span>'}</p>`;
-
-  const breakdownBtn = c.floor ? '' : c.decomposed
-    ? (restsOn.length ? '' : '<p class="note">Broken down — nothing underneath but the floor.</p>')
-    : `<div class="btn-row"><button class="btn primary" id="breakdown">Break down ↓</button><span class="note">descend one level — Haiku maps what this rests on</span></div>`;
 
   drawer.innerHTML = `
     <button class="close" title="Close" aria-label="Close concept card">✕</button>
@@ -245,58 +367,15 @@ function renderDrawer() {
     <p class="prose">${esc(c.hoverLine)}</p>
     ${c.origin?.reason ? `<p class="note">Why it exists: ${esc(c.origin.reason)}</p>` : ''}
     ${body}
-    ${breakdownBtn}
-    <div id="drawer-error"></div>
     ${restsOn.length ? `<h2>Rests on</h2>${restsOn.map((e) => edgeRow(e, 'out')).join('')}` : ''}
     ${supports.length ? `<h2>Supports</h2>${supports.map((e) => edgeRow(e, 'in')).join('')}` : ''}
     ${(c.merges || []).length ? `<h2>Merge history</h2>${c.merges.map((m) => `<p class="note">absorbed “${esc(m.absorbedName)}” — ${esc(m.reason)} <span class="edge-src">${fmtDate(m.at)}</span></p>`).join('')}` : ''}
     <h2>Papers using this</h2>
     ${used.length ? `<ul class="papers-using">${used.map((p) => `<li><a href="#/paper/${encodeURIComponent(p.id)}">${esc(p.title)}</a>${(p.introduces || []).includes(id) ? ' <span class="badge new">introduces</span>' : ''}</li>`).join('')}</ul>` : '<p class="note">No papers yet — this surfaced during a breakdown.</p>'}
-    ${!drawerEditing ? '<div class="btn-row"><button class="btn" id="edit-concept">Edit</button></div>' : ''}
   `;
 
-  drawer.querySelector('.close').addEventListener('click', closeDrawer);
-  drawer.querySelectorAll('[data-crumb]').forEach((b) => b.addEventListener('click', () => {
-    drawerStack = drawerStack.slice(0, Number(b.dataset.crumb) + 1);
-    drawerEditing = false;
-    renderDrawer();
-  }));
-  drawer.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => openConcept(b.dataset.goto)));
+  wireCrumbs();
   drawer.querySelectorAll('a[href^="#/paper/"]').forEach((a) => a.addEventListener('click', closeDrawer));
-
-  const editBtn = drawer.querySelector('#edit-concept');
-  if (editBtn) editBtn.addEventListener('click', () => { drawerEditing = true; renderDrawer(); });
-  const cancelBtn = drawer.querySelector('#cancel-edit');
-  if (cancelBtn) cancelBtn.addEventListener('click', () => { drawerEditing = false; renderDrawer(); });
-  const saveBtn = drawer.querySelector('#save-concept');
-  if (saveBtn) saveBtn.addEventListener('click', async () => {
-    await fetch(`/api/concepts/${encodeURIComponent(id)}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        hoverLine: drawer.querySelector('#f-hover').value,
-        mechanism: drawer.querySelector('#f-mech').value,
-        whyItMatters: drawer.querySelector('#f-why').value
-      })
-    });
-    drawerEditing = false;
-    await refresh();
-  });
-
-  const bd = drawer.querySelector('#breakdown');
-  if (bd) bd.addEventListener('click', async () => {
-    bd.disabled = true;
-    bd.textContent = 'Breaking down…';
-    const res = await fetch(`/api/concepts/${encodeURIComponent(id)}/breakdown`, { method: 'POST' });
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      drawer.querySelector('#drawer-error').innerHTML = `<p class="error-note">Breakdown failed: ${esc(err.error || res.statusText)}</p>`;
-      bd.disabled = false;
-      bd.textContent = 'Break down ↓';
-      return;
-    }
-    await refresh();
-  });
 
   drawer.querySelectorAll('[data-edit-edge]').forEach((b) => b.addEventListener('click', () => {
     const edgeId = b.dataset.editEdge;
@@ -322,6 +401,223 @@ function renderDrawer() {
 }
 
 // ---------------------------------------------------------------------------
+// Theme drawer — the folder view: how the members form one story
+// ---------------------------------------------------------------------------
+const expandedThemes = new Set();
+const expandedSuper = new Set();
+
+function superOfTheme(themeId) {
+  return Object.values(state.map.superThemes || {}).find((s) => (s.memberThemeIds || []).includes(themeId)) || null;
+}
+
+function renderThemeDrawer(id) {
+  const t = (state.map.themes || {})[id];
+  if (!t) { closeDrawer(); return; }
+  drawer.hidden = false;
+  scrim.hidden = false;
+
+  const members = (t.memberIds || []).filter((m) => state.map.concepts[m]);
+  const paperIds = [...new Set(members.map((m) => state.map.concepts[m].origin?.paperId).filter(Boolean))]
+    .filter((pid) => state.map.papers[pid]);
+  const expanded = expandedThemes.has(id);
+
+  const section = (title, text) =>
+    `<h2>${title}</h2><p class="prose">${esc(text) || '<span class="note">Not written yet.</span>'}</p>`;
+
+  const body = drawerEditing ? `
+    <label class="edit-label" for="t-name">Name</label>
+    <input id="t-name" class="edit-field" value="${esc(t.name)}" />
+    <label class="edit-label" for="t-hover">Hover line</label>
+    <input id="t-hover" class="edit-field" value="${esc(t.hoverLine)}" />
+    <label class="edit-label" for="t-mech">How the pieces fit together</label>
+    <textarea id="t-mech" class="edit-field">${esc(t.mechanism)}</textarea>
+    <label class="edit-label" for="t-why">Why this line of work exists</label>
+    <textarea id="t-why" class="edit-field">${esc(t.whyItMatters)}</textarea>
+    <label class="edit-label" for="t-story">The story</label>
+    <textarea id="t-story" class="edit-field">${esc(t.story)}</textarea>
+    <div class="btn-row">
+      <button class="btn primary" id="save-theme">Save changes</button>
+      <button class="btn" id="cancel-edit">Cancel</button>
+    </div>` : `
+    ${section('How the pieces fit together', t.mechanism)}
+    ${section('Why this line of work exists', t.whyItMatters)}
+    ${section('The story', t.story)}`;
+
+  drawer.innerHTML = `
+    <button class="close" title="Close" aria-label="Close theme card">✕</button>
+    <div class="crumbs">${crumbsHtml()}</div>
+    <div class="concept-id">${esc(t.id)} · ${members.length} concepts inside</div>
+    <h1>${esc(t.name)}<span class="badge theme">theme</span></h1>
+    <p class="prose">${esc(t.hoverLine)}</p>
+    ${(() => { const s = superOfTheme(id); return s ? `<p class="note">Part of <button class="crumb" data-goto="${esc(s.id)}">${esc(s.name)}</button> <span class="badge theme l2">L2</span></p>` : ''; })()}
+    ${t.proposalReason ? `<p class="note">Why these were grouped: ${esc(t.proposalReason)}</p>` : ''}
+    ${body}
+    <div class="btn-row">
+      <button class="btn" id="toggle-expand">${expanded ? 'Fold members on the map' : 'Show members on the map'}</button>
+      ${!drawerEditing && !READONLY ? '<button class="btn" id="edit-theme">Edit</button>' : ''}
+      ${!drawerEditing && !READONLY ? '<button class="btn danger" id="dissolve-theme">Dissolve</button>' : ''}
+    </div>
+    ${tissueSection(t)}
+    <h2>Inside this theme</h2>
+    ${members.map((m) => {
+      const c = state.map.concepts[m];
+      return `<button class="concept-row" data-goto="${esc(m)}">
+        <span class="c-name">${esc(c.name)}</span>
+        ${c.floor ? '<span class="badge floor">floor</span>' : ''}
+        <span class="c-hover">${esc(c.hoverLine)}</span></button>`;
+    }).join('')}
+    <h2>Papers behind it</h2>
+    ${paperIds.length ? `<ul class="papers-using">${paperIds.map((pid) => {
+      const p = state.map.papers[pid];
+      return `<li><a href="#/paper/${encodeURIComponent(pid)}">${esc(p.title)}</a>${p.year ? ` (${p.year})` : ''}</li>`;
+    }).join('')}</ul>` : '<p class="note">Members surfaced during breakdowns — no direct papers recorded.</p>'}
+  `;
+
+  wireCrumbs();
+  wireTissueDeletes(id, 'themes');
+  drawer.querySelectorAll('a[href^="#/paper/"]').forEach((a) => a.addEventListener('click', closeDrawer));
+
+  drawer.querySelector('#toggle-expand').addEventListener('click', () => {
+    if (expandedThemes.has(id)) expandedThemes.delete(id);
+    else expandedThemes.add(id);
+    if ((location.hash || '').startsWith('#/graph')) route(); // re-render the map behind the drawer
+    renderDrawer();
+  });
+
+  const editBtn = drawer.querySelector('#edit-theme');
+  if (editBtn) editBtn.addEventListener('click', () => { drawerEditing = true; renderDrawer(); });
+  const cancelBtn = drawer.querySelector('#cancel-edit');
+  if (cancelBtn) cancelBtn.addEventListener('click', () => { drawerEditing = false; renderDrawer(); });
+  const saveBtn = drawer.querySelector('#save-theme');
+  if (saveBtn) saveBtn.addEventListener('click', async () => {
+    await fetch(`/api/themes/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: drawer.querySelector('#t-name').value,
+        hoverLine: drawer.querySelector('#t-hover').value,
+        mechanism: drawer.querySelector('#t-mech').value,
+        whyItMatters: drawer.querySelector('#t-why').value,
+        story: drawer.querySelector('#t-story').value
+      })
+    });
+    drawerEditing = false;
+    await refresh();
+  });
+
+  const dissolveBtn = drawer.querySelector('#dissolve-theme');
+  if (dissolveBtn) dissolveBtn.addEventListener('click', async () => {
+    if (!confirm(`Dissolve "${t.name}"? Its ${members.length} concepts return to the top level (nothing is deleted).`)) return;
+    await fetch(`/api/themes/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    closeDrawer();
+    await refresh();
+  });
+
+  drawer.scrollTop = 0;
+}
+
+// ---------------------------------------------------------------------------
+// Super-theme drawer — the L2 view: how whole themes come together
+// ---------------------------------------------------------------------------
+function renderSuperDrawer(id) {
+  const s = (state.map.superThemes || {})[id];
+  if (!s) { closeDrawer(); return; }
+  drawer.hidden = false;
+  scrim.hidden = false;
+
+  const members = (s.memberThemeIds || []).filter((tid) => (state.map.themes || {})[tid]);
+  const conceptCount = members.reduce((n, tid) => n + (state.map.themes[tid].memberIds || []).length, 0);
+  const expanded = expandedSuper.has(id);
+
+  const section = (title, text) =>
+    `<h2>${title}</h2><p class="prose">${esc(text) || '<span class="note">Not written yet.</span>'}</p>`;
+
+  const body = drawerEditing ? `
+    <label class="edit-label" for="s-name">Name</label>
+    <input id="s-name" class="edit-field" value="${esc(s.name)}" />
+    <label class="edit-label" for="s-hover">Hover line</label>
+    <input id="s-hover" class="edit-field" value="${esc(s.hoverLine)}" />
+    <label class="edit-label" for="s-mech">How the themes come together</label>
+    <textarea id="s-mech" class="edit-field">${esc(s.mechanism)}</textarea>
+    <label class="edit-label" for="s-why">Why this arc exists</label>
+    <textarea id="s-why" class="edit-field">${esc(s.whyItMatters)}</textarea>
+    <label class="edit-label" for="s-story">The story</label>
+    <textarea id="s-story" class="edit-field">${esc(s.story)}</textarea>
+    <div class="btn-row">
+      <button class="btn primary" id="save-super">Save changes</button>
+      <button class="btn" id="cancel-edit">Cancel</button>
+    </div>` : `
+    ${section('How the themes come together', s.mechanism)}
+    ${section('Why this arc exists', s.whyItMatters)}
+    ${section('The story', s.story)}`;
+
+  drawer.innerHTML = `
+    <button class="close" title="Close" aria-label="Close super-theme card">✕</button>
+    <div class="crumbs">${crumbsHtml()}</div>
+    <div class="concept-id">${esc(s.id)} · ${members.length} themes · ${conceptCount} concepts inside</div>
+    <h1>${esc(s.name)}<span class="badge theme l2">L2</span></h1>
+    <p class="prose">${esc(s.hoverLine)}</p>
+    ${s.proposalReason ? `<p class="note">Why these were bundled: ${esc(s.proposalReason)}</p>` : ''}
+    ${body}
+    <div class="btn-row">
+      <button class="btn" id="toggle-expand">${expanded ? 'Fold themes on the map' : 'Show themes on the map'}</button>
+      ${!drawerEditing && !READONLY ? '<button class="btn" id="edit-super">Edit</button>' : ''}
+      ${!drawerEditing && !READONLY ? '<button class="btn danger" id="dissolve-super">Dissolve</button>' : ''}
+    </div>
+    ${tissueSection(s)}
+    <h2>Themes inside</h2>
+    ${members.map((tid) => {
+      const t = state.map.themes[tid];
+      return `<button class="concept-row" data-goto="${esc(tid)}">
+        <span class="c-name">${esc(t.name)}</span>
+        <span class="badge theme">theme</span>
+        <span class="c-hover">${esc(t.hoverLine)}</span></button>`;
+    }).join('')}
+  `;
+
+  wireCrumbs();
+  wireTissueDeletes(id, 'superthemes');
+
+  drawer.querySelector('#toggle-expand').addEventListener('click', () => {
+    if (expandedSuper.has(id)) expandedSuper.delete(id);
+    else expandedSuper.add(id);
+    if ((location.hash || '').startsWith('#/graph')) route();
+    renderDrawer();
+  });
+
+  const editBtn = drawer.querySelector('#edit-super');
+  if (editBtn) editBtn.addEventListener('click', () => { drawerEditing = true; renderDrawer(); });
+  const cancelBtn = drawer.querySelector('#cancel-edit');
+  if (cancelBtn) cancelBtn.addEventListener('click', () => { drawerEditing = false; renderDrawer(); });
+  const saveBtn = drawer.querySelector('#save-super');
+  if (saveBtn) saveBtn.addEventListener('click', async () => {
+    await fetch(`/api/superthemes/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: drawer.querySelector('#s-name').value,
+        hoverLine: drawer.querySelector('#s-hover').value,
+        mechanism: drawer.querySelector('#s-mech').value,
+        whyItMatters: drawer.querySelector('#s-why').value,
+        story: drawer.querySelector('#s-story').value
+      })
+    });
+    drawerEditing = false;
+    await refresh();
+  });
+
+  const dissolveBtn = drawer.querySelector('#dissolve-super');
+  if (dissolveBtn) dissolveBtn.addEventListener('click', async () => {
+    if (!confirm(`Dissolve "${s.name}"? Its ${members.length} themes return to the top level (nothing is deleted).`)) return;
+    await fetch(`/api/superthemes/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    closeDrawer();
+    await refresh();
+  });
+
+  drawer.scrollTop = 0;
+}
+
+// ---------------------------------------------------------------------------
 // Graph view
 // ---------------------------------------------------------------------------
 function renderGraphView(paperId) {
@@ -335,141 +631,208 @@ function renderGraphView(paperId) {
   wrap.appendChild(canvas);
   const hud = document.createElement('div');
   hud.className = 'graph-hud';
+  const themeCount = Object.keys(state.map.themes || {}).length;
+  const superCount = Object.keys(state.map.superThemes || {}).length;
+  const themeNote = themeCount
+    ? ` Dashed nodes are ${superCount ? 'super-themes and ' : ''}themes — folders over ${themeCount === 1 ? 'a story' : 'stories'}; open one to unfold it.`
+    : '';
   hud.innerHTML = p
-    ? `<p class="eyebrow">Ancestry</p><h1>${esc(p.title)}</h1><p class="note">Everything this paper rests on, down to the floor. Bigger = more reused. <a href="#/graph">whole map →</a></p>`
-    : `<p class="eyebrow">The map</p><h1>Every concept, one map</h1><p class="note">Floor at the bottom; drag to pan, scroll to zoom, click a node to open it.</p>`;
+    ? `<p class="eyebrow">Ancestry</p><h1>${esc(p.title)}</h1><p class="note">Everything this paper rests on, down to the floor. Bigger = more reused.${themeNote} <a href="#/graph">whole map →</a></p>`
+    : `<p class="eyebrow">The map</p><h1>Every concept, one map</h1><p class="note">Floor at the bottom; drag to pan, scroll to zoom, click a node to open it.${themeNote}</p>`;
   wrap.appendChild(hud);
-  renderGraph(canvas, state.map, { paperId, onNodeClick: (id) => openConcept(id, true) });
+  renderGraph(canvas, state.map, { paperId, expandedThemes, expandedSuper, onNodeClick: (id) => openConcept(id, true) });
 }
 
 // ---------------------------------------------------------------------------
-// Dashboard
+// Explorer — the shelf view: every super-theme folded shut; unfold by interest.
+// Fold state is its own set so it never fights the graph's expand/fold state.
 // ---------------------------------------------------------------------------
-function renderDashboard() {
-  const papers = papersOrdered();
-  const merges = allMerges();
-  const runs = [...(state.pipeline.runs || [])].reverse();
-  const floorConcepts = Object.values(state.map.concepts).filter((c) => c.floor)
-    .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+const explorerOpen = new Set();
 
-  const perPaper = papers.map((p) => {
-    const ids = conceptsOfPaper(p);
-    const created = Object.values(state.map.concepts).filter((c) => c.origin?.paperId === p.id).length;
-    const linked = ids.filter((cid) => state.map.concepts[cid]?.origin?.paperId !== p.id).length;
-    return { title: p.title, created, linked };
-  });
+function renderExplorer() {
+  const supers = Object.values(state.map.superThemes || {});
+  const themes = state.map.themes || {};
+  const inSuper = new Set(supers.flatMap((s) => s.memberThemeIds || []));
+  const standalone = Object.values(themes).filter((t) => !inSuper.has(t.id));
+  const conceptCountOf = (s) => (s.memberThemeIds || []).reduce((n, tid) => n + (themes[tid]?.memberIds || []).length, 0);
 
-  const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString();
-  const mergesThisWeek = merges.filter((m) => (m.at || '') >= weekAgo).length;
+  const conceptRow = (cid) => {
+    const c = state.map.concepts[cid];
+    if (!c) return '';
+    return `<button class="concept-row" data-concept="${esc(cid)}">
+      <span class="c-name">${esc(c.name)}</span>
+      ${c.floor ? '<span class="badge floor">floor</span>' : ''}
+      <span class="c-hover">${esc(c.hoverLine)}</span></button>`;
+  };
 
-  const indexTokens = estimateIndexTokens();
-  const contextTokens = 200000;
-  const pct = Math.min(100, (indexTokens / contextTokens) * 100);
+  const themeBlock = (t) => {
+    const open = explorerOpen.has(t.id);
+    const members = (t.memberIds || []).filter((m) => state.map.concepts[m]);
+    return `
+      <div class="xp-item xp-theme ${open ? 'open' : ''}">
+        <button class="xp-head" data-xp-toggle="${esc(t.id)}" aria-expanded="${open}">
+          <span class="xp-caret">${open ? '▾' : '▸'}</span>
+          <span class="xp-name">${esc(t.name)}<span class="badge theme">theme</span></span>
+          <span class="xp-count">${members.length} concept${members.length === 1 ? '' : 's'}</span>
+          <span class="xp-hover">${esc(t.hoverLine)}</span>
+        </button>
+        ${open ? `
+        <div class="xp-body">
+          <button class="xp-card-link" data-concept="${esc(t.id)}">Open the theme card →</button>
+          ${members.map(conceptRow).join('')}
+        </div>` : ''}
+      </div>`;
+  };
 
-  const totalCost = runs.reduce((s, r) => s + (r.costUSD || 0), 0);
-  const totalFailures = runs.reduce((s, r) => s + (r.failures?.length || 0), 0);
+  const superBlock = (s) => {
+    const open = explorerOpen.has(s.id);
+    const members = (s.memberThemeIds || []).filter((tid) => themes[tid]);
+    const nConcepts = conceptCountOf(s);
+    return `
+      <div class="xp-item xp-super ${open ? 'open' : ''}">
+        <button class="xp-head" data-xp-toggle="${esc(s.id)}" aria-expanded="${open}">
+          <span class="xp-caret">${open ? '▾' : '▸'}</span>
+          <span class="xp-name">${esc(s.name)}<span class="badge theme l2">L2</span></span>
+          <span class="xp-count">${members.length} theme${members.length === 1 ? '' : 's'} · ${nConcepts} concepts</span>
+          <span class="xp-hover">${esc(s.hoverLine)}</span>
+        </button>
+        ${open ? `
+        <div class="xp-body">
+          <button class="xp-card-link" data-concept="${esc(s.id)}">Open the super-theme card →</button>
+          ${members.map((tid) => themeBlock(themes[tid])).join('')}
+        </div>` : ''}
+      </div>`;
+  };
+
+  const ordered = [...supers].sort((a, b) => conceptCountOf(b) - conceptCountOf(a));
+  const themeCount = Object.keys(themes).length;
 
   view.innerHTML = `
-    <p class="eyebrow">Sheet · Dashboard</p>
-    <h1>Is the thesis holding?</h1>
-    <p class="sub">The first paper is expensive; the fiftieth should be nearly free. New concepts per paper should fall, links to existing should rise.</p>
-    <div class="dash-grid">
-      <div class="dash-card" id="thesis-card">
-        <h2>New vs. linked, per paper</h2>
-        <p class="hint">In ingestion order. “New to the map” counts every concept a paper's run created, including breakdowns.</p>
-        <div id="thesis-chart"></div>
-      </div>
-
-      <div class="dash-card third">
-        <h2>Self-healing</h2>
-        <p class="hint">Merges read straight off the map. A hot merge rate is the duplicate alarm.</p>
-        <div class="stat-row">
-          <div><div class="stat-value">${merges.length}</div><div class="stat-label">merges, all time</div></div>
-          <div><div class="stat-value">${mergesThisWeek}</div><div class="stat-label">last 7 days</div></div>
-        </div>
-        <ul class="mini-list">${merges.slice(0, 5).map((m) => `
-          <li>“${esc(m.absorbedName)}” → <b>${esc(m.into)}</b>
-            <span class="why">${esc(m.reason)}</span>
-            <span class="when">${fmtDate(m.at)}</span></li>`).join('') || '<li class="note">No merges yet.</li>'}
-        </ul>
-      </div>
-
-      <div class="dash-card third">
-        <h2>Floor decisions</h2>
-        <p class="hint">Where breakdowns stopped, and why.</p>
-        <div class="stat-row"><div><div class="stat-value">${floorConcepts.length}</div><div class="stat-label">floor concepts</div></div></div>
-        <ul class="mini-list">${floorConcepts.slice(0, 5).map((c) => `
-          <li><b>${esc(c.name)}</b><span class="why"> — ${esc(c.floorReason || '')}</span></li>`).join('') || '<li class="note">None yet.</li>'}
-        </ul>
-      </div>
-
-      <div class="dash-card third">
-        <h2>Index vs. context window</h2>
-        <p class="hint">The whole index rides along on every call; it must keep fitting.</p>
-        <div class="stat-value">${(indexTokens / 1000).toFixed(1)}k<span class="stat-label"> / 200k tokens</span></div>
-        <div class="meter"><div style="width:${pct.toFixed(1)}%"></div></div>
-        <div class="stat-label">${pct.toFixed(1)}% of Haiku's context window (estimated)</div>
-        <div class="stat-row" style="margin-top:14px">
-          <div><div class="stat-value">${Object.keys(state.map.concepts).length}</div><div class="stat-label">concepts</div></div>
-          <div><div class="stat-value">${state.map.edges.length}</div><div class="stat-label">connections</div></div>
-        </div>
-      </div>
-
-      <div class="dash-card half">
-        <h2>Pipeline health</h2>
-        <p class="hint">Every run: calls, spend, failures.</p>
-        <div class="stat-row" style="margin-bottom:10px">
-          <div><div class="stat-value">$${totalCost.toFixed(2)}</div><div class="stat-label">total spend</div></div>
-          <div><div class="stat-value ${totalFailures ? 'delta-bad' : ''}">${totalFailures}</div><div class="stat-label">recorded issues</div></div>
-        </div>
-        <table class="runs-table"><thead><tr><th>run</th><th>kind</th><th style="text-align:right">calls</th><th style="text-align:right">tokens</th><th style="text-align:right">$</th><th>status</th></tr></thead>
-        <tbody>${runs.slice(0, 10).map((r) => `
-          <tr><td>${esc((r.label || '').slice(0, 34))}</td><td>${esc(r.kind)}</td>
-          <td class="num">${r.calls || 0}</td>
-          <td class="num">${(((r.inputTokens || 0) + (r.outputTokens || 0) + (r.cacheReadTokens || 0) + (r.cacheWriteTokens || 0)) / 1000).toFixed(0)}k</td>
-          <td class="num">${(r.costUSD || 0).toFixed(2)}</td>
-          <td class="${r.status === 'failed' ? 'fail' : r.failures?.length ? 'fail' : 'ok'}">${esc(r.status)}${r.failures?.length ? ` (${r.failures.length})` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="note">No runs yet.</td></tr>'}
-        </tbody></table>
-      </div>
-
-      <div class="dash-card half">
-        <h2>Spend per run</h2>
-        <p class="hint">Token cost of each pipeline run, most recent last.</p>
-        <div id="spend-chart"></div>
-      </div>
-    </div>
+    <p class="eyebrow">Sheet · Explorer</p>
+    <h1>The explorer</h1>
+    <p class="sub">${supers.length ? `${supers.length} super-themes over ${themeCount} themes, all folded shut. Unfold what interests you; anything opens as a card.` : 'No super-themes yet.'}</p>
+    ${ordered.map(superBlock).join('') || '<div class="empty">The narrative layer is empty — build it with <code>node pipeline/synthesize.js l2</code>.</div>'}
+    ${standalone.length ? `<h2>Stand-alone themes</h2>${standalone.map(themeBlock).join('')}` : ''}
   `;
 
-  // Thesis chart: two series, entity-fixed colors, legend + tooltips.
-  const thesisEl = view.querySelector('#thesis-chart');
-  if (perPaper.length) {
-    const series = [
-      { name: 'links to existing', color: cssVar('--series-1'), values: perPaper.map((d) => d.linked) },
-      { name: 'new to the map', color: cssVar('--series-2'), values: perPaper.map((d) => d.created) }
-    ];
-    legend(thesisEl, series);
-    barChart(thesisEl, {
-      categories: perPaper.map((d, i) => i + 1),
-      series,
-      height: 240,
-      tooltipFor: (i) => `<b>${esc(perPaper[i].title)}</b><br>links to existing: <b>${perPaper[i].linked}</b><br>new to the map: <b>${perPaper[i].created}</b>`
-    });
-  } else {
-    thesisEl.innerHTML = '<p class="note">No papers yet — the curve starts with the bootstrap.</p>';
+  view.querySelectorAll('[data-xp-toggle]').forEach((b) => b.addEventListener('click', () => {
+    const id = b.dataset.xpToggle;
+    if (explorerOpen.has(id)) explorerOpen.delete(id);
+    else explorerOpen.add(id);
+    renderExplorer();
+  }));
+  view.querySelectorAll('[data-concept]').forEach((b) => b.addEventListener('click', () => openConcept(b.dataset.concept, true)));
+}
+
+// ---------------------------------------------------------------------------
+// Tissue — every lateral tie on the map, in one place. Concept↔concept ties
+// live on themes; theme↔theme ties live on super-themes; braids group ties.
+// The kind filter is its own state so it survives re-renders (and deletes).
+// ---------------------------------------------------------------------------
+let tissueKind = 'all';
+
+function renderTissue() {
+  const nameOf = (id) => state.map.concepts[id]?.name || (state.map.themes || {})[id]?.name || id;
+  const exists = (id) => state.map.concepts[id] || (state.map.themes || {})[id];
+
+  // Every container that carries tissue, super-themes (theme ties) before
+  // themes (concept ties); within a level, the richest crossings first.
+  const containers = [];
+  for (const s of Object.values(state.map.superThemes || {})) {
+    const ties = (s.tissue || []).filter((x) => exists(x.from) && exists(x.to));
+    if (ties.length) containers.push({ c: s, ties, level: 'super', api: 'superthemes' });
+  }
+  for (const t of Object.values(state.map.themes || {})) {
+    const ties = (t.tissue || []).filter((x) => exists(x.from) && exists(x.to));
+    if (ties.length) containers.push({ c: t, ties, level: 'theme', api: 'themes' });
+  }
+  containers.sort((a, b) => (a.level === b.level ? b.ties.length - a.ties.length : a.level === 'super' ? -1 : 1));
+
+  const allTies = containers.flatMap((g) => g.ties);
+  if (!allTies.length) {
+    view.innerHTML = `
+      <p class="eyebrow">Sheet · Tissue</p>
+      <h1>Connective tissue</h1>
+      <div class="empty">No tissue yet — mine it with <code>node pipeline/synthesize.js tissue</code>.</div>`;
+    return;
   }
 
-  const spendEl = view.querySelector('#spend-chart');
-  const spendRuns = [...(state.pipeline.runs || [])].slice(-14);
-  if (spendRuns.length) {
-    barChart(spendEl, {
-      categories: spendRuns.map((r, i) => i + 1),
-      series: [{ name: 'USD', color: cssVar('--series-1'), values: spendRuns.map((r) => r.costUSD || 0), format: (v) => '$' + v.toFixed(2) }],
-      height: 200,
-      tooltipFor: (i) => `<b>${esc(spendRuns[i].label || spendRuns[i].kind)}</b><br>$${(spendRuns[i].costUSD || 0).toFixed(3)} · ${spendRuns[i].calls || 0} calls`
-    });
-  } else {
-    spendEl.innerHTML = '<p class="note">No runs yet.</p>';
-  }
+  const kindCounts = new Map();
+  for (const x of allTies) kindCounts.set(x.kind, (kindCounts.get(x.kind) || 0) + 1);
+  const conceptTies = containers.filter((g) => g.level === 'theme').reduce((n, g) => n + g.ties.length, 0);
+  const themeTies = allTies.length - conceptTies;
+  const braidCount = containers.reduce((n, g) => {
+    const live = new Set(g.ties.map((t) => t.id));
+    return n + (g.c.superTissue || []).filter((b) => (b.tieIds || []).filter((id) => live.has(id)).length >= 2).length;
+  }, 0);
+
+  const chip = (key, label, n) =>
+    `<button class="tissue-chip ${tissueKind === key ? 'active' : ''}" data-kind="${esc(key)}">${esc(label)}<span class="n">${n}</span></button>`;
+  const filters = [chip('all', 'All', allTies.length)]
+    .concat([...kindCounts.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => chip(k, k, n)))
+    .join('');
+
+  const tieRow = (x, api, containerId) => `
+    <div class="edge-row tissue-row">
+      <div class="edge-head">
+        <button class="edge-target" data-concept="${esc(x.from)}">${esc(nameOf(x.from))}</button>
+        <span class="kind-chip tissue">${TISSUE_SYMMETRIC.has(x.kind) ? '⇄' : '→'} ${esc(x.kind)}</span>
+        <button class="edge-target" data-concept="${esc(x.to)}">${esc(nameOf(x.to))}</button>
+        ${READONLY ? '' : `<span class="edge-tools"><button class="icon-btn" data-del-tie="${esc(x.id)}" data-api="${esc(api)}" data-container="${esc(containerId)}" title="Remove this tie">✕</button></span>`}
+      </div>
+      <p class="edge-why">${esc(x.prose)}</p>
+    </div>`;
+
+  const section = (g) => {
+    const shown = tissueKind === 'all' ? g.ties : g.ties.filter((x) => x.kind === tissueKind);
+    if (!shown.length) return '';
+    const badge = g.level === 'super' ? '<span class="badge theme l2">L2</span>' : '<span class="badge theme">theme</span>';
+    let inner;
+    if (tissueKind === 'all') {
+      // Braids first — each carries its member ties; loose ties follow.
+      const byId = new Map(g.ties.map((t) => [t.id, t]));
+      const braids = (g.c.superTissue || [])
+        .map((b) => ({ ...b, ties: (b.tieIds || []).map((id) => byId.get(id)).filter(Boolean) }))
+        .filter((b) => b.ties.length >= 2);
+      const braided = new Set(braids.flatMap((b) => b.ties.map((t) => t.id)));
+      const loose = g.ties.filter((t) => !braided.has(t.id));
+      inner = braids.map((b) => `
+        <div class="tissue-group">
+          <div class="tissue-group-head"><span class="badge theme">braid</span> <b>${esc(b.name)}</b></div>
+          <p class="edge-why braid-prose">${esc(b.prose)}</p>
+          ${b.ties.map((x) => tieRow(x, g.api, g.c.id)).join('')}
+        </div>`).join('') + loose.map((x) => tieRow(x, g.api, g.c.id)).join('');
+    } else {
+      inner = shown.map((x) => tieRow(x, g.api, g.c.id)).join('');
+    }
+    return `
+      <section class="tissue-container">
+        <button class="tsc-head" data-concept="${esc(g.c.id)}">
+          <span class="tsc-name">${esc(g.c.name)}</span>${badge}
+          <span class="tsc-count">${shown.length} tie${shown.length === 1 ? '' : 's'}${g.level === 'super' ? ' · between themes' : ''}</span>
+        </button>
+        ${inner}
+      </section>`;
+  };
+
+  view.innerHTML = `
+    <p class="eyebrow">Sheet · Tissue</p>
+    <h1>Connective tissue</h1>
+    <p class="sub">${allTies.length} lateral ties the dependency graph can’t carry — ${conceptTies} between concepts, ${themeTies} between themes${braidCount ? `, braided into ${braidCount} group${braidCount === 1 ? '' : 's'}` : ''}. The rivalries, trade-offs and lineages that run sideways across the map.</p>
+    <div class="tissue-filters">${filters}</div>
+    ${containers.map(section).join('')}`;
+
+  view.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => {
+    tissueKind = b.dataset.kind;
+    renderTissue();
+  }));
+  view.querySelectorAll('[data-concept]').forEach((b) => b.addEventListener('click', () => openConcept(b.dataset.concept, true)));
+  view.querySelectorAll('[data-del-tie]').forEach((b) => b.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    if (!confirm('Remove this tie? A braid that falls below two ties unravels; nothing else is touched.')) return;
+    await fetch(`/api/${b.dataset.api}/${encodeURIComponent(b.dataset.container)}/tissue/${encodeURIComponent(b.dataset.delTie)}`, { method: 'DELETE' });
+    await refresh();
+  }));
 }
 
 // ---------------------------------------------------------------------------
@@ -480,23 +843,37 @@ const searchResults = document.getElementById('search-results');
 
 function searchAll(q) {
   q = q.trim().toLowerCase();
-  if (q.length < 2) return { papers: [], concepts: [] };
+  if (q.length < 2) return { papers: [], supers: [], themes: [], concepts: [] };
   const papers = Object.values(state.map.papers)
     .filter((p) => p.title.toLowerCase().includes(q) || (p.authors || []).join(' ').toLowerCase().includes(q))
     .slice(0, 6);
+  const supers = Object.values(state.map.superThemes || {})
+    .filter((s) => s.name.toLowerCase().includes(q) || (s.hoverLine || '').toLowerCase().includes(q))
+    .slice(0, 3);
+  const themes = Object.values(state.map.themes || {})
+    .filter((t) => t.name.toLowerCase().includes(q) || (t.hoverLine || '').toLowerCase().includes(q))
+    .slice(0, 4);
   const concepts = Object.values(state.map.concepts)
     .filter((c) => c.name.toLowerCase().includes(q) || (c.aliases || []).some((a) => a.toLowerCase().includes(q)) || (c.hoverLine || '').toLowerCase().includes(q))
     .slice(0, 8);
-  return { papers, concepts };
+  return { papers, supers, themes, concepts };
 }
 
 function renderSearch() {
-  const { papers, concepts } = searchAll(searchInput.value);
-  if (!papers.length && !concepts.length) { searchResults.hidden = true; return; }
+  const { papers, supers, themes, concepts } = searchAll(searchInput.value);
+  if (!papers.length && !supers.length && !themes.length && !concepts.length) { searchResults.hidden = true; return; }
   let html = '';
   if (papers.length) {
     html += '<div class="search-group">Papers</div>' + papers.map((p) =>
       `<button class="search-hit" data-paper="${esc(p.id)}">${esc(p.title)}<small>${p.year || ''}</small></button>`).join('');
+  }
+  if (supers.length) {
+    html += '<div class="search-group">Super-themes</div>' + supers.map((s) =>
+      `<button class="search-hit" data-concept="${esc(s.id)}">${esc(s.name)} <span class="badge theme l2">L2</span><small>${esc(s.hoverLine)}</small></button>`).join('');
+  }
+  if (themes.length) {
+    html += '<div class="search-group">Themes</div>' + themes.map((t) =>
+      `<button class="search-hit" data-concept="${esc(t.id)}">${esc(t.name)} <span class="badge theme">theme</span><small>${esc(t.hoverLine)}</small></button>`).join('');
   }
   if (concepts.length) {
     html += '<div class="search-group">Concepts</div>' + concepts.map((c) =>
@@ -525,21 +902,6 @@ window.addEventListener('keydown', (e) => {
     e.preventDefault();
     searchInput.focus();
   }
-});
-
-// ---------------------------------------------------------------------------
-// Theme toggle
-// ---------------------------------------------------------------------------
-const themeToggle = document.getElementById('theme-toggle');
-const savedTheme = localStorage.getItem('atlas-theme');
-if (savedTheme) document.documentElement.dataset.theme = savedTheme;
-themeToggle.addEventListener('click', () => {
-  const current = document.documentElement.dataset.theme ||
-    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  const next = current === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  localStorage.setItem('atlas-theme', next);
-  route(); // charts re-read CSS variables
 });
 
 // ---------------------------------------------------------------------------

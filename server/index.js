@@ -1,4 +1,4 @@
-// Atlas Reader server: serves the reader UI and a small JSON API over the map.
+// Paper Explorer server: serves the reader UI and a small JSON API over the map.
 // The heavy lifting lives in lib/ and pipeline/ so these handlers stay thin —
 // each one could become a Netlify function later without rework. The Anthropic
 // key stays server-side, only ever read from environment config.
@@ -6,7 +6,7 @@ import express from 'express';
 import path from 'node:path';
 import { loadEnv, projectRoot } from '../lib/env.js';
 import { loadMap, saveMap, loadPipeline } from '../lib/store.js';
-import { addAlias } from '../lib/graph.js';
+import { addAlias, dissolveTheme, dissolveSuperTheme, pruneSuperTissue } from '../lib/graph.js';
 import { buildIndexSnapshot } from '../lib/prompts.js';
 import { startRun, finishRun, recordFailure } from '../lib/haiku.js';
 import { decomposeOne } from '../pipeline/process.js';
@@ -62,6 +62,83 @@ app.delete('/api/edges/:id', (req, res) => {
   res.json({ removed });
 });
 
+const THEME_EDITABLE = ['name', 'hoverLine', 'mechanism', 'whyItMatters', 'story'];
+
+app.patch('/api/themes/:id', (req, res) => {
+  const map = loadMap();
+  const theme = map.themes[req.params.id];
+  if (!theme) return res.status(404).json({ error: 'no such theme' });
+  for (const key of THEME_EDITABLE) {
+    if (key in req.body) theme[key] = req.body[key];
+  }
+  theme.editedAt = new Date().toISOString();
+  saveMap(map);
+  res.json(theme);
+});
+
+// Dissolving a theme returns its members to the top level; concepts survive.
+app.delete('/api/themes/:id', (req, res) => {
+  const map = loadMap();
+  const result = dissolveTheme(map, req.params.id);
+  if (!result.ok) return res.status(404).json({ error: result.reason });
+  saveMap(map);
+  res.json({ ok: true });
+});
+
+// A connective-tissue tie the reader disagrees with comes off its container;
+// any braid leaning on it unravels with it. Same for a whole braid.
+function deleteTissue(container) {
+  return (req, res) => {
+    const map = loadMap();
+    const c = container(map, req.params.id);
+    if (!c) return res.status(404).json({ error: 'no such container' });
+    const idx = (c.tissue || []).findIndex((t) => t.id === req.params.tieId);
+    if (idx === -1) return res.status(404).json({ error: 'no such tie' });
+    const [removed] = c.tissue.splice(idx, 1);
+    pruneSuperTissue(c);
+    saveMap(map);
+    res.json({ removed });
+  };
+}
+app.delete('/api/themes/:id/tissue/:tieId', deleteTissue((map, id) => map.themes[id]));
+app.delete('/api/superthemes/:id/tissue/:tieId', deleteTissue((map, id) => (map.superThemes || {})[id]));
+
+function deleteBraid(container) {
+  return (req, res) => {
+    const map = loadMap();
+    const c = container(map, req.params.id);
+    if (!c) return res.status(404).json({ error: 'no such container' });
+    const idx = (c.superTissue || []).findIndex((g) => g.id === req.params.groupId);
+    if (idx === -1) return res.status(404).json({ error: 'no such braid' });
+    const [removed] = c.superTissue.splice(idx, 1);
+    saveMap(map);
+    res.json({ removed });
+  };
+}
+app.delete('/api/themes/:id/supertissue/:groupId', deleteBraid((map, id) => map.themes[id]));
+app.delete('/api/superthemes/:id/supertissue/:groupId', deleteBraid((map, id) => (map.superThemes || {})[id]));
+
+// Super-themes (L2) edit the same way; dissolving one frees its member themes.
+app.patch('/api/superthemes/:id', (req, res) => {
+  const map = loadMap();
+  const st = (map.superThemes || {})[req.params.id];
+  if (!st) return res.status(404).json({ error: 'no such super-theme' });
+  for (const key of THEME_EDITABLE) {
+    if (key in req.body) st[key] = req.body[key];
+  }
+  st.editedAt = new Date().toISOString();
+  saveMap(map);
+  res.json(st);
+});
+
+app.delete('/api/superthemes/:id', (req, res) => {
+  const map = loadMap();
+  const result = dissolveSuperTheme(map, req.params.id);
+  if (!result.ok) return res.status(404).json({ error: result.reason });
+  saveMap(map);
+  res.json({ ok: true });
+});
+
 // --- lazy breakdown: a reader drilling into a shallow concept goes deeper -----
 
 app.post('/api/concepts/:id/breakdown', async (req, res) => {
@@ -95,7 +172,7 @@ app.use(express.static(path.join(projectRoot, 'web')));
 
 const PORT = process.env.PORT || 5252;
 app.listen(PORT, () => {
-  console.log(`Atlas Reader → http://localhost:${PORT}`);
+  console.log(`Paper Explorer → http://localhost:${PORT}`);
   if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
     console.log('note: no ANTHROPIC_API_KEY set — reading works, but lazy breakdown and ingestion need it (.env)');
   }

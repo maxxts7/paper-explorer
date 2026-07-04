@@ -13,7 +13,7 @@ import { callHaiku, recordFailure } from '../lib/haiku.js';
 
 // Hard ceiling on decomposition calls per paper run so a runaway branch can't
 // spend without bound. Generous enough for a full bootstrap decomposition.
-const MAX_DECOMPOSITIONS = Number(process.env.ATLAS_MAX_DECOMP || 120);
+const MAX_DECOMPOSITIONS = Number(process.env.EXPLORER_MAX_DECOMP || 120);
 
 // Resolve a connection target: an existing id, a name created earlier in this
 // batch, or an existing concept under any name/alias.
